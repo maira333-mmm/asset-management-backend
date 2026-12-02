@@ -17,19 +17,22 @@ import AppearanceSettings from './pages/AppearanceSettings';
 import ManagerDashboard from './pages/manager/ManagerDashboard';
 import ManagerAssignPage from './pages/manager/ManagerAssignPage';
 import ManagerRequestsPage from './pages/manager/ManagerRequestsPage';
-import ManagerReturnsPage from './pages/manager/ManagerReturnsPage'; // 🌟 Naya Import
+import ManagerReturnsPage from './pages/manager/ManagerReturnsPage';
 
 // Employee Pages
 import EmployeeDashboard from './pages/employee/EmployeeDashboard';
 import EmployeeRequestsPage from './pages/employee/EmployeeRequestsPage';
+
+// Reporting Manager Pages
+import ReportingManagerDashboard from './pages/reporting-manager/ReportingManagerDashboard';
+import RMRequestsPage from './pages/reporting-manager/RMRequestsPage';
+import RMReturnsPage from './pages/reporting-manager/RMReturnsPage';
 
 export default function App() {
   const { data: settings, isSuccess } = useGetSettingsQuery();
 
   useEffect(() => {
     const role = (localStorage.getItem('role') || 'admin').toLowerCase();
-
-    // 1. Load from LocalStorage instantly (No Flash)
     const localPrimary = localStorage.getItem(`${role}_theme_primary`);
     const localAccent = localStorage.getItem(`${role}_theme_accent`);
     const localBg = localStorage.getItem(`${role}_theme_bg`);
@@ -38,12 +41,11 @@ export default function App() {
     if (localAccent) document.documentElement.style.setProperty('--accent-color', localAccent);
     if (localBg) document.documentElement.style.setProperty('--bg-color', localBg);
 
-    // 2. Fetch from Database and update if different
     if (isSuccess && settings) {
       document.documentElement.style.setProperty('--primary-color', settings.primary_color);
       document.documentElement.style.setProperty('--accent-color', settings.accent_color);
       document.documentElement.style.setProperty('--bg-color', settings.bg_color);
-      
+
       if (settings.logo_url) {
         document.documentElement.style.setProperty('--logo-url', `url(${settings.logo_url})`);
       } else {
@@ -59,12 +61,18 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* LOGIN */}
         <Route path="/" element={<Login />} />
-        
-        {/* ==========================================
-            ADMIN ROUTES
-        ========================================== */}
-        <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
+
+        {/* ================= ADMIN ROUTES ================= */}
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute allowedRoles={['Admin']}>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="departments" element={<DepartmentsPage />} />
@@ -76,25 +84,53 @@ export default function App() {
           <Route path="appearance" element={<AppearanceSettings />} />
         </Route>
 
-        {/* ==========================================
-            MANAGER ROUTES
-        ========================================== */}
-        <Route path="/manager" element={<ProtectedRoute><ManagerDashboard /></ProtectedRoute>}>
+        {/* ================= MANAGER ROUTES ================= */}
+        <Route
+          path="/manager"
+          element={
+            <ProtectedRoute allowedRoles={['Manager']}>
+              <ManagerDashboard />
+            </ProtectedRoute>
+          }
+        >
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={null} />
           <Route path="assign-asset" element={<ManagerAssignPage />} />
           <Route path="requests" element={<ManagerRequestsPage />} />
-          <Route path="returns" element={<ManagerReturnsPage />} /> {/* 🌟 Naya Route */}
+          <Route path="returns" element={<ManagerReturnsPage />} />
         </Route>
 
-        {/* ==========================================
-            EMPLOYEE ROUTES
-        ========================================== */}
-        <Route path="/employee" element={<ProtectedRoute><EmployeeDashboard /></ProtectedRoute>}>
+        {/* ================= REPORTING MANAGER ROUTES ================= */}
+        <Route
+          path="/reporting-manager"
+          element={
+            <ProtectedRoute allowedRoles={['Reporting Manager']}>
+              <ReportingManagerDashboard />
+            </ProtectedRoute>
+          }
+        >
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={null} />
-          <Route path="my-requests" element={<EmployeeRequestsPage />} /> 
+          <Route path="requests" element={<RMRequestsPage />} />
+          <Route path="returns" element={<RMReturnsPage />} />
         </Route>
+
+        {/* ================= EMPLOYEE ROUTES ================= */}
+        <Route
+          path="/employee"
+          element={
+            <ProtectedRoute allowedRoles={['Employee']}>
+              <EmployeeDashboard />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={null} />
+          <Route path="my-requests" element={<EmployeeRequestsPage />} />
+        </Route>
+
+        {/* CATCH-ALL */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

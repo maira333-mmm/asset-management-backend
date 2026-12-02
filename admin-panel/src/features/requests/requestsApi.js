@@ -2,6 +2,14 @@ import { apiSlice } from '../../api/apiSlice';
 
 export const requestsApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
+    createRequest: builder.mutation({
+      query: (data) => ({ url: '/requests', method: 'POST', body: data }),
+      invalidatesTags: ['Requests'],
+    }),
+    getMyRequests: builder.query({
+      query: () => '/requests/my-requests',
+      providesTags: ['Requests'],
+    }),
     getPendingRequests: builder.query({
       query: () => '/requests/pending',
       providesTags: ['Requests'],
@@ -10,17 +18,9 @@ export const requestsApi = apiSlice.injectEndpoints({
       query: () => '/requests/history',
       providesTags: ['Requests'],
     }),
-    getMyRequests: builder.query({
-      query: () => '/requests/my-requests',
-      providesTags: ['Requests'],
-    }),
-    createRequest: builder.mutation({
-      query: (data) => ({
-        url: '/requests',
-        method: 'POST',
-        body: data,
-      }),
-      invalidatesTags: ['Requests'],
+    getTeamReturns: builder.query({
+      query: () => '/returns/team',
+      providesTags: ['Returns'],
     }),
     updateRequestStatus: builder.mutation({
       query: ({ id, data }) => ({
@@ -28,15 +28,27 @@ export const requestsApi = apiSlice.injectEndpoints({
         method: 'PUT',
         body: data,
       }),
-      invalidatesTags: ['Requests', 'Assets'], // Assets update karein taake history update ho
+      invalidatesTags: ['Requests', 'Assets', 'Assignments'],
+    }),
+    getSidebarCounts: builder.query({
+      query: () => '/requests/sidebar-counts',
+      providesTags: ['Requests', 'Returns'],
+      keepUnusedDataFor: 0,
+    }),
+    markRequestsAsRead: builder.mutation({
+      query: () => ({ url: '/requests/mark-as-read', method: 'PUT' }),
+      invalidatesTags: ['Requests'],
     }),
   }),
 });
 
-export const { 
-  useGetPendingRequestsQuery, 
-  useGetManagerRequestHistoryQuery,
-  useGetMyRequestsQuery,
+export const {
   useCreateRequestMutation,
-  useUpdateRequestStatusMutation 
+  useGetMyRequestsQuery,
+  useGetPendingRequestsQuery,
+  useGetManagerRequestHistoryQuery,
+  useGetTeamReturnsQuery,
+  useUpdateRequestStatusMutation,
+  useGetSidebarCountsQuery,
+  useMarkRequestsAsReadMutation,
 } = requestsApi;

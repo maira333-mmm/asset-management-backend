@@ -2,12 +2,10 @@
 -- PostgreSQL database dump
 --
 
-\restrict FtVBXknGiwyjgW6IYcgSczZqCqrUs7e081APegLSwY3jbVY146QUC6NAHimnftp
+\restrict Fp2pvLrwP3i3OxOq4UNoA6w6VDnhXiCqF3Joh8vIMjJrgTSLKtPUvlgbOGG1Es0
 
--- Dumped from database version 18.6
--- Dumped by pg_dump version 18.6
-
--- Started on 2026-11-28 17:43:05
+-- Dumped from database version 15.19
+-- Dumped by pg_dump version 15.19
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -20,8 +18,103 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
+ALTER TABLE IF EXISTS ONLY public.warranties DROP CONSTRAINT IF EXISTS warranties_asset_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.user_roles DROP CONSTRAINT IF EXISTS user_roles_user_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.user_roles DROP CONSTRAINT IF EXISTS user_roles_role_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.subscriptions DROP CONSTRAINT IF EXISTS subscriptions_asset_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.status_history DROP CONSTRAINT IF EXISTS status_history_asset_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.role_permissions DROP CONSTRAINT IF EXISTS role_permissions_role_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.role_permissions DROP CONSTRAINT IF EXISTS role_permissions_permission_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.request_approvals DROP CONSTRAINT IF EXISTS request_approvals_request_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.request_approvals DROP CONSTRAINT IF EXISTS request_approvals_approved_by_fkey;
+ALTER TABLE IF EXISTS ONLY public.maintenance DROP CONSTRAINT IF EXISTS maintenance_asset_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.financial_records DROP CONSTRAINT IF EXISTS financial_records_asset_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.employees DROP CONSTRAINT IF EXISTS employees_user_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.employees DROP CONSTRAINT IF EXISTS employees_reporting_manager_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.employees DROP CONSTRAINT IF EXISTS employees_manager_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.employees DROP CONSTRAINT IF EXISTS employees_department_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.depreciation DROP CONSTRAINT IF EXISTS depreciation_asset_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.departments DROP CONSTRAINT IF EXISTS departments_location_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.audits DROP CONSTRAINT IF EXISTS audits_asset_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.assets DROP CONSTRAINT IF EXISTS assets_vendor_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.assets DROP CONSTRAINT IF EXISTS assets_location_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.assets DROP CONSTRAINT IF EXISTS assets_dept_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.assets DROP CONSTRAINT IF EXISTS assets_category_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.asset_transfers DROP CONSTRAINT IF EXISTS asset_transfers_assignment_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.asset_returns DROP CONSTRAINT IF EXISTS asset_returns_employee_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.asset_returns DROP CONSTRAINT IF EXISTS asset_returns_assignment_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.asset_returns DROP CONSTRAINT IF EXISTS asset_returns_asset_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.asset_requests DROP CONSTRAINT IF EXISTS asset_requests_employee_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.asset_requests DROP CONSTRAINT IF EXISTS asset_requests_category_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.asset_documents DROP CONSTRAINT IF EXISTS asset_documents_asset_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.asset_categories DROP CONSTRAINT IF EXISTS asset_categories_parent_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.asset_assignments DROP CONSTRAINT IF EXISTS asset_assignments_employee_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.asset_assignments DROP CONSTRAINT IF EXISTS asset_assignments_assigned_by_fkey;
+ALTER TABLE IF EXISTS ONLY public.asset_assignments DROP CONSTRAINT IF EXISTS asset_assignments_asset_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.admin_asset_requests DROP CONSTRAINT IF EXISTS admin_asset_requests_rm_employee_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.admin_asset_requests DROP CONSTRAINT IF EXISTS admin_asset_requests_category_id_fkey;
+ALTER TABLE IF EXISTS ONLY public.warranties DROP CONSTRAINT IF EXISTS warranties_pkey;
+ALTER TABLE IF EXISTS ONLY public.vendors DROP CONSTRAINT IF EXISTS vendors_pkey;
+ALTER TABLE IF EXISTS ONLY public.users DROP CONSTRAINT IF EXISTS users_pkey;
+ALTER TABLE IF EXISTS ONLY public.users DROP CONSTRAINT IF EXISTS users_email_key;
+ALTER TABLE IF EXISTS ONLY public.user_roles DROP CONSTRAINT IF EXISTS user_roles_pkey;
+ALTER TABLE IF EXISTS ONLY public.vendors DROP CONSTRAINT IF EXISTS unique_vendor_name;
+ALTER TABLE IF EXISTS ONLY public.departments DROP CONSTRAINT IF EXISTS unique_department_name;
+ALTER TABLE IF EXISTS ONLY public.asset_categories DROP CONSTRAINT IF EXISTS unique_category_name;
+ALTER TABLE IF EXISTS ONLY public.system_settings DROP CONSTRAINT IF EXISTS system_settings_pkey;
+ALTER TABLE IF EXISTS ONLY public.subscriptions DROP CONSTRAINT IF EXISTS subscriptions_pkey;
+ALTER TABLE IF EXISTS ONLY public.status_history DROP CONSTRAINT IF EXISTS status_history_pkey;
+ALTER TABLE IF EXISTS ONLY public.roles DROP CONSTRAINT IF EXISTS roles_pkey;
+ALTER TABLE IF EXISTS ONLY public.role_permissions DROP CONSTRAINT IF EXISTS role_permissions_pkey;
+ALTER TABLE IF EXISTS ONLY public.request_approvals DROP CONSTRAINT IF EXISTS request_approvals_pkey;
+ALTER TABLE IF EXISTS ONLY public.permissions DROP CONSTRAINT IF EXISTS permissions_pkey;
+ALTER TABLE IF EXISTS ONLY public.maintenance DROP CONSTRAINT IF EXISTS maintenance_pkey;
+ALTER TABLE IF EXISTS ONLY public.locations DROP CONSTRAINT IF EXISTS locations_pkey;
+ALTER TABLE IF EXISTS ONLY public.financial_records DROP CONSTRAINT IF EXISTS financial_records_pkey;
+ALTER TABLE IF EXISTS ONLY public.employees DROP CONSTRAINT IF EXISTS employees_pkey;
+ALTER TABLE IF EXISTS ONLY public.employees DROP CONSTRAINT IF EXISTS employees_cnic_key;
+ALTER TABLE IF EXISTS ONLY public.depreciation DROP CONSTRAINT IF EXISTS depreciation_pkey;
+ALTER TABLE IF EXISTS ONLY public.departments DROP CONSTRAINT IF EXISTS departments_pkey;
+ALTER TABLE IF EXISTS ONLY public.audits DROP CONSTRAINT IF EXISTS audits_pkey;
+ALTER TABLE IF EXISTS ONLY public.assets DROP CONSTRAINT IF EXISTS assets_pkey;
+ALTER TABLE IF EXISTS ONLY public.assets DROP CONSTRAINT IF EXISTS assets_asset_tag_key;
+ALTER TABLE IF EXISTS ONLY public.asset_transfers DROP CONSTRAINT IF EXISTS asset_transfers_pkey;
+ALTER TABLE IF EXISTS ONLY public.asset_returns DROP CONSTRAINT IF EXISTS asset_returns_pkey;
+ALTER TABLE IF EXISTS ONLY public.asset_requests DROP CONSTRAINT IF EXISTS asset_requests_pkey;
+ALTER TABLE IF EXISTS ONLY public.asset_documents DROP CONSTRAINT IF EXISTS asset_documents_pkey;
+ALTER TABLE IF EXISTS ONLY public.asset_categories DROP CONSTRAINT IF EXISTS asset_categories_pkey;
+ALTER TABLE IF EXISTS ONLY public.asset_assignments DROP CONSTRAINT IF EXISTS asset_assignments_pkey;
+ALTER TABLE IF EXISTS ONLY public.admin_asset_requests DROP CONSTRAINT IF EXISTS admin_asset_requests_pkey;
+ALTER TABLE IF EXISTS public.system_settings ALTER COLUMN id DROP DEFAULT;
+DROP TABLE IF EXISTS public.warranties;
+DROP TABLE IF EXISTS public.vendors;
+DROP TABLE IF EXISTS public.users;
+DROP TABLE IF EXISTS public.user_roles;
+DROP SEQUENCE IF EXISTS public.system_settings_id_seq;
+DROP TABLE IF EXISTS public.system_settings;
+DROP TABLE IF EXISTS public.subscriptions;
+DROP TABLE IF EXISTS public.status_history;
+DROP TABLE IF EXISTS public.roles;
+DROP TABLE IF EXISTS public.role_permissions;
+DROP TABLE IF EXISTS public.request_approvals;
+DROP TABLE IF EXISTS public.permissions;
+DROP TABLE IF EXISTS public.maintenance;
+DROP TABLE IF EXISTS public.locations;
+DROP TABLE IF EXISTS public.financial_records;
+DROP TABLE IF EXISTS public.employees;
+DROP TABLE IF EXISTS public.depreciation;
+DROP TABLE IF EXISTS public.departments;
+DROP TABLE IF EXISTS public.audits;
+DROP TABLE IF EXISTS public.assets;
+DROP TABLE IF EXISTS public.asset_transfers;
+DROP TABLE IF EXISTS public.asset_returns;
+DROP TABLE IF EXISTS public.asset_requests;
+DROP TABLE IF EXISTS public.asset_documents;
+DROP TABLE IF EXISTS public.asset_categories;
+DROP TABLE IF EXISTS public.asset_assignments;
+DROP TABLE IF EXISTS public.admin_asset_requests;
+DROP EXTENSION IF EXISTS "uuid-ossp";
 --
--- TOC entry 2 (class 3079 OID 16385)
 -- Name: uuid-ossp; Type: EXTENSION; Schema: -; Owner: -
 --
 
@@ -29,8 +122,6 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA public;
 
 
 --
--- TOC entry 5163 (class 0 OID 0)
--- Dependencies: 2
 -- Name: EXTENSION "uuid-ossp"; Type: COMMENT; Schema: -; Owner: 
 --
 
@@ -42,7 +133,24 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- TOC entry 232 (class 1259 OID 16560)
+-- Name: admin_asset_requests; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.admin_asset_requests (
+    request_id uuid DEFAULT public.uuid_generate_v4() NOT NULL,
+    rm_employee_id uuid,
+    category_id uuid,
+    reason text,
+    status character varying(50) DEFAULT 'Pending'::character varying,
+    request_date date DEFAULT CURRENT_DATE,
+    admin_comment text,
+    is_read boolean DEFAULT false
+);
+
+
+ALTER TABLE public.admin_asset_requests OWNER TO postgres;
+
+--
 -- Name: asset_assignments; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -59,7 +167,6 @@ CREATE TABLE public.asset_assignments (
 ALTER TABLE public.asset_assignments OWNER TO postgres;
 
 --
--- TOC entry 227 (class 1259 OID 16472)
 -- Name: asset_categories; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -73,7 +180,6 @@ CREATE TABLE public.asset_categories (
 ALTER TABLE public.asset_categories OWNER TO postgres;
 
 --
--- TOC entry 229 (class 1259 OID 16514)
 -- Name: asset_documents; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -88,7 +194,6 @@ CREATE TABLE public.asset_documents (
 ALTER TABLE public.asset_documents OWNER TO postgres;
 
 --
--- TOC entry 230 (class 1259 OID 16526)
 -- Name: asset_requests; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -99,14 +204,15 @@ CREATE TABLE public.asset_requests (
     employee_id uuid,
     category_id uuid,
     reason text,
-    manager_comment text
+    manager_comment text,
+    is_read boolean DEFAULT false,
+    rm_comment text
 );
 
 
 ALTER TABLE public.asset_requests OWNER TO postgres;
 
 --
--- TOC entry 234 (class 1259 OID 16589)
 -- Name: asset_returns; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -120,14 +226,18 @@ CREATE TABLE public.asset_returns (
     employee_id uuid,
     asset_id uuid,
     reason text,
-    manager_action character varying(50)
+    manager_action character varying(50),
+    fine_amount numeric(10,2) DEFAULT 0.00,
+    is_read boolean DEFAULT false,
+    fine_applied_by uuid,
+    rm_comment text,
+    fine_paid boolean DEFAULT false
 );
 
 
 ALTER TABLE public.asset_returns OWNER TO postgres;
 
 --
--- TOC entry 233 (class 1259 OID 16577)
 -- Name: asset_transfers; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -142,7 +252,6 @@ CREATE TABLE public.asset_transfers (
 ALTER TABLE public.asset_transfers OWNER TO postgres;
 
 --
--- TOC entry 228 (class 1259 OID 16485)
 -- Name: assets; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -162,7 +271,6 @@ CREATE TABLE public.assets (
 ALTER TABLE public.assets OWNER TO postgres;
 
 --
--- TOC entry 238 (class 1259 OID 16637)
 -- Name: audits; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -177,7 +285,6 @@ CREATE TABLE public.audits (
 ALTER TABLE public.audits OWNER TO postgres;
 
 --
--- TOC entry 224 (class 1259 OID 16433)
 -- Name: departments; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -191,7 +298,6 @@ CREATE TABLE public.departments (
 ALTER TABLE public.departments OWNER TO postgres;
 
 --
--- TOC entry 237 (class 1259 OID 16625)
 -- Name: depreciation; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -206,7 +312,6 @@ CREATE TABLE public.depreciation (
 ALTER TABLE public.depreciation OWNER TO postgres;
 
 --
--- TOC entry 225 (class 1259 OID 16446)
 -- Name: employees; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -221,14 +326,14 @@ CREATE TABLE public.employees (
     joining_date date,
     designation character varying(100),
     address text,
-    emergency_contact character varying(50)
+    emergency_contact character varying(50),
+    reporting_manager_id uuid
 );
 
 
 ALTER TABLE public.employees OWNER TO postgres;
 
 --
--- TOC entry 240 (class 1259 OID 16664)
 -- Name: financial_records; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -243,7 +348,6 @@ CREATE TABLE public.financial_records (
 ALTER TABLE public.financial_records OWNER TO postgres;
 
 --
--- TOC entry 223 (class 1259 OID 16426)
 -- Name: locations; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -258,7 +362,6 @@ CREATE TABLE public.locations (
 ALTER TABLE public.locations OWNER TO postgres;
 
 --
--- TOC entry 236 (class 1259 OID 16613)
 -- Name: maintenance; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -273,7 +376,6 @@ CREATE TABLE public.maintenance (
 ALTER TABLE public.maintenance OWNER TO postgres;
 
 --
--- TOC entry 222 (class 1259 OID 16418)
 -- Name: permissions; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -286,7 +388,6 @@ CREATE TABLE public.permissions (
 ALTER TABLE public.permissions OWNER TO postgres;
 
 --
--- TOC entry 231 (class 1259 OID 16543)
 -- Name: request_approvals; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -302,7 +403,6 @@ CREATE TABLE public.request_approvals (
 ALTER TABLE public.request_approvals OWNER TO postgres;
 
 --
--- TOC entry 243 (class 1259 OID 16705)
 -- Name: role_permissions; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -315,7 +415,6 @@ CREATE TABLE public.role_permissions (
 ALTER TABLE public.role_permissions OWNER TO postgres;
 
 --
--- TOC entry 221 (class 1259 OID 16410)
 -- Name: roles; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -328,7 +427,6 @@ CREATE TABLE public.roles (
 ALTER TABLE public.roles OWNER TO postgres;
 
 --
--- TOC entry 239 (class 1259 OID 16651)
 -- Name: status_history; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -344,7 +442,6 @@ CREATE TABLE public.status_history (
 ALTER TABLE public.status_history OWNER TO postgres;
 
 --
--- TOC entry 241 (class 1259 OID 16676)
 -- Name: subscriptions; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -359,7 +456,6 @@ CREATE TABLE public.subscriptions (
 ALTER TABLE public.subscriptions OWNER TO postgres;
 
 --
--- TOC entry 245 (class 1259 OID 24928)
 -- Name: system_settings; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -376,7 +472,6 @@ CREATE TABLE public.system_settings (
 ALTER TABLE public.system_settings OWNER TO postgres;
 
 --
--- TOC entry 244 (class 1259 OID 24927)
 -- Name: system_settings_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
 --
 
@@ -389,11 +484,9 @@ CREATE SEQUENCE public.system_settings_id_seq
     CACHE 1;
 
 
-ALTER SEQUENCE public.system_settings_id_seq OWNER TO postgres;
+ALTER TABLE public.system_settings_id_seq OWNER TO postgres;
 
 --
--- TOC entry 5164 (class 0 OID 0)
--- Dependencies: 244
 -- Name: system_settings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
 
@@ -401,7 +494,6 @@ ALTER SEQUENCE public.system_settings_id_seq OWNED BY public.system_settings.id;
 
 
 --
--- TOC entry 242 (class 1259 OID 16688)
 -- Name: user_roles; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -414,7 +506,6 @@ CREATE TABLE public.user_roles (
 ALTER TABLE public.user_roles OWNER TO postgres;
 
 --
--- TOC entry 220 (class 1259 OID 16396)
 -- Name: users; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -430,7 +521,6 @@ CREATE TABLE public.users (
 ALTER TABLE public.users OWNER TO postgres;
 
 --
--- TOC entry 226 (class 1259 OID 16464)
 -- Name: vendors; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -445,7 +535,6 @@ CREATE TABLE public.vendors (
 ALTER TABLE public.vendors OWNER TO postgres;
 
 --
--- TOC entry 235 (class 1259 OID 16601)
 -- Name: warranties; Type: TABLE; Schema: public; Owner: postgres
 --
 
@@ -460,7 +549,6 @@ CREATE TABLE public.warranties (
 ALTER TABLE public.warranties OWNER TO postgres;
 
 --
--- TOC entry 4886 (class 2604 OID 24931)
 -- Name: system_settings id; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -468,27 +556,28 @@ ALTER TABLE ONLY public.system_settings ALTER COLUMN id SET DEFAULT nextval('pub
 
 
 --
--- TOC entry 5144 (class 0 OID 16560)
--- Dependencies: 232
--- Data for Name: asset_assignments; Type: TABLE DATA; Schema: public; Owner: postgres
+-- Data for Name: admin_asset_requests; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.asset_assignments (assignment_id, assigned_on, returned_on, asset_id, employee_id, assigned_by) FROM stdin;
-e8ad3baf-142e-4904-8dc6-7d7d2d3236f6	2026-11-25	\N	e8d76052-d716-46d2-8778-3def8fcd35e5	70707070-7070-7070-7070-707070707070	60606060-6060-6060-6060-606060606060
-a3eeb1d6-1bbb-425c-82d0-0ff30713d939	2026-11-25	\N	897d966a-2e15-46b3-a818-3f737e22417e	99999999-9999-9999-9999-999999999999	99999999-9999-9999-9999-999999999999
-b750bbfb-eada-420f-85ef-1706254152cd	2026-11-25	\N	5fc68272-5fdf-470a-aea9-c684af1bb52e	30303030-3030-3030-3030-303030303030	c37b566a-6d84-4a83-9936-0bb669551422
-4743e436-d31b-476e-8e03-894ebd73732f	2026-11-25	\N	5fc68272-5fdf-470a-aea9-c684af1bb52e	30303030-3030-3030-3030-303030303030	c37b566a-6d84-4a83-9936-0bb669551422
-b4104900-bb57-43d3-a544-b02104e226ac	2026-11-26	\N	77ad4d15-a6c0-433f-9c01-4503da996fe0	66666666-6666-6666-6666-666666666666	44444444-4444-4444-4444-444444444444
-fc427683-2e46-4245-b5bf-af0e6fcaf0a9	2026-11-26	\N	b1d7a724-62ec-4c23-a6b4-47a58d047a90	77777777-7777-7777-7777-777777777777	77777777-7777-7777-7777-777777777777
-2612552e-eee0-4fc8-9b1e-ca8c84a45cf3	2026-11-27	\N	d05514f8-fff0-455a-a49a-e14f7287f276	10101010-1010-1010-1010-101010101010	99999999-9999-9999-9999-999999999999
-a388a47f-3334-4df9-abc4-8982f6e9aaf9	2026-11-27	\N	d765015b-01a1-4e9c-a823-154551c61129	20202020-2020-2020-2020-202020202020	99999999-9999-9999-9999-999999999999
-056498af-85c8-42fa-b93a-3b0497c226bc	2026-11-27	\N	d35c2484-aa5f-4d33-aa33-aafc02c807af	10101010-1010-1010-1010-101010101010	99999999-9999-9999-9999-999999999999
+COPY public.admin_asset_requests (request_id, rm_employee_id, category_id, reason, status, request_date, admin_comment, is_read) FROM stdin;
+17e7e82d-a0c8-4ec1-8af2-db479bf42c10	29a2525d-c9fa-453b-985f-1cfbe41852f5	ee593654-5605-4e00-8439-3a63ba96e1cd	Needed for employee: Sana Malik — Furniture required to assign. (n/a)	Approved	2026-12-01	Approved by Admin	f
+0062d811-680e-4882-8193-458d106b2a1c	29a2525d-c9fa-453b-985f-1cfbe41852f5	0c192a7b-a9d2-4f24-98f4-2142f37dc69d	Asset needed for employee: Sana Malik (Electronics). Please assign from central inventory.	Approved	2026-12-01	Approved by Admin	f
+6eb71edf-a553-4a7e-8e3f-775fbb971720	29a2525d-c9fa-453b-985f-1cfbe41852f5	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	Asset needed for employee: Sana Malik (Chairs). Please assign from central inventory.	Approved	2026-12-01	Approved by Admin	f
+c8d487a6-d684-4bc7-a295-337e68795474	29a2525d-c9fa-453b-985f-1cfbe41852f5	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	Asset needed for employee: Sana Malik (Chairs). Please assign from central inventory.	Rejected	2026-12-01	Rejected by Admin	f
+7ac99654-2314-4a5a-9e21-a0362e6f4819	29a2525d-c9fa-453b-985f-1cfbe41852f5	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	Asset needed for employee: Sana Malik (Chairs). Please assign from central inventory.	Rejected	2026-12-01	Rejected by Admin	f
+ac164f5f-f1e9-4dcf-979e-e2a12b17c3c9	29a2525d-c9fa-453b-985f-1cfbe41852f5	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	Asset needed for employee: Sana Malik (Chairs). Please assign from central inventory.	Rejected	2026-12-01	Rejected by Admin	f
 \.
 
 
 --
--- TOC entry 5139 (class 0 OID 16472)
--- Dependencies: 227
+-- Data for Name: asset_assignments; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.asset_assignments (assignment_id, assigned_on, returned_on, asset_id, employee_id, assigned_by) FROM stdin;
+\.
+
+
+--
 -- Data for Name: asset_categories; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -503,8 +592,6 @@ ee593654-5605-4e00-8439-3a63ba96e1cd	Furniture	\N
 
 
 --
--- TOC entry 5141 (class 0 OID 16514)
--- Dependencies: 229
 -- Data for Name: asset_documents; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -513,45 +600,47 @@ COPY public.asset_documents (doc_no, doc_type, file_url, asset_id) FROM stdin;
 
 
 --
--- TOC entry 5142 (class 0 OID 16526)
--- Dependencies: 230
 -- Data for Name: asset_requests; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.asset_requests (request_id, request_date, status, employee_id, category_id, reason, manager_comment) FROM stdin;
-4b0bf199-bbba-459c-b19b-65737ad235c1	2026-11-26	Approved	50505050-5050-5050-5050-505050505050	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	EXISTING CHAIR IS BROKER	\N
-3bfc4194-0b67-4a18-a10f-a0a6d01b057b	2026-11-26	Rejected	66666666-6666-6666-6666-666666666666	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	Replacemnet of previous one	\N
-5aec58ff-4026-462e-bfbc-f2aed4e9ddad	2026-11-26	Rejected	10101010-1010-1010-1010-101010101010	9dd034db-7a51-4be0-89ff-3c03631e5aa5	replacement	\N
-61b30565-0954-4b42-99f2-686f6d8cac16	2026-11-26	Approved	10101010-1010-1010-1010-101010101010	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	remplacement	\N
-1d2136d3-9314-4aea-969e-c5a341dc5dfa	2026-11-26	Rejected	4c9201fa-d729-4fce-953a-aecede829e3f	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	New joinee	N/A\n
-62a6a7e9-24e8-4ebd-8e3e-b1d7970d3809	2026-11-26	Approved	4c9201fa-d729-4fce-953a-aecede829e3f	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	new joinee	Request Approved
-664d5c36-76c5-41f9-bbd8-d4b2fece7cb9	2026-11-26	Approved	10101010-1010-1010-1010-101010101010	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	n/a	Request Approved
-8c3a2b75-878d-46dc-8656-907106585ef3	2026-11-27	Rejected	10101010-1010-1010-1010-101010101010	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	new joinee	n/a
-2cbcb974-1393-4b04-bfad-53f5818c8e59	2026-11-27	Approved	10101010-1010-1010-1010-101010101010	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	replacement of old chair	Request Approved
-eac35bd3-637e-4f74-a7a8-01bcf7573e1e	2026-11-27	Approved	10101010-1010-1010-1010-101010101010	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	broken chair	Request Approved
-73fc8319-662c-485b-a506-b2dd2eee9d28	2026-11-27	Approved	10101010-1010-1010-1010-101010101010	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	n/a	Request Approved
+COPY public.asset_requests (request_id, request_date, status, employee_id, category_id, reason, manager_comment, is_read, rm_comment) FROM stdin;
+d325c42c-81d5-4440-baa4-3c26ce29d0fe	2026-12-01	Approved_By_Manager	10101010-1010-1010-1010-101010101010	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	new joinee	Approved by Manager. Forwarded to Reporting Manager.	f	\N
+33776ea7-300a-4f9f-8258-228c046b5a70	2026-12-01	Pending	99999999-9999-9999-9999-999999999999	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	n/a	\N	f	\N
+6af86900-8c71-412b-9599-254e244dafb5	2026-12-01	Pending	99999999-9999-9999-9999-999999999999	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	n/a	\N	f	\N
+d27f38aa-6d66-4f62-9eb2-3b35a3dbaa60	2026-12-01	Approved_By_Manager	10101010-1010-1010-1010-101010101010	4aea922b-7d09-4c70-9c37-e5aa26a0a052	n/a	Approved by Manager. Forwarded to Reporting Manager.	f	\N
+96c9e401-adfe-4edf-aaf3-67f45a4703cc	2026-12-01	Pending	99999999-9999-9999-9999-999999999999	4aea922b-7d09-4c70-9c37-e5aa26a0a052	n/a	\N	f	\N
+39c4f4ad-8f82-4aef-9ecc-0d1e2201bc66	2026-12-01	Rejected	10101010-1010-1010-1010-101010101010	4aea922b-7d09-4c70-9c37-e5aa26a0a052	n/a	not needed	t	\N
+9d07eb6f-c959-4cee-be43-66c33d403a65	2026-12-01	Rejected	10101010-1010-1010-1010-101010101010	ee593654-5605-4e00-8439-3a63ba96e1cd	n/a	n/a	t	\N
+f7ddacf0-05a3-4f98-a0f5-783271a190b1	2026-12-01	Approved_By_Manager	10101010-1010-1010-1010-101010101010	9dd034db-7a51-4be0-89ff-3c03631e5aa5	n.a	Approved by Manager. Forwarded to Reporting Manager.	f	\N
+a3a2a8cc-1a1b-482a-8bff-32a5a3f1c56d	2026-12-01	Pending	99999999-9999-9999-9999-999999999999	9dd034db-7a51-4be0-89ff-3c03631e5aa5	nno valid reason	\N	f	\N
+5537f9bb-ff02-42cf-bfb2-273a273f1260	2026-12-01	Pending	99999999-9999-9999-9999-999999999999	ee593654-5605-4e00-8439-3a63ba96e1cd	n/a	\N	f	\N
+7dce38ad-492a-44cc-945f-817bcc5ff383	2026-12-01	Approved_By_Manager	10101010-1010-1010-1010-101010101010	0c192a7b-a9d2-4f24-98f4-2142f37dc69d	n/a	Approved by Manager. Forwarded to Reporting Manager.	f	\N
+92a0f03b-56d3-4d8e-9688-afcc71ab88f3	2026-12-01	Pending	99999999-9999-9999-9999-999999999999	0c192a7b-a9d2-4f24-98f4-2142f37dc69d	no valid reason	\N	f	\N
+a0101ef9-3406-4b1a-a772-bfb97ac82a66	2026-12-01	Approved_By_Manager	10101010-1010-1010-1010-101010101010	ee593654-5605-4e00-8439-3a63ba96e1cd	n.a	Approved by Manager. Forwarded to Reporting Manager.	f	\N
+a48ef845-55e5-4e29-897e-4db8ef682f39	2026-12-01	Pending	44444444-4444-4444-4444-444444444444	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	n/a	\N	f	\N
+f90d8236-68c5-4fcd-8a2a-9f5c4a9a5898	2026-12-01	Pending	44444444-4444-4444-4444-444444444444	ee593654-5605-4e00-8439-3a63ba96e1cd	n/a	\N	f	\N
+5a054d6e-57c0-49bc-a132-79e79054da75	2026-12-01	Pending	44444444-4444-4444-4444-444444444444	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	na	\N	f	\N
+6452dc49-1fd8-41bd-8c72-843779ea42e9	2026-12-01	Approved_By_RM	10101010-1010-1010-1010-101010101010	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	new joinee	Approved by Manager. Forwarded to Reporting Manager.	f	Approved by Reporting Manager
+303201e5-11f4-4fe8-8422-20e4df17ea8f	2026-12-01	Approved_By_RM	55555555-5555-5555-5555-555555555555	ee593654-5605-4e00-8439-3a63ba96e1cd	n/a	Approved by Manager. Forwarded to Reporting Manager.	f	Approved by Reporting Manager
+ed6c7913-f98a-441e-a6bf-a23e610a8217	2026-12-01	Pending	44444444-4444-4444-4444-444444444444	0c192a7b-a9d2-4f24-98f4-2142f37dc69d	new joinee  ,look into it	\N	f	\N
+a4d5d682-e569-4ca2-ae02-f2c92fb7188f	2026-12-01	Rejected	55555555-5555-5555-5555-555555555555	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	n/a	Approved by Manager. Forwarded to Reporting Manager.	t	no valid reason is given
+6db0f4c1-d053-49c0-812b-808464119af3	2026-12-01	Rejected	55555555-5555-5555-5555-555555555555	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	new joinee	Approved by Manager. Forwarded to Reporting Manager.	t	\N
+d860a7cf-dc15-4086-a00b-7ba1378b0e36	2026-12-01	Rejected	55555555-5555-5555-5555-555555555555	0c192a7b-a9d2-4f24-98f4-2142f37dc69d	new joinee	Approved by Manager. Forwarded to Reporting Manager.	t	\N
+bcfc8982-71db-4814-ac34-76743ffb5c67	2026-12-01	Pending	55555555-5555-5555-5555-555555555555	4aea922b-7d09-4c70-9c37-e5aa26a0a052	NA	\N	f	\N
 \.
 
 
 --
--- TOC entry 5146 (class 0 OID 16589)
--- Dependencies: 234
 -- Data for Name: asset_returns; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.asset_returns (return_id, return_date, condition, assignment_id, status, manager_comment, employee_id, asset_id, reason, manager_action) FROM stdin;
-d1c6486f-07d1-4233-a492-1703206d13f2	2026-11-26	Needs Repair	\N	Approved	Return accepted. Asset returned to inventory.	10101010-1010-1010-1010-101010101010	897d966a-2e15-46b3-a818-3f737e22417e	n/a	\N
-e80ccbf4-386a-42c2-9db6-0c69769f420c	2026-11-26	Needs Repair	\N	Approved	\N	50505050-5050-5050-5050-505050505050	6f10aab7-9cc9-4849-8aba-1457fed33057	n/a\n	Retired
-42d027b9-3bdd-4bde-96a4-3e494ee8d075	2026-11-27	Good	\N	Rejected	Return rejected by manager	10101010-1010-1010-1010-101010101010	d765015b-01a1-4e9c-a823-154551c61129	n/a	\N
-c71621ca-f684-468c-8359-ef5e795ce5db	2026-11-27	Damaged	\N	Approved	\N	10101010-1010-1010-1010-101010101010	d765015b-01a1-4e9c-a823-154551c61129	need a new one	Available
-0b746bbc-888b-4aa7-ab0c-e9049ffc2452	2026-11-27	Good	\N	Approved	\N	10101010-1010-1010-1010-101010101010	897d966a-2e15-46b3-a818-3f737e22417e	n/a	Retired
-82ce9b5c-989c-43f9-badc-4eac421f3868	2026-11-27	Good	\N	Approved	\N	10101010-1010-1010-1010-101010101010	d35c2484-aa5f-4d33-aa33-aafc02c807af	n/a	Available
+COPY public.asset_returns (return_id, return_date, condition, assignment_id, status, manager_comment, employee_id, asset_id, reason, manager_action, fine_amount, is_read, fine_applied_by, rm_comment, fine_paid) FROM stdin;
+1266e36d-194a-4b6f-ba72-ce4b2bc64728	2026-12-01	Damaged	\N	Approved_By_RM	look into this	10101010-1010-1010-1010-101010101010	897d966a-2e15-46b3-a818-3f737e22417e	na	Under Maintenance	6000.00	f	76952dc0-1f42-4f45-95fa-34e284c06d0b	Must pay this fine	f
+94c4b92a-ccdc-4be4-9789-3bcfab38e23c	2026-12-01	Needs Repair	\N	Completed	look inito his\n | Fine Paid	55555555-5555-5555-5555-555555555555	906a21c0-7834-4572-81af-03a92db3421b	n/a\n	Under Maintenance	6000.00	f	29a2525d-c9fa-453b-985f-1cfbe41852f5	Asset returned - Condition: Under Maintenance	t
 \.
 
 
 --
--- TOC entry 5145 (class 0 OID 16577)
--- Dependencies: 233
 -- Data for Name: asset_transfers; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -560,18 +649,14 @@ COPY public.asset_transfers (transfer_id, transfer_date, reason, assignment_id) 
 
 
 --
--- TOC entry 5140 (class 0 OID 16485)
--- Dependencies: 228
 -- Data for Name: assets; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.assets (asset_id, asset_tag, serial_number, status, purchase_date, category_id, vendor_id, location_id, dept_id) FROM stdin;
-897d966a-2e15-46b3-a818-3f737e22417e	CHAIR-EXEC-101	SN-CHR-101	Retired	2023-08-01	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	32522431-8976-4268-827c-cc9620bb79c0	4ee4ea5b-2c5e-4341-9800-d9dc63dc8099	6ce87f70-9b52-4396-970b-d9b8df0dff4a
 e1c15fa4-2c2e-4e5b-991f-efc3326155e5	MON-DELL-101	SN-MON-101	Available	2023-10-20	9dd034db-7a51-4be0-89ff-3c03631e5aa5	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
 b8ba237b-a30d-45ba-ba14-8ddba09b12c6	PROJ-EPSON-101	SN-PRJ-101	Available	2023-10-10	0c192a7b-a9d2-4f24-98f4-2142f37dc69d	1002d7c3-fafc-41b0-a31d-8dbb98229f15	4ee4ea5b-2c5e-4341-9800-d9dc63dc8099	821d3afb-4f9a-4a02-9653-c06931f1a17a
 02fe7704-bcde-4cee-a9a0-278283e830c9	DELL-LAP-100	SN-DELL-100	Assigned	2023-11-20	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
 baa35eda-2792-4001-af30-be194e993f77	CHAIR-OFF-200	SN-CHAIR-200	Available	2023-11-21	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	32522431-8976-4268-827c-cc9620bb79c0	29f3fdcc-234e-4bc5-96b3-b606e9a31016	821d3afb-4f9a-4a02-9653-c06931f1a17a
-d35c2484-aa5f-4d33-aa33-aafc02c807af	SALES-LAP-002	SN-SLS-442	Assigned	2022-10-05	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	29f3fdcc-234e-4bc5-96b3-b606e9a31016	6ce87f70-9b52-4396-970b-d9b8df0dff4a
 5fc68272-5fdf-470a-aea9-c684af1bb52e	CHAIR-STAFF-101	SN-CHR-102	Assigned	2023-08-15	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	32522431-8976-4268-827c-cc9620bb79c0	29f3fdcc-234e-4bc5-96b3-b606e9a31016	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
 5b641605-3d67-4db4-a954-24b4d6aed52b	MACBOOK-PRO-101	SN-MAC-101	Available	2023-11-01	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	9051e828-8bb0-4276-8a9e-a19ae42e5e6e	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
 aaaf5120-3fe5-41ac-893c-4606f3e6c236	DELL-LAP-102	SN-DELL-102	Available	2023-12-05	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
@@ -587,22 +672,22 @@ e82b997f-a391-4e62-836a-b3fcb5a980f4	IT-HP-003	SN-IT-113	Available	2022-11-20	7f
 eabc731e-59e4-4fb6-8b8c-aafdfdd22f33	HR-CHAIR-002	SN-HR-222	Available	2022-08-15	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	32522431-8976-4268-827c-cc9620bb79c0	558a80e7-439b-4af1-941b-40623e8a4b0f	821d3afb-4f9a-4a02-9653-c06931f1a17a
 b3e4c906-48d3-429d-901f-ac4280610fb7	HR-DESK-003	SN-HR-223	Available	2021-12-10	4aea922b-7d09-4c70-9c37-e5aa26a0a052	32522431-8976-4268-827c-cc9620bb79c0	d05734ab-0623-4dc3-9764-70ef592292a2	821d3afb-4f9a-4a02-9653-c06931f1a17a
 664042d2-b1fe-487d-a867-c90528a2f04c	HR-DESK-004	SN-HR-224	Available	2021-12-10	4aea922b-7d09-4c70-9c37-e5aa26a0a052	32522431-8976-4268-827c-cc9620bb79c0	d05734ab-0623-4dc3-9764-70ef592292a2	821d3afb-4f9a-4a02-9653-c06931f1a17a
-906a21c0-7834-4572-81af-03a92db3421b	FIN-LAP-001	SN-FIN-331	Available	2023-09-01	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	d05734ab-0623-4dc3-9764-70ef592292a2	8fdf2208-eae9-4e3f-a22c-f5b31a674d30
 03ac62f9-0677-4429-a9bb-a71304f3027a	FIN-LAP-002	SN-FIN-332	Available	2023-10-15	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	d05734ab-0623-4dc3-9764-70ef592292a2	8fdf2208-eae9-4e3f-a22c-f5b31a674d30
 e02e26cf-30ae-4e82-a44c-9bbde7769a94	FIN-MON-003	SN-FIN-333	Available	2022-04-20	9dd034db-7a51-4be0-89ff-3c03631e5aa5	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	d05734ab-0623-4dc3-9764-70ef592292a2	8fdf2208-eae9-4e3f-a22c-f5b31a674d30
 4e452da4-b110-432a-8689-59c2950c27c6	OPS-DESK-002	SN-OPS-552	Available	2021-06-15	4aea922b-7d09-4c70-9c37-e5aa26a0a052	32522431-8976-4268-827c-cc9620bb79c0	8c2d878e-1ad9-4da2-9562-b61319c2306c	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
 f6467f9c-c8df-4199-bf72-4678e054b532	PRO-LAP-001	SN-PRO-661	Available	2022-01-20	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	8c2d878e-1ad9-4da2-9562-b61319c2306c	242605b2-f6cc-40b2-adee-a3ab43a1dfd2
 e998b69f-afc1-4821-a052-38ae98744319	PRO-MON-002	SN-PRO-662	Available	2024-01-10	9dd034db-7a51-4be0-89ff-3c03631e5aa5	5b306a1a-e685-48ac-ad04-bb37c6e7439b	8c2d878e-1ad9-4da2-9562-b61319c2306c	242605b2-f6cc-40b2-adee-a3ab43a1dfd2
 b1d7a724-62ec-4c23-a6b4-47a58d047a90	DELL-LAP-101	SN-DELL-101	Assigned	2023-12-01	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
-6f10aab7-9cc9-4849-8aba-1457fed33057	OPS-LAP-001	SN-OPS-551	Retired	2023-11-11	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	8c2d878e-1ad9-4da2-9562-b61319c2306c	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
-d05514f8-fff0-455a-a49a-e14f7287f276	SALES-CHAIR-003	SN-SLS-443	Assigned	2019-03-15	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	32522431-8976-4268-827c-cc9620bb79c0	29f3fdcc-234e-4bc5-96b3-b606e9a31016	6ce87f70-9b52-4396-970b-d9b8df0dff4a
 d765015b-01a1-4e9c-a823-154551c61129	SALES-LAP-001	SN-SLS-441	Assigned	2023-07-11	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	9051e828-8bb0-4276-8a9e-a19ae42e5e6e	29f3fdcc-234e-4bc5-96b3-b606e9a31016	6ce87f70-9b52-4396-970b-d9b8df0dff4a
+6f10aab7-9cc9-4849-8aba-1457fed33057	OPS-LAP-001	SN-OPS-551	Available	2023-11-11	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	8c2d878e-1ad9-4da2-9562-b61319c2306c	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
+d35c2484-aa5f-4d33-aa33-aafc02c807af	SALES-LAP-002	SN-SLS-442	Available	2022-10-05	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	29f3fdcc-234e-4bc5-96b3-b606e9a31016	6ce87f70-9b52-4396-970b-d9b8df0dff4a
+d05514f8-fff0-455a-a49a-e14f7287f276	SALES-CHAIR-003	SN-SLS-443	Available	2019-03-15	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	32522431-8976-4268-827c-cc9620bb79c0	29f3fdcc-234e-4bc5-96b3-b606e9a31016	6ce87f70-9b52-4396-970b-d9b8df0dff4a
+897d966a-2e15-46b3-a818-3f737e22417e	CHAIR-EXEC-101	SN-CHR-101	Under Maintenance	2023-08-01	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	32522431-8976-4268-827c-cc9620bb79c0	4ee4ea5b-2c5e-4341-9800-d9dc63dc8099	6ce87f70-9b52-4396-970b-d9b8df0dff4a
+906a21c0-7834-4572-81af-03a92db3421b	FIN-LAP-001	SN-FIN-331	Under Maintenance	2023-09-01	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	d05734ab-0623-4dc3-9764-70ef592292a2	8fdf2208-eae9-4e3f-a22c-f5b31a674d30
 \.
 
 
 --
--- TOC entry 5150 (class 0 OID 16637)
--- Dependencies: 238
 -- Data for Name: audits; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -611,8 +696,6 @@ COPY public.audits (audit_id, audit_date, findings, asset_id) FROM stdin;
 
 
 --
--- TOC entry 5136 (class 0 OID 16433)
--- Dependencies: 224
 -- Data for Name: departments; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -627,8 +710,6 @@ COPY public.departments (department_id, department_name, location_id) FROM stdin
 
 
 --
--- TOC entry 5149 (class 0 OID 16625)
--- Dependencies: 237
 -- Data for Name: depreciation; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -637,36 +718,38 @@ COPY public.depreciation (depreciation_id, rate, value, asset_id) FROM stdin;
 
 
 --
--- TOC entry 5137 (class 0 OID 16446)
--- Dependencies: 225
 -- Data for Name: employees; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.employees (employee_id, name, contact, department_id, user_id, manager_id, cnic, joining_date, designation, address, emergency_contact) FROM stdin;
-11111111-1111-1111-1111-111111111111	Ayesha Khan	03001112221	821d3afb-4f9a-4a02-9653-c06931f1a17a	11111111-0000-0000-0000-000000000001	\N	42101-1111111-1	2022-01-10	HR Manager	\N	\N
-22222222-2222-2222-2222-222222222222	Zainab Fatima	03001112222	821d3afb-4f9a-4a02-9653-c06931f1a17a	22222222-0000-0000-0000-000000000001	11111111-1111-1111-1111-111111111111	42101-1111111-2	2023-03-15	HR Executive	\N	\N
-33333333-3333-3333-3333-333333333333	Omar Farooq	03001112223	821d3afb-4f9a-4a02-9653-c06931f1a17a	33333333-0000-0000-0000-000000000001	11111111-1111-1111-1111-111111111111	42101-1111111-3	2023-08-20	Recruiter	\N	\N
-44444444-4444-4444-4444-444444444444	Bilal Ahmed	03002223331	8fdf2208-eae9-4e3f-a22c-f5b31a674d30	44444444-0000-0000-0000-000000000001	\N	42101-2222222-1	2021-11-05	Finance Manager	\N	\N
-55555555-5555-5555-5555-555555555555	Sana Malik	03002223332	8fdf2208-eae9-4e3f-a22c-f5b31a674d30	55555555-0000-0000-0000-000000000001	44444444-4444-4444-4444-444444444444	42101-2222222-2	2023-02-14	Accountant	\N	\N
-66666666-6666-6666-6666-666666666666	Hamza Ali	03002223333	8fdf2208-eae9-4e3f-a22c-f5b31a674d30	66666666-0000-0000-0000-000000000001	44444444-4444-4444-4444-444444444444	42101-2222222-3	2023-09-01	Financial Analyst	\N	\N
-99999999-9999-9999-9999-999999999999	Sara Ali	03004445551	6ce87f70-9b52-4396-970b-d9b8df0dff4a	99999999-0000-0000-0000-000000000001	\N	42101-4444444-1	2022-07-01	Sales Manager	\N	\N
-10101010-1010-1010-1010-101010101010	Usman Tariq	03004445552	6ce87f70-9b52-4396-970b-d9b8df0dff4a	10101010-0000-0000-0000-000000000001	99999999-9999-9999-9999-999999999999	42101-4444444-2	2023-05-12	Sales Executive	\N	\N
-20202020-2020-2020-2020-202020202020	Maryam Javed	03004445553	6ce87f70-9b52-4396-970b-d9b8df0dff4a	20202020-0000-0000-0000-000000000001	99999999-9999-9999-9999-999999999999	42101-4444444-3	2023-10-01	Marketing Officer	\N	\N
-30303030-3030-3030-3030-303030303030	Imran Khan	03005556661	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a	30303030-0000-0000-0000-000000000001	\N	42101-5555555-1	2021-09-15	Operations Manager	\N	\N
-50505050-5050-5050-5050-505050505050	Nida Yasir	03005556663	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a	50505050-0000-0000-0000-000000000001	30303030-3030-3030-3030-303030303030	42101-5555555-3	2023-11-20	Logistics Officer	\N	\N
-60606060-6060-6060-6060-606060606060	Tariq Mehmood	03006667771	242605b2-f6cc-40b2-adee-a3ab43a1dfd2	60606060-0000-0000-0000-000000000001	\N	42101-6666666-1	2022-02-20	Procurement Manager	\N	\N
-70707070-7070-7070-7070-707070707070	Kashif Ali	03006667772	242605b2-f6cc-40b2-adee-a3ab43a1dfd2	70707070-0000-0000-0000-000000000001	60606060-6060-6060-6060-606060606060	42101-6666666-2	2023-01-10	Purchasing Officer	\N	\N
-80808080-8080-8080-8080-808080808080	Sadia Imam	03006667773	242605b2-f6cc-40b2-adee-a3ab43a1dfd2	80808080-0000-0000-0000-000000000001	60606060-6060-6060-6060-606060606060	42101-6666666-3	2023-06-25	Vendor Coordinator	\N	\N
-77777777-7777-7777-7777-777777777777	Faisal Khan	03003334441	9558de8d-9fe3-4ae0-94dc-4f67230d9313	77777777-0000-0000-0000-000000000001	\N	42101-3333333-1	2023-04-10	Network Admin		
-c37b566a-6d84-4a83-9936-0bb669551422	mysa	03001234567	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a	8f1e3ae4-b4f3-4b3e-b0a5-b97ce84cf84b	\N	42101-14444567-8	2026-11-09	HR Executive	Street 1	v
-4c9201fa-d729-4fce-953a-aecede829e3f	 Hira Noor	 03003334442 	9558de8d-9fe3-4ae0-94dc-4f67230d9313	c9188188-e359-4cd4-a57c-bbdc8981073a	77777777-7777-7777-7777-777777777777	42101-3333333-2	2026-12-21	System Analyst	\N	\N
-40404040-4040-4040-4040-404040404040	Adeel 	03005556661	821d3afb-4f9a-4a02-9653-c06931f1a17a	40404040-0000-0000-0000-000000000001	30303030-3030-3030-3030-303030303030	42101-5551555-0	2022-12-01	Operations Executive		
+COPY public.employees (employee_id, name, contact, department_id, user_id, manager_id, cnic, joining_date, designation, address, emergency_contact, reporting_manager_id) FROM stdin;
+6fcdc7b7-0064-4bfd-afaa-6ee4b4305e0d	IT Head (RM)	\N	9558de8d-9fe3-4ae0-94dc-4f67230d9313	af74249f-ebb2-4450-86ff-2dd13dfc6547	\N	\N	\N	IT Director	\N	\N	\N
+3bd57d34-28c8-425c-bf83-aa2eb1e160f6	HR Head (RM)	\N	821d3afb-4f9a-4a02-9653-c06931f1a17a	9caf7742-ab94-4c1d-845c-8911f8d6f2f5	\N	\N	\N	HR Director	\N	\N	\N
+29a2525d-c9fa-453b-985f-1cfbe41852f5	Finance Head (RM)	\N	8fdf2208-eae9-4e3f-a22c-f5b31a674d30	5646641b-3b02-4128-a17e-32f92d0adaa3	\N	\N	\N	Finance Director	\N	\N	\N
+76952dc0-1f42-4f45-95fa-34e284c06d0b	Sales Head (RM)	\N	6ce87f70-9b52-4396-970b-d9b8df0dff4a	2f65b255-4451-4ebc-b48e-0c2d03b5d2b4	\N	\N	\N	Sales Director	\N	\N	\N
+f64ed2da-f946-45a7-ac15-e248cf799aa9	Operations Head (RM)	\N	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a	8d3a6449-8387-4981-b594-4b66b525401f	\N	\N	\N	Operations Director	\N	\N	\N
+de31ab48-0b1f-475e-b156-5fafe11c563b	Procurement Head (RM)	\N	242605b2-f6cc-40b2-adee-a3ab43a1dfd2	1a7c36fc-3b2c-4e18-be94-9ce09fad7de9	\N	\N	\N	Procurement Director	\N	\N	\N
+4c9201fa-d729-4fce-953a-aecede829e3f	 Hira Noor	 03003334442 	9558de8d-9fe3-4ae0-94dc-4f67230d9313	c9188188-e359-4cd4-a57c-bbdc8981073a	77777777-7777-7777-7777-777777777777	42101-3333333-2	2026-12-21	System Analyst	\N	\N	6fcdc7b7-0064-4bfd-afaa-6ee4b4305e0d
+77777777-7777-7777-7777-777777777777	Faisal Khan	03003334441	9558de8d-9fe3-4ae0-94dc-4f67230d9313	77777777-0000-0000-0000-000000000001	\N	42101-3333333-1	2023-04-10	Network Admin			6fcdc7b7-0064-4bfd-afaa-6ee4b4305e0d
+40404040-4040-4040-4040-404040404040	Adeel 	03005556661	821d3afb-4f9a-4a02-9653-c06931f1a17a	40404040-0000-0000-0000-000000000001	30303030-3030-3030-3030-303030303030	42101-5551555-0	2022-12-01	Operations Executive			3bd57d34-28c8-425c-bf83-aa2eb1e160f6
+33333333-3333-3333-3333-333333333333	Omar Farooq	03001112223	821d3afb-4f9a-4a02-9653-c06931f1a17a	33333333-0000-0000-0000-000000000001	11111111-1111-1111-1111-111111111111	42101-1111111-3	2023-08-20	Recruiter	\N	\N	3bd57d34-28c8-425c-bf83-aa2eb1e160f6
+22222222-2222-2222-2222-222222222222	Zainab Fatima	03001112222	821d3afb-4f9a-4a02-9653-c06931f1a17a	22222222-0000-0000-0000-000000000001	11111111-1111-1111-1111-111111111111	42101-1111111-2	2023-03-15	HR Executive	\N	\N	3bd57d34-28c8-425c-bf83-aa2eb1e160f6
+11111111-1111-1111-1111-111111111111	Ayesha Khan	03001112221	821d3afb-4f9a-4a02-9653-c06931f1a17a	11111111-0000-0000-0000-000000000001	\N	42101-1111111-1	2022-01-10	HR Manager	\N	\N	3bd57d34-28c8-425c-bf83-aa2eb1e160f6
+55555555-5555-5555-5555-555555555555	Sana Malik	03002223332	8fdf2208-eae9-4e3f-a22c-f5b31a674d30	55555555-0000-0000-0000-000000000001	44444444-4444-4444-4444-444444444444	42101-2222222-2	2023-02-14	Accountant	\N	\N	29a2525d-c9fa-453b-985f-1cfbe41852f5
+44444444-4444-4444-4444-444444444444	Bilal Ahmed	03002223331	8fdf2208-eae9-4e3f-a22c-f5b31a674d30	44444444-0000-0000-0000-000000000001	\N	42101-2222222-1	2021-11-05	Finance Manager	\N	\N	29a2525d-c9fa-453b-985f-1cfbe41852f5
+66666666-6666-6666-6666-666666666666	Hamza Ali	03002223333	8fdf2208-eae9-4e3f-a22c-f5b31a674d30	66666666-0000-0000-0000-000000000001	44444444-4444-4444-4444-444444444444	42101-2222222-3	2023-09-01	Financial Analyst	\N	\N	29a2525d-c9fa-453b-985f-1cfbe41852f5
+20202020-2020-2020-2020-202020202020	Maryam Javed	03004445553	6ce87f70-9b52-4396-970b-d9b8df0dff4a	20202020-0000-0000-0000-000000000001	99999999-9999-9999-9999-999999999999	42101-4444444-3	2023-10-01	Marketing Officer	\N	\N	76952dc0-1f42-4f45-95fa-34e284c06d0b
+10101010-1010-1010-1010-101010101010	Usman Tariq	03004445552	6ce87f70-9b52-4396-970b-d9b8df0dff4a	10101010-0000-0000-0000-000000000001	99999999-9999-9999-9999-999999999999	42101-4444444-2	2023-05-12	Sales Executive	\N	\N	76952dc0-1f42-4f45-95fa-34e284c06d0b
+99999999-9999-9999-9999-999999999999	Sara Ali	03004445551	6ce87f70-9b52-4396-970b-d9b8df0dff4a	99999999-0000-0000-0000-000000000001	\N	42101-4444444-1	2022-07-01	Sales Manager	\N	\N	76952dc0-1f42-4f45-95fa-34e284c06d0b
+c37b566a-6d84-4a83-9936-0bb669551422	mysa	03001234567	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a	8f1e3ae4-b4f3-4b3e-b0a5-b97ce84cf84b	\N	42101-14444567-8	2026-11-09	HR Executive	Street 1	v	f64ed2da-f946-45a7-ac15-e248cf799aa9
+50505050-5050-5050-5050-505050505050	Nida Yasir	03005556663	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a	50505050-0000-0000-0000-000000000001	30303030-3030-3030-3030-303030303030	42101-5555555-3	2023-11-20	Logistics Officer	\N	\N	f64ed2da-f946-45a7-ac15-e248cf799aa9
+30303030-3030-3030-3030-303030303030	Imran Khan	03005556661	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a	30303030-0000-0000-0000-000000000001	\N	42101-5555555-1	2021-09-15	Operations Manager	\N	\N	f64ed2da-f946-45a7-ac15-e248cf799aa9
+80808080-8080-8080-8080-808080808080	Sadia Imam	03006667773	242605b2-f6cc-40b2-adee-a3ab43a1dfd2	80808080-0000-0000-0000-000000000001	60606060-6060-6060-6060-606060606060	42101-6666666-3	2023-06-25	Vendor Coordinator	\N	\N	de31ab48-0b1f-475e-b156-5fafe11c563b
+70707070-7070-7070-7070-707070707070	Kashif Ali	03006667772	242605b2-f6cc-40b2-adee-a3ab43a1dfd2	70707070-0000-0000-0000-000000000001	60606060-6060-6060-6060-606060606060	42101-6666666-2	2023-01-10	Purchasing Officer	\N	\N	de31ab48-0b1f-475e-b156-5fafe11c563b
+60606060-6060-6060-6060-606060606060	Tariq Mehmood	03006667771	242605b2-f6cc-40b2-adee-a3ab43a1dfd2	60606060-0000-0000-0000-000000000001	\N	42101-6666666-1	2022-02-20	Procurement Manager	\N	\N	de31ab48-0b1f-475e-b156-5fafe11c563b
 \.
 
 
 --
--- TOC entry 5152 (class 0 OID 16664)
--- Dependencies: 240
 -- Data for Name: financial_records; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -675,8 +758,6 @@ COPY public.financial_records (financial_id, amount, transaction_type, asset_id)
 
 
 --
--- TOC entry 5135 (class 0 OID 16426)
--- Dependencies: 223
 -- Data for Name: locations; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -690,8 +771,6 @@ d05734ab-0623-4dc3-9764-70ef592292a2	Head Office	2nd Floor	Room 205
 
 
 --
--- TOC entry 5148 (class 0 OID 16613)
--- Dependencies: 236
 -- Data for Name: maintenance; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -700,8 +779,6 @@ COPY public.maintenance (maintenance_id, maintenance_date, cost, asset_id) FROM 
 
 
 --
--- TOC entry 5134 (class 0 OID 16418)
--- Dependencies: 222
 -- Data for Name: permissions; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -716,29 +793,14 @@ c8fa29c5-e05a-439b-8b25-629d7ac90870	ASSIGN_ASSET
 
 
 --
--- TOC entry 5143 (class 0 OID 16543)
--- Dependencies: 231
 -- Data for Name: request_approvals; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.request_approvals (approval_id, approval_status, approved_on, request_id, approved_by) FROM stdin;
-d89dcabd-ee1a-41fc-b454-74ddd972770a	Approved	2026-11-26	4b0bf199-bbba-459c-b19b-65737ad235c1	30303030-0000-0000-0000-000000000001
-63978d55-969a-4575-8561-a9c343486a69	Rejected	2026-11-26	3bfc4194-0b67-4a18-a10f-a0a6d01b057b	44444444-0000-0000-0000-000000000001
-f428fccd-b3d6-4591-9452-2e73a46091db	Rejected	2026-11-26	5aec58ff-4026-462e-bfbc-f2aed4e9ddad	99999999-0000-0000-0000-000000000001
-19176d88-5bcc-4f9c-915e-2d348557cc40	Approved	2026-11-26	61b30565-0954-4b42-99f2-686f6d8cac16	99999999-0000-0000-0000-000000000001
-d7df1f5b-0b12-4efd-9ee1-634f78bb8260	Rejected	2026-11-26	1d2136d3-9314-4aea-969e-c5a341dc5dfa	77777777-0000-0000-0000-000000000001
-20e939f0-8c8d-46fa-933e-a61cfe08e6f5	Approved	2026-11-26	62a6a7e9-24e8-4ebd-8e3e-b1d7970d3809	77777777-0000-0000-0000-000000000001
-90977f7c-df98-4cd4-9621-205cc7d96416	Approved	2026-11-26	664d5c36-76c5-41f9-bbd8-d4b2fece7cb9	99999999-0000-0000-0000-000000000001
-a4d695d4-efbb-4935-84b4-a3fb51401662	Rejected	2026-11-27	8c3a2b75-878d-46dc-8656-907106585ef3	99999999-0000-0000-0000-000000000001
-ef565663-1b4b-4830-992c-c478248de773	Approved	2026-11-27	2cbcb974-1393-4b04-bfad-53f5818c8e59	99999999-0000-0000-0000-000000000001
-0cd7677a-ed76-4c20-9a79-e47706e04788	Approved	2026-11-27	eac35bd3-637e-4f74-a7a8-01bcf7573e1e	99999999-0000-0000-0000-000000000001
-65edbd49-b41b-4215-90cb-8f893515f102	Approved	2026-11-27	73fc8319-662c-485b-a506-b2dd2eee9d28	99999999-0000-0000-0000-000000000001
 \.
 
 
 --
--- TOC entry 5155 (class 0 OID 16705)
--- Dependencies: 243
 -- Data for Name: role_permissions; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -757,8 +819,6 @@ be2bb751-0b5e-4572-8df4-9438b880d473	04f707c4-d209-415a-84b9-e5cf8b398a2e
 
 
 --
--- TOC entry 5133 (class 0 OID 16410)
--- Dependencies: 221
 -- Data for Name: roles; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -766,12 +826,11 @@ COPY public.roles (role_id, role_name) FROM stdin;
 2a22e2b7-5293-493d-9f44-901f64c35ae4	Admin
 fbd0f03e-e55d-47d6-a08e-d9979db04da9	Manager
 be2bb751-0b5e-4572-8df4-9438b880d473	Employee
+5c131f3f-ce08-4c8c-8fd5-58f503d2777c	Reporting Manager
 \.
 
 
 --
--- TOC entry 5151 (class 0 OID 16651)
--- Dependencies: 239
 -- Data for Name: status_history; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -780,8 +839,6 @@ COPY public.status_history (history_id, old_status, new_status, changed_at, asse
 
 
 --
--- TOC entry 5153 (class 0 OID 16676)
--- Dependencies: 241
 -- Data for Name: subscriptions; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -790,8 +847,6 @@ COPY public.subscriptions (subscription_id, license_key, expiry_date, asset_id) 
 
 
 --
--- TOC entry 5157 (class 0 OID 24928)
--- Dependencies: 245
 -- Data for Name: system_settings; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -801,8 +856,6 @@ COPY public.system_settings (id, primary_color, accent_color, bg_color, logo_url
 
 
 --
--- TOC entry 5154 (class 0 OID 16688)
--- Dependencies: 242
 -- Data for Name: user_roles; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -832,12 +885,16 @@ dbe2d143-21e5-4e3a-9541-b9d787f4d296	be2bb751-0b5e-4572-8df4-9438b880d473
 8f1e3ae4-b4f3-4b3e-b0a5-b97ce84cf84b	fbd0f03e-e55d-47d6-a08e-d9979db04da9
 c9188188-e359-4cd4-a57c-bbdc8981073a	be2bb751-0b5e-4572-8df4-9438b880d473
 40404040-0000-0000-0000-000000000001	2a22e2b7-5293-493d-9f44-901f64c35ae4
+af74249f-ebb2-4450-86ff-2dd13dfc6547	5c131f3f-ce08-4c8c-8fd5-58f503d2777c
+9caf7742-ab94-4c1d-845c-8911f8d6f2f5	5c131f3f-ce08-4c8c-8fd5-58f503d2777c
+5646641b-3b02-4128-a17e-32f92d0adaa3	5c131f3f-ce08-4c8c-8fd5-58f503d2777c
+2f65b255-4451-4ebc-b48e-0c2d03b5d2b4	5c131f3f-ce08-4c8c-8fd5-58f503d2777c
+8d3a6449-8387-4981-b594-4b66b525401f	5c131f3f-ce08-4c8c-8fd5-58f503d2777c
+1a7c36fc-3b2c-4e18-be94-9ce09fad7de9	5c131f3f-ce08-4c8c-8fd5-58f503d2777c
 \.
 
 
 --
--- TOC entry 5132 (class 0 OID 16396)
--- Dependencies: 220
 -- Data for Name: users; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -868,12 +925,16 @@ dbe2d143-21e5-4e3a-9541-b9d787f4d296	test.employee@techavenue.com	$2a$10$y2U2oRh
 60606060-0000-0000-0000-000000000001	tariq.proc@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Suspended	2026-11-25 02:08:13.06194
 c9188188-e359-4cd4-a57c-bbdc8981073a	hira.it@techavenue.com	$2a$10$uRA4OPmvGDrbfYnnfmb//enGvsj0H2rctVu4MaoXFc5d.97fNkSs2	Active	2026-11-26 00:53:42.48801
 33333333-0000-0000-0000-000000000001	omar.hr@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Suspended	2026-11-25 02:06:12.473684
+af74249f-ebb2-4450-86ff-2dd13dfc6547	it.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-12-01 04:24:32.889916
+9caf7742-ab94-4c1d-845c-8911f8d6f2f5	hr.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-12-01 04:24:32.889916
+5646641b-3b02-4128-a17e-32f92d0adaa3	finance.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-12-01 04:24:32.889916
+2f65b255-4451-4ebc-b48e-0c2d03b5d2b4	sales.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-12-01 04:24:32.889916
+8d3a6449-8387-4981-b594-4b66b525401f	ops.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-12-01 04:24:32.889916
+1a7c36fc-3b2c-4e18-be94-9ce09fad7de9	procurement.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-12-01 04:24:32.889916
 \.
 
 
 --
--- TOC entry 5138 (class 0 OID 16464)
--- Dependencies: 226
 -- Data for Name: vendors; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -887,8 +948,6 @@ COPY public.vendors (vendor_id, vendor_name, email, phone) FROM stdin;
 
 
 --
--- TOC entry 5147 (class 0 OID 16601)
--- Dependencies: 235
 -- Data for Name: warranties; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -897,8 +956,6 @@ COPY public.warranties (warranty_id, start_date, end_date, asset_id) FROM stdin;
 
 
 --
--- TOC entry 5165 (class 0 OID 0)
--- Dependencies: 244
 -- Name: system_settings_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -906,7 +963,14 @@ SELECT pg_catalog.setval('public.system_settings_id_seq', 1, true);
 
 
 --
--- TOC entry 4928 (class 2606 OID 16566)
+-- Name: admin_asset_requests admin_asset_requests_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.admin_asset_requests
+    ADD CONSTRAINT admin_asset_requests_pkey PRIMARY KEY (request_id);
+
+
+--
 -- Name: asset_assignments asset_assignments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -915,7 +979,6 @@ ALTER TABLE ONLY public.asset_assignments
 
 
 --
--- TOC entry 4914 (class 2606 OID 16479)
 -- Name: asset_categories asset_categories_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -924,7 +987,6 @@ ALTER TABLE ONLY public.asset_categories
 
 
 --
--- TOC entry 4922 (class 2606 OID 16520)
 -- Name: asset_documents asset_documents_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -933,7 +995,6 @@ ALTER TABLE ONLY public.asset_documents
 
 
 --
--- TOC entry 4924 (class 2606 OID 16532)
 -- Name: asset_requests asset_requests_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -942,7 +1003,6 @@ ALTER TABLE ONLY public.asset_requests
 
 
 --
--- TOC entry 4932 (class 2606 OID 16595)
 -- Name: asset_returns asset_returns_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -951,7 +1011,6 @@ ALTER TABLE ONLY public.asset_returns
 
 
 --
--- TOC entry 4930 (class 2606 OID 16583)
 -- Name: asset_transfers asset_transfers_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -960,7 +1019,6 @@ ALTER TABLE ONLY public.asset_transfers
 
 
 --
--- TOC entry 4918 (class 2606 OID 16493)
 -- Name: assets assets_asset_tag_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -969,7 +1027,6 @@ ALTER TABLE ONLY public.assets
 
 
 --
--- TOC entry 4920 (class 2606 OID 16491)
 -- Name: assets assets_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -978,7 +1035,6 @@ ALTER TABLE ONLY public.assets
 
 
 --
--- TOC entry 4940 (class 2606 OID 16645)
 -- Name: audits audits_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -987,7 +1043,6 @@ ALTER TABLE ONLY public.audits
 
 
 --
--- TOC entry 4902 (class 2606 OID 16440)
 -- Name: departments departments_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -996,7 +1051,6 @@ ALTER TABLE ONLY public.departments
 
 
 --
--- TOC entry 4938 (class 2606 OID 16631)
 -- Name: depreciation depreciation_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1005,7 +1059,6 @@ ALTER TABLE ONLY public.depreciation
 
 
 --
--- TOC entry 4906 (class 2606 OID 16734)
 -- Name: employees employees_cnic_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1014,7 +1067,6 @@ ALTER TABLE ONLY public.employees
 
 
 --
--- TOC entry 4908 (class 2606 OID 16453)
 -- Name: employees employees_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1023,7 +1075,6 @@ ALTER TABLE ONLY public.employees
 
 
 --
--- TOC entry 4944 (class 2606 OID 16670)
 -- Name: financial_records financial_records_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1032,7 +1083,6 @@ ALTER TABLE ONLY public.financial_records
 
 
 --
--- TOC entry 4900 (class 2606 OID 16432)
 -- Name: locations locations_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1041,7 +1091,6 @@ ALTER TABLE ONLY public.locations
 
 
 --
--- TOC entry 4936 (class 2606 OID 16619)
 -- Name: maintenance maintenance_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1050,7 +1099,6 @@ ALTER TABLE ONLY public.maintenance
 
 
 --
--- TOC entry 4898 (class 2606 OID 16425)
 -- Name: permissions permissions_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1059,7 +1107,6 @@ ALTER TABLE ONLY public.permissions
 
 
 --
--- TOC entry 4926 (class 2606 OID 16549)
 -- Name: request_approvals request_approvals_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1068,7 +1115,6 @@ ALTER TABLE ONLY public.request_approvals
 
 
 --
--- TOC entry 4950 (class 2606 OID 16711)
 -- Name: role_permissions role_permissions_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1077,7 +1123,6 @@ ALTER TABLE ONLY public.role_permissions
 
 
 --
--- TOC entry 4896 (class 2606 OID 16417)
 -- Name: roles roles_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1086,7 +1131,6 @@ ALTER TABLE ONLY public.roles
 
 
 --
--- TOC entry 4942 (class 2606 OID 16658)
 -- Name: status_history status_history_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1095,7 +1139,6 @@ ALTER TABLE ONLY public.status_history
 
 
 --
--- TOC entry 4946 (class 2606 OID 16682)
 -- Name: subscriptions subscriptions_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1104,7 +1147,6 @@ ALTER TABLE ONLY public.subscriptions
 
 
 --
--- TOC entry 4952 (class 2606 OID 24940)
 -- Name: system_settings system_settings_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1113,7 +1155,6 @@ ALTER TABLE ONLY public.system_settings
 
 
 --
--- TOC entry 4916 (class 2606 OID 16727)
 -- Name: asset_categories unique_category_name; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1122,7 +1163,6 @@ ALTER TABLE ONLY public.asset_categories
 
 
 --
--- TOC entry 4904 (class 2606 OID 16723)
 -- Name: departments unique_department_name; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1131,7 +1171,6 @@ ALTER TABLE ONLY public.departments
 
 
 --
--- TOC entry 4910 (class 2606 OID 16725)
 -- Name: vendors unique_vendor_name; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1140,7 +1179,6 @@ ALTER TABLE ONLY public.vendors
 
 
 --
--- TOC entry 4948 (class 2606 OID 16694)
 -- Name: user_roles user_roles_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1149,7 +1187,6 @@ ALTER TABLE ONLY public.user_roles
 
 
 --
--- TOC entry 4892 (class 2606 OID 16409)
 -- Name: users users_email_key; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1158,7 +1195,6 @@ ALTER TABLE ONLY public.users
 
 
 --
--- TOC entry 4894 (class 2606 OID 16407)
 -- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1167,7 +1203,6 @@ ALTER TABLE ONLY public.users
 
 
 --
--- TOC entry 4912 (class 2606 OID 16471)
 -- Name: vendors vendors_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1176,7 +1211,6 @@ ALTER TABLE ONLY public.vendors
 
 
 --
--- TOC entry 4934 (class 2606 OID 16607)
 -- Name: warranties warranties_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1185,7 +1219,22 @@ ALTER TABLE ONLY public.warranties
 
 
 --
--- TOC entry 4967 (class 2606 OID 16567)
+-- Name: admin_asset_requests admin_asset_requests_category_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.admin_asset_requests
+    ADD CONSTRAINT admin_asset_requests_category_id_fkey FOREIGN KEY (category_id) REFERENCES public.asset_categories(category_id);
+
+
+--
+-- Name: admin_asset_requests admin_asset_requests_rm_employee_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.admin_asset_requests
+    ADD CONSTRAINT admin_asset_requests_rm_employee_id_fkey FOREIGN KEY (rm_employee_id) REFERENCES public.employees(employee_id);
+
+
+--
 -- Name: asset_assignments asset_assignments_asset_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1194,7 +1243,6 @@ ALTER TABLE ONLY public.asset_assignments
 
 
 --
--- TOC entry 4968 (class 2606 OID 24920)
 -- Name: asset_assignments asset_assignments_assigned_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1203,7 +1251,6 @@ ALTER TABLE ONLY public.asset_assignments
 
 
 --
--- TOC entry 4969 (class 2606 OID 16572)
 -- Name: asset_assignments asset_assignments_employee_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1212,7 +1259,6 @@ ALTER TABLE ONLY public.asset_assignments
 
 
 --
--- TOC entry 4957 (class 2606 OID 16480)
 -- Name: asset_categories asset_categories_parent_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1221,7 +1267,6 @@ ALTER TABLE ONLY public.asset_categories
 
 
 --
--- TOC entry 4962 (class 2606 OID 16521)
 -- Name: asset_documents asset_documents_asset_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1230,7 +1275,6 @@ ALTER TABLE ONLY public.asset_documents
 
 
 --
--- TOC entry 4963 (class 2606 OID 16538)
 -- Name: asset_requests asset_requests_category_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1239,7 +1283,6 @@ ALTER TABLE ONLY public.asset_requests
 
 
 --
--- TOC entry 4964 (class 2606 OID 16533)
 -- Name: asset_requests asset_requests_employee_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1248,7 +1291,6 @@ ALTER TABLE ONLY public.asset_requests
 
 
 --
--- TOC entry 4971 (class 2606 OID 24995)
 -- Name: asset_returns asset_returns_asset_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1257,7 +1299,6 @@ ALTER TABLE ONLY public.asset_returns
 
 
 --
--- TOC entry 4972 (class 2606 OID 16596)
 -- Name: asset_returns asset_returns_assignment_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1266,7 +1307,6 @@ ALTER TABLE ONLY public.asset_returns
 
 
 --
--- TOC entry 4973 (class 2606 OID 24990)
 -- Name: asset_returns asset_returns_employee_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1275,7 +1315,6 @@ ALTER TABLE ONLY public.asset_returns
 
 
 --
--- TOC entry 4970 (class 2606 OID 16584)
 -- Name: asset_transfers asset_transfers_assignment_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1284,7 +1323,6 @@ ALTER TABLE ONLY public.asset_transfers
 
 
 --
--- TOC entry 4958 (class 2606 OID 16494)
 -- Name: assets assets_category_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1293,7 +1331,6 @@ ALTER TABLE ONLY public.assets
 
 
 --
--- TOC entry 4959 (class 2606 OID 16509)
 -- Name: assets assets_dept_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1302,7 +1339,6 @@ ALTER TABLE ONLY public.assets
 
 
 --
--- TOC entry 4960 (class 2606 OID 16504)
 -- Name: assets assets_location_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1311,7 +1347,6 @@ ALTER TABLE ONLY public.assets
 
 
 --
--- TOC entry 4961 (class 2606 OID 16499)
 -- Name: assets assets_vendor_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1320,7 +1355,6 @@ ALTER TABLE ONLY public.assets
 
 
 --
--- TOC entry 4977 (class 2606 OID 16646)
 -- Name: audits audits_asset_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1329,7 +1363,6 @@ ALTER TABLE ONLY public.audits
 
 
 --
--- TOC entry 4953 (class 2606 OID 16441)
 -- Name: departments departments_location_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1338,7 +1371,6 @@ ALTER TABLE ONLY public.departments
 
 
 --
--- TOC entry 4976 (class 2606 OID 16632)
 -- Name: depreciation depreciation_asset_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1347,7 +1379,6 @@ ALTER TABLE ONLY public.depreciation
 
 
 --
--- TOC entry 4954 (class 2606 OID 16454)
 -- Name: employees employees_department_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1356,7 +1387,6 @@ ALTER TABLE ONLY public.employees
 
 
 --
--- TOC entry 4955 (class 2606 OID 16728)
 -- Name: employees employees_manager_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1365,7 +1395,14 @@ ALTER TABLE ONLY public.employees
 
 
 --
--- TOC entry 4956 (class 2606 OID 16459)
+-- Name: employees employees_reporting_manager_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.employees
+    ADD CONSTRAINT employees_reporting_manager_id_fkey FOREIGN KEY (reporting_manager_id) REFERENCES public.employees(employee_id);
+
+
+--
 -- Name: employees employees_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1374,7 +1411,6 @@ ALTER TABLE ONLY public.employees
 
 
 --
--- TOC entry 4979 (class 2606 OID 16671)
 -- Name: financial_records financial_records_asset_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1383,7 +1419,6 @@ ALTER TABLE ONLY public.financial_records
 
 
 --
--- TOC entry 4975 (class 2606 OID 16620)
 -- Name: maintenance maintenance_asset_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1392,7 +1427,6 @@ ALTER TABLE ONLY public.maintenance
 
 
 --
--- TOC entry 4965 (class 2606 OID 16555)
 -- Name: request_approvals request_approvals_approved_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1401,7 +1435,6 @@ ALTER TABLE ONLY public.request_approvals
 
 
 --
--- TOC entry 4966 (class 2606 OID 16550)
 -- Name: request_approvals request_approvals_request_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1410,7 +1443,6 @@ ALTER TABLE ONLY public.request_approvals
 
 
 --
--- TOC entry 4983 (class 2606 OID 16717)
 -- Name: role_permissions role_permissions_permission_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1419,7 +1451,6 @@ ALTER TABLE ONLY public.role_permissions
 
 
 --
--- TOC entry 4984 (class 2606 OID 16712)
 -- Name: role_permissions role_permissions_role_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1428,7 +1459,6 @@ ALTER TABLE ONLY public.role_permissions
 
 
 --
--- TOC entry 4978 (class 2606 OID 16659)
 -- Name: status_history status_history_asset_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1437,7 +1467,6 @@ ALTER TABLE ONLY public.status_history
 
 
 --
--- TOC entry 4980 (class 2606 OID 16683)
 -- Name: subscriptions subscriptions_asset_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1446,7 +1475,6 @@ ALTER TABLE ONLY public.subscriptions
 
 
 --
--- TOC entry 4981 (class 2606 OID 16700)
 -- Name: user_roles user_roles_role_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1455,7 +1483,6 @@ ALTER TABLE ONLY public.user_roles
 
 
 --
--- TOC entry 4982 (class 2606 OID 16695)
 -- Name: user_roles user_roles_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1464,7 +1491,6 @@ ALTER TABLE ONLY public.user_roles
 
 
 --
--- TOC entry 4974 (class 2606 OID 16608)
 -- Name: warranties warranties_asset_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1472,11 +1498,9 @@ ALTER TABLE ONLY public.warranties
     ADD CONSTRAINT warranties_asset_id_fkey FOREIGN KEY (asset_id) REFERENCES public.assets(asset_id) ON DELETE CASCADE;
 
 
--- Completed on 2026-11-28 17:43:06
-
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict FtVBXknGiwyjgW6IYcgSczZqCqrUs7e081APegLSwY3jbVY146QUC6NAHimnftp
+\unrestrict Fp2pvLrwP3i3OxOq4UNoA6w6VDnhXiCqF3Joh8vIMjJrgTSLKtPUvlgbOGG1Es0
 

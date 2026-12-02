@@ -1,15 +1,12 @@
 import React, { useState } from 'react';
 import { 
-  useGetEmployeesQuery, 
-  useCreateEmployeeMutation, 
-  useUpdateEmployeeMutation, 
-  useDeleteEmployeeMutation,
-  useUpdateEmployeeStatusMutation 
+  useGetEmployeesQuery, useCreateEmployeeMutation, useUpdateEmployeeMutation, 
+  useDeleteEmployeeMutation, useUpdateEmployeeStatusMutation 
 } from '../features/employees/employeesApi';
 import { useGetDepartmentsQuery } from '../features/departments/departmentsApi'; 
 
 const EmployeesPage = () => {
-  const { data: employees, isLoading, isError, error } = useGetEmployeesQuery();
+  const { data: employees, isLoading } = useGetEmployeesQuery();
   const { data: departments } = useGetDepartmentsQuery();
   
   const [createEmployee, { isLoading: isCreating }] = useCreateEmployeeMutation();
@@ -22,33 +19,28 @@ const EmployeesPage = () => {
   const [formData, setFormData] = useState({
     name: '', contact: '', cnic: '', joining_date: '', designation: '',
     address: '', emergency_contact: '', email: '', password: '',
-    department_id: '', role_name: 'Employee', manager_id: '',
+    department_id: '', role_name: 'Employee', manager_id: '', reporting_manager_id: ''
   });
 
-  const handleInputChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  const handleInputChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      if (editId) {
-        await updateEmployee({ id: editId, data: formData }).unwrap();
-        alert('Employee updated successfully!');
-      } else {
-        await createEmployee(formData).unwrap();
-        alert('Employee created successfully!');
-      }
+      if (editId) await updateEmployee({ id: editId, data: formData }).unwrap();
+      else await createEmployee(formData).unwrap();
+      
+      alert('Saved successfully!');
       setShowForm(false);
       setEditId(null);
       resetForm();
     } catch (err) {
-      alert(err?.data?.message || err?.data?.error || 'Something went wrong while saving employee.');
+      alert(err?.data?.error || 'Something went wrong');
     }
   };
 
   const resetForm = () => {
-    setFormData({ name: '', contact: '', cnic: '', joining_date: '', designation: '', address: '', emergency_contact: '', email: '', password: '', department_id: '', role_name: 'Employee', manager_id: '' });
+    setFormData({ name: '', contact: '', cnic: '', joining_date: '', designation: '', address: '', emergency_contact: '', email: '', password: '', department_id: '', role_name: 'Employee', manager_id: '', reporting_manager_id: '' });
   };
 
   const handleEdit = (emp) => {
@@ -59,7 +51,8 @@ const EmployeesPage = () => {
       emergency_contact: emp.emergency_contact || '', email: emp.email,
       password: '', department_id: emp.department_id || '', 
       role_name: emp.role_name || 'Employee',
-      manager_id: emp.manager_id || ''
+      manager_id: emp.manager_id || '',
+      reporting_manager_id: emp.reporting_manager_id || ''
     });
     setEditId(emp.employee_id);
     setShowForm(true);
@@ -67,34 +60,21 @@ const EmployeesPage = () => {
 
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this employee?")) {
-      try {
-        await deleteEmployee(id).unwrap();
-      } catch (err) {
-        alert(err?.data?.message || 'Cannot delete employee. Suspend them instead.');
-      }
+      try { await deleteEmployee(id).unwrap(); } 
+      catch (err) { alert(err?.data?.message || 'Cannot delete employee.'); }
     }
   };
 
   const handleToggleStatus = async (id, currentStatus) => {
     const newStatus = currentStatus === 'Active' ? 'Suspended' : 'Active';
-    if (window.confirm(`Are you sure you want to ${newStatus === 'Active' ? 'Activate' : 'Suspend'} this employee?`)) {
-      try {
-        await updateStatus({ id, status: newStatus }).unwrap();
-      } catch (err) {
-        alert(err?.data?.message || 'Failed to update status');
-      }
+    if (window.confirm(`Are you sure you want to ${newStatus === 'Active' ? 'Activate' : 'Suspend'}?`)) {
+      try { await updateStatus({ id, status: newStatus }).unwrap(); } 
+      catch (err) { alert(err?.data?.message || 'Failed'); }
     }
   };
 
-  if (isError) {
-    return (
-      <div className="p-6">
-        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg shadow-md">
-          <p className="font-bold">Failed to load employees data.</p>
-        </div>
-      </div>
-    );
-  }
+  // Filter employees to show only those who can be reporting managers
+  const possibleReportingManagers = employees?.filter(emp => emp.role_name === 'Manager' || emp.role_name === 'Admin');
 
   return (
     <div className="p-6">
@@ -103,15 +83,15 @@ const EmployeesPage = () => {
         <button 
           onClick={() => { setShowForm(!showForm); setEditId(null); resetForm(); }}
           className="text-white px-4 py-2 rounded-lg font-semibold transition-all hover:opacity-90 shadow-sm"
-          style={{ backgroundColor: 'var(--primary-color)' }} // 🌟 Button Fix
+          style={{ backgroundColor: 'var(--primary-color)' }}
         >
-          {showForm ? 'Close Form' : '+ Add Employee'}
+          {showForm ? 'Close Form' : '+ Add User'}
         </button>
       </div>
 
       {showForm && (
         <div className="bg-white p-6 rounded-xl shadow-md mb-8 border border-gray-100">
-          <h2 className="text-xl font-bold mb-4">{editId ? 'Edit Employee' : 'Add New Employee'}</h2>
+          <h2 className="text-xl font-bold mb-4">{editId ? 'Edit User' : 'Add New User'}</h2>
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <input type="text" name="name" placeholder="Full Name *" value={formData.name} onChange={handleInputChange} required className="p-2 border rounded-lg" />
             <input type="email" name="email" placeholder="Email *" value={formData.email} onChange={handleInputChange} required disabled={!!editId} className="p-2 border rounded-lg disabled:bg-gray-100" />
@@ -129,19 +109,27 @@ const EmployeesPage = () => {
             <select name="role_name" value={formData.role_name} onChange={handleInputChange} className="p-2 border rounded-lg">
               <option value="Employee">Employee</option>
               <option value="Manager">Manager</option>
+              <option value="Reporting Manager">Reporting Manager</option> {/* 🌟 New Role */}
               <option value="Admin">Admin</option>
             </select>
 
-            <input type="text" name="address" placeholder="Address" value={formData.address} onChange={handleInputChange} className="p-2 border rounded-lg md:col-span-2" />
-            <input type="text" name="emergency_contact" placeholder="Emergency Contact" value={formData.emergency_contact} onChange={handleInputChange} className="p-2 border rounded-lg md:col-span-2" />
+            {/* 🌟 REPORTING MANAGER DROPDOWN (Manager or Reporting Manager ke liye) */}
+            {(formData.role_name === 'Manager' || formData.role_name === 'Reporting Manager') && (
+              <select name="reporting_manager_id" value={formData.reporting_manager_id} onChange={handleInputChange} className="p-2 border rounded-lg md:col-span-2">
+                <option value="">Select Reporting Manager (Optional)</option>
+                {possibleReportingManagers?.map(mgr => (
+                  <option key={mgr.employee_id} value={mgr.employee_id}>{mgr.name} ({mgr.designation})</option>
+                ))}
+              </select>
+            )}
 
             <button 
               type="submit" 
               disabled={isCreating || isUpdating} 
               className="md:col-span-2 text-white py-2 rounded-lg font-bold mt-2 transition-all disabled:opacity-50 hover:opacity-90"
-              style={{ backgroundColor: 'var(--primary-color)' }} // 🌟 Button Fix
+              style={{ backgroundColor: 'var(--primary-color)' }}
             >
-              {isCreating || isUpdating ? 'Saving...' : (editId ? 'Update Employee' : 'Create Employee')}
+              {isCreating || isUpdating ? 'Saving...' : (editId ? 'Update User' : 'Create User')}
             </button>
           </form>
         </div>
@@ -152,18 +140,14 @@ const EmployeesPage = () => {
           <thead className="bg-gray-50 border-b">
             <tr>
               <th className="p-4 font-semibold text-gray-600">Name & Email</th>
-              <th className="p-4 font-semibold text-gray-600">Role / Designation</th>
+              <th className="p-4 font-semibold text-gray-600">Role / Reporting Manager</th>
               <th className="p-4 font-semibold text-gray-600">Department</th>
               <th className="p-4 font-semibold text-gray-600">Status</th>
               <th className="p-4 font-semibold text-gray-600 text-right">Actions</th>
             </tr>
           </thead>
           <tbody>
-            {isLoading ? (
-              <tr><td colSpan="5" className="p-6 text-center text-gray-500">Loading employees...</td></tr>
-            ) : employees?.length === 0 ? (
-              <tr><td colSpan="5" className="p-6 text-center text-gray-500">No employees found. Click "+ Add Employee" to create one.</td></tr>
-            ) : (
+            {isLoading ? <tr><td colSpan="5" className="p-6 text-center">Loading...</td></tr> : 
               employees?.map(emp => (
                 <tr key={emp.employee_id} className="border-b hover:bg-gray-50 transition-colors">
                   <td className="p-4">
@@ -172,7 +156,7 @@ const EmployeesPage = () => {
                   </td>
                   <td className="p-4 text-sm text-gray-600">
                     <div className="font-medium text-gray-800">{emp.role_name || 'Employee'}</div>
-                    <div className="text-xs text-gray-500">{emp.designation || 'N/A'}</div>
+                    {emp.reporting_manager_name && <div className="text-xs text-blue-600">Reports to: {emp.reporting_manager_name}</div>}
                   </td>
                   <td className="p-4 text-sm text-gray-600">
                     {departments?.find(d => d.department_id === emp.department_id)?.department_name || 'N/A'}
@@ -183,30 +167,15 @@ const EmployeesPage = () => {
                     </span>
                   </td>
                   <td className="p-4 text-right">
-                    {/* 🌟 Actions Buttons Fix */}
-                    <button 
-                      onClick={() => handleEdit(emp)} 
-                      className="font-semibold mr-3 hover:underline"
-                      style={{ color: 'var(--primary-color)' }}
-                    >
-                      Edit
-                    </button>
-                    <button 
-                      onClick={() => handleToggleStatus(emp.employee_id, emp.status)} 
-                      className={`font-semibold mr-3 hover:underline ${emp.status === 'Active' ? 'text-orange-500' : 'text-green-600'}`}
-                    >
+                    <button onClick={() => handleEdit(emp)} className="font-semibold mr-3 hover:underline" style={{ color: 'var(--primary-color)' }}>Edit</button>
+                    <button onClick={() => handleToggleStatus(emp.employee_id, emp.status)} className={`font-semibold mr-3 hover:underline ${emp.status === 'Active' ? 'text-orange-500' : 'text-green-600'}`}>
                       {emp.status === 'Active' ? 'Suspend' : 'Activate'}
                     </button>
-                    <button 
-                      onClick={() => handleDelete(emp.employee_id)} 
-                      className="text-red-600 font-semibold hover:underline"
-                    >
-                      Delete
-                    </button>
+                    <button onClick={() => handleDelete(emp.employee_id)} className="text-red-600 font-semibold hover:underline">Delete</button>
                   </td>
                 </tr>
               ))
-            )}
+            }
           </tbody>
         </table>
       </div>

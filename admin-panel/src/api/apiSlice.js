@@ -11,8 +11,12 @@ export const apiSlice = createApi({
     },
   }),
   
-  // 🌟 Added 'Returns' tag
-  tagTypes: ['Assets', 'Employees', 'Departments', 'Vendors', 'Categories', 'Locations', 'Requests', 'Settings', 'Returns'],
+  // 🌟 Added 'AdminRequests' tag
+  tagTypes: [
+    'Assets', 'Employees', 'Departments', 'Vendors', 'Categories',
+    'Locations', 'Requests', 'Settings', 'Returns', 'Assignments',
+    'AdminRequests'
+  ],
   
   refetchOnMountOrArgChange: true,
   refetchOnFocus: true, 

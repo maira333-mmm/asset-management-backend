@@ -49,13 +49,21 @@ const Login = () => {
           role: result.role || 'Employee',
           employee_id: result.employee_id,
           department_id: result.department_id,
-          manager_id: result.manager_id
+          manager_id: result.manager_id,
+          reporting_manager_id: result.reporting_manager_id // ✅ Add this if needed
         }));
         form.reset();
         const userRole = result.role || 'Admin';
-        if (userRole === 'Admin') navigate("/admin/dashboard");
-        else if (userRole === 'Manager') navigate("/manager/dashboard"); 
-        else navigate("/employee/dashboard"); 
+        
+        if (userRole === 'Admin') {
+          navigate("/admin/dashboard");
+        } else if (userRole === 'Manager') {
+          navigate("/manager/dashboard"); 
+        } else if (userRole === 'Reporting Manager') {
+          navigate("/reporting-manager/dashboard"); // 🌟 New Redirect
+        } else {
+          navigate("/employee/dashboard"); 
+        }
       } else {
         setErrorMsg("Login failed: No token received.");
       }
@@ -77,13 +85,11 @@ const Login = () => {
           </div>
         )}
         
-        {/* Header Section */}
         <div className="p-8 text-center transition-colors duration-300" style={{ backgroundColor: 'var(--primary-color)' }}>
           <h1 className="text-3xl font-bold text-white mb-2">Tech Avenue</h1>
           <p className="text-sm opacity-80 text-white">Asset Management System</p>
         </div>
 
-        {/* Form Section */}
         <div className="p-8">
           <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">Sign In to Your Account</h2>
           
@@ -122,7 +128,7 @@ const Login = () => {
             <button 
               type="submit" disabled={loginLoading}
               className="w-full text-white uppercase text-sm py-3 rounded-lg font-bold tracking-wider transition-all disabled:opacity-50 hover:opacity-90 shadow-md"
-              style={{ backgroundColor: 'var(--primary-color)' }} // 🌟 DYNAMIC BUTTON
+              style={{ backgroundColor: 'var(--primary-color)' }}
             >
               {loginLoading ? 'Authenticating...' : 'Sign In'}
             </button>

@@ -1,11 +1,32 @@
-import React from 'react';
-import { useGetMyRequestsQuery } from '../../features/requests/requestsApi';
+import React, { useEffect } from 'react';
+import {
+  useGetMyRequestsQuery,
+  useMarkRequestsAsReadMutation,
+} from '../../features/requests/requestsApi';
 
 const EmployeeRequestsPage = () => {
-  const { data: myRequests, isLoading } = useGetMyRequestsQuery();
+  const { data: myRequests, isLoading, refetch } = useGetMyRequestsQuery();
+  const [markAsRead] = useMarkRequestsAsReadMutation();
+
+  useEffect(() => {
+    refetch();
+  }, [refetch]);
+
+  // Mark rejected requests as read when the page opens (removes the glow)
+  useEffect(() => {
+    if (myRequests && myRequests.length > 0) {
+      const hasUnreadReject = myRequests.some(
+        (r) => r.status === 'Rejected' && r.is_read === false
+      );
+      if (hasUnreadReject) {
+        markAsRead();
+      }
+    }
+  }, [myRequests, markAsRead]);
 
   const getStatusColor = (status) => {
-    if (status === 'Approved') return 'bg-green-100 text-green-700 border border-green-200';
+    if (status === 'Approved_By_RM') return 'bg-green-100 text-green-700 border border-green-200';
+    if (status === 'Approved_By_Manager') return 'bg-blue-100 text-blue-700 border border-blue-200';
     if (status === 'Rejected') return 'bg-red-100 text-red-700 border border-red-200';
     return 'bg-yellow-100 text-yellow-700 border border-yellow-200';
   };
@@ -31,7 +52,7 @@ const EmployeeRequestsPage = () => {
             ) : myRequests?.length === 0 ? (
               <tr><td colSpan="5" className="p-8 text-center text-gray-500">You haven't made any requests yet.</td></tr>
             ) : (
-              myRequests?.map(req => (
+              myRequests?.map((req) => (
                 <tr key={req.request_id} className="border-b hover:bg-gray-50 transition-colors">
                   <td className="p-4 font-medium text-gray-800">{req.category_name}</td>
                   <td className="p-4 text-gray-600">{req.reason || '-'}</td>
