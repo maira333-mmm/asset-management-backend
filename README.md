@@ -4,7 +4,7 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=FF6B9D&center=true&vCenter=true&width=800&lines=Node.js+%2B+Express+%2B+PostgreSQL+Backend;4-Tier+Role-Based+Access+Control+%28RBAC%29;Dockerized+Asset+%26+Fine+Management+API;Multi-Level+Approval+%26+Return+Workflows" alt="Typing SVG" />
 
-<h3>🛡️ Enterprise Backend Architecture & Lifecycle API</h3>
+<h3>🛡️ Enterprise Backend Architecture &amp; Lifecycle API</h3>
 
 <p>
   <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js"/>
@@ -41,7 +41,7 @@ Built with <strong>Node.js</strong>, <strong>Express</strong>, and <strong>Postg
 
 <div align="center">
 
-<h3>⚙️ Backend & Database Stack</h3>
+<h3>⚙️ Backend &amp; Database Stack</h3>
 
 <p>
   <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js"/>
@@ -57,7 +57,7 @@ Built with <strong>Node.js</strong>, <strong>Express</strong>, and <strong>Postg
 
 <hr/>
 
-<h2>👥 User Roles & Permissions</h2>
+<h2>👥 User Roles &amp; Permissions</h2>
 
 <p>The system operates on a strict <strong>4-tier role hierarchy</strong>. Each role has dedicated privileges and workflow responsibilities:</p>
 
@@ -81,7 +81,7 @@ Built with <strong>Node.js</strong>, <strong>Express</strong>, and <strong>Postg
         <li>✅ Approve or reject asset requests forwarded by Managers</li>
         <li>✅ Escalate (<code>admin_asset_request</code>) to Admin when out of stock</li>
         <li>✅ Accept returns, inspect damage &amp; apply fines to employees</li>
-        <li>✅ Create self-requests for assets</li>
+        <li>✅ <strong>Cannot</strong> make self-requests (only <strong>Managers</strong> can)</li>
       </ul>
     </td>
   </tr>
@@ -148,7 +148,7 @@ Manager Reviews Request
     </ul>
   </li>
   <li><strong>Step 4: Admin Processing</strong> — The Admin views the forwarded request, <strong>creates a new asset</strong> if needed or assigns from the central pool, auto-assigns to the requestor, and updates status to <code>Approved_by_Admin</code>.</li>
-  <li><em>(Note: Managers can also request assets for themselves—these are auto-approved by the system and sent directly to the RM for fulfillment.)</em></li>
+  <li><em>(Note: Only Managers can request assets for themselves—these are auto-approved by the system and sent directly to the RM for fulfillment. Reporting Managers cannot make self-requests.)</em></li>
 </ul>
 
 <br/>
@@ -187,7 +187,7 @@ RM Inspects Asset Condition
 
 <h2>🗄️ Database Architecture</h2>
 
-<p>The database is relational and uses <strong>UUIDs</strong> for primary keys across all core entities.</p>
+<p>The database is relational and uses <strong>UUIDs</strong> for primary keys across all core entities[cite: 1].</p>
 
 <div align="center">
 
@@ -229,7 +229,7 @@ RM Inspects Asset Condition
     </tr>
     <tr>
       <td><code>asset_categories, vendors, locations, departments</code></td>
-      <td>Normalized lookup and organizational reference tables</td>
+      <td>Normalized lookup and organizational reference tables[cite: 1]</td>
     </tr>
   </tbody>
 </table>
