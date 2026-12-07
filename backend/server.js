@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require('express');
 const cors = require('cors');
 const pool = require('./config/db');
@@ -11,8 +13,6 @@ const employeeRoutes = require('./routes/employees');
 const settingsRoutes = require('./routes/settings');
 const adminRequestsRouter = require('./routes/adminRequests');
 const fineRoutes = require('./routes/fines');
-
-require('dotenv').config();
 
 const app = express();
 

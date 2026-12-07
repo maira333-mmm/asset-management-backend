@@ -5,8 +5,12 @@ const authMiddleware = require('../middleware/authMiddleware');
 
 router.post('/', authMiddleware, async (req, res) => {
   try {
-    const { category_id, reason, request_id: sourceRequestId, employee_id: targetEmployeeId } =
-      req.body;
+    const {
+      category_id,
+      reason,
+      request_id: sourceRequestId,
+      employee_id: targetEmployeeId,
+    } = req.body;
     const rm_employee_id = req.user.employee_id;
 
     if (!category_id) {
@@ -19,7 +23,7 @@ router.post('/', authMiddleware, async (req, res) => {
     );
     const rmDeptId = rmDeptRes.rows[0]?.department_id;
 
-    if (rmDeptId) {
+    if (rmDeptId && !targetEmployeeId) {
       const availableInDept = await pool.query(
         `SELECT asset_id
          FROM assets
@@ -38,21 +42,20 @@ router.post('/', authMiddleware, async (req, res) => {
       }
     }
 
-    const assigneeCheckId = targetEmployeeId || rm_employee_id;
-
-    if (!targetEmployeeId) {
-      const activeAssignment = await pool.query(
-        `SELECT aa.assignment_id
-         FROM asset_assignments aa
-         JOIN assets a ON aa.asset_id = a.asset_id
-         WHERE aa.employee_id = $1 AND a.category_id = $2 AND aa.returned_on IS NULL`,
-        [assigneeCheckId, category_id]
-      );
-      if (activeAssignment.rows.length > 0) {
-        return res
-          .status(400)
-          .json({ error: 'You already have an active asset in this category.' });
-      }
+    const personToCheck = targetEmployeeId || rm_employee_id;
+    const activeAssignment = await pool.query(
+      `SELECT aa.assignment_id
+       FROM asset_assignments aa
+       JOIN assets a ON aa.asset_id = a.asset_id
+       WHERE aa.employee_id = $1 AND a.category_id = $2 AND aa.returned_on IS NULL`,
+      [personToCheck, category_id]
+    );
+    if (activeAssignment.rows.length > 0) {
+      return res.status(400).json({
+        error: targetEmployeeId
+          ? 'This employee already has an active asset in this category.'
+          : 'You already have an active asset in this category.',
+      });
     }
 
     const duplicatePending = await pool.query(
@@ -62,15 +65,21 @@ router.post('/', authMiddleware, async (req, res) => {
          AND category_id = $2
          AND status = 'Pending'
          AND (
-           ($3::uuid IS NULL AND target_employee_id IS NULL)
-           OR target_employee_id = $3::uuid
+           ($3::uuid IS NULL AND target_employee_id IS NULL AND $4::uuid IS NULL)
+           OR ($4::uuid IS NOT NULL AND source_request_id = $4::uuid)
+           OR ($3::uuid IS NOT NULL AND target_employee_id = $3::uuid)
          )`,
-      [rm_employee_id, category_id, targetEmployeeId || null]
+      [
+        rm_employee_id,
+        category_id,
+        targetEmployeeId || null,
+        sourceRequestId || null,
+      ]
     );
     if (duplicatePending.rows.length > 0) {
-      return res
-        .status(400)
-        .json({ error: 'You already have a pending request to Admin for this category.' });
+      return res.status(400).json({
+        error: 'A pending Admin request already exists for this selection.',
+      });
     }
 
     const newReq = await pool.query(
@@ -150,6 +159,9 @@ router.put('/:id/status', authMiddleware, async (req, res) => {
       create_if_missing,
       asset_tag,
       serial_number,
+      purchase_date,
+      vendor_id,
+      location_id,
       dept_id,
     } = req.body;
     const request_id = req.params.id;
@@ -183,12 +195,29 @@ router.put('/:id/status', authMiddleware, async (req, res) => {
     const targetDeptId = dept_id || reqRow.target_dept_id || reqRow.rm_dept_id;
 
     if (status === 'Approved') {
+      if (!reqRow.category_id) {
+        await client.query('ROLLBACK');
+        return res.status(400).json({ error: 'Request category is missing' });
+      }
+
       if (!resolvedAssetId && create_if_missing) {
-        if (!targetDeptId || !reqRow.category_id) {
+        if (!targetDeptId) {
           await client.query('ROLLBACK');
           return res.status(400).json({
-            error: 'Missing department or category to create asset',
+            error: 'Missing department to create asset',
           });
+        }
+
+        let resolvedVendorId = vendor_id || null;
+        if (!resolvedVendorId) {
+          const vRes = await client.query(`SELECT vendor_id FROM vendors ORDER BY 1 LIMIT 1`);
+          resolvedVendorId = vRes.rows[0]?.vendor_id || null;
+        }
+
+        let resolvedLocationId = location_id || null;
+        if (!resolvedLocationId) {
+          const lRes = await client.query(`SELECT location_id FROM locations ORDER BY 1 LIMIT 1`);
+          resolvedLocationId = lRes.rows[0]?.location_id || null;
         }
 
         const tagToUse =
@@ -196,13 +225,25 @@ router.put('/:id/status', authMiddleware, async (req, res) => {
           `DEPT-${String(targetDeptId).slice(0, 4).toUpperCase()}-${Date.now()}`;
 
         const createdAsset = await client.query(
-          `INSERT INTO assets (asset_tag, serial_number, status, category_id, dept_id)
-           VALUES ($1, $2, 'Available', $3, $4)
+          `INSERT INTO assets (
+             asset_tag,
+             serial_number,
+             status,
+             purchase_date,
+             category_id,
+             vendor_id,
+             location_id,
+             dept_id
+           )
+           VALUES ($1, $2, 'Available', $3, $4, $5, $6, $7)
            RETURNING *`,
           [
             tagToUse,
             serial_number ? serial_number.trim() : null,
+            purchase_date || new Date().toISOString().slice(0, 10),
             reqRow.category_id,
+            resolvedVendorId,
+            resolvedLocationId,
             targetDeptId,
           ]
         );
@@ -222,14 +263,13 @@ router.put('/:id/status', authMiddleware, async (req, res) => {
           await client.query('ROLLBACK');
           return res.status(400).json({ error: 'Asset not available' });
         }
-        if (
-          reqRow.category_id &&
-          String(assetCheck.rows[0].category_id) !== String(reqRow.category_id)
-        ) {
+        // Strict category match: never allow a different category (e.g., Electronics for Desk)
+        if (String(assetCheck.rows[0].category_id) !== String(reqRow.category_id)) {
           await client.query('ROLLBACK');
-          return res
-            .status(400)
-            .json({ error: 'Asset category does not match requested category' });
+          return res.status(400).json({
+            error:
+              'Category cannot be changed: selected asset category does not match the requested category.',
+          });
         }
         if (
           targetDeptId &&

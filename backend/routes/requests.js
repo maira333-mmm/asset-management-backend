@@ -5,7 +5,7 @@ const authMiddleware = require('../middleware/authMiddleware');
 
 router.post('/', authMiddleware, async (req, res) => {
   try {
-    const { category_id, reason } = req.body;
+    const { category_id, reason, is_self_request } = req.body;
     const employee_id = req.user.employee_id;
     const role = req.user.role;
 
@@ -46,10 +46,16 @@ router.post('/', authMiddleware, async (req, res) => {
         .json({ error: 'You already have an active request for this category.' });
     }
 
+    const initialStatus = role === 'Manager' ? 'Approved_By_Manager' : 'Pending';
+    const autoComment =
+      role === 'Manager' && is_self_request
+        ? 'Auto-approved self request by Manager; sent to Reporting Manager.'
+        : null;
+
     const newRequest = await pool.query(
-      `INSERT INTO asset_requests (employee_id, category_id, reason, request_date, status)
-       VALUES ($1, $2, $3, CURRENT_DATE, 'Pending') RETURNING *`,
-      [employee_id, category_id, reason]
+      `INSERT INTO asset_requests (employee_id, category_id, reason, request_date, status, manager_comment)
+       VALUES ($1, $2, $3, CURRENT_DATE, $4, $5) RETURNING *`,
+      [employee_id, category_id, reason, initialStatus, autoComment]
     );
 
     res.status(201).json({ message: 'Request sent successfully', data: newRequest.rows[0] });
@@ -69,15 +75,16 @@ router.get('/pending', authMiddleware, async (req, res) => {
         FROM asset_requests ar
         JOIN employees e ON ar.employee_id = e.employee_id
         JOIN asset_categories ac ON ar.category_id = ac.category_id
-        WHERE (e.manager_id = $1 OR ar.employee_id = $1)
+        WHERE e.manager_id = $1
+          AND ar.employee_id <> $1
           AND ar.status = 'Pending'
           AND NOT EXISTS (
             SELECT 1
             FROM admin_asset_requests aar
             WHERE aar.source_request_id = ar.request_id
-              AND aar.status = 'Approved'
+              AND aar.status IN ('Approved', 'Rejected', 'Cancelled')
           )
-        ORDER BY ar.request_date DESC
+        ORDER BY ar.request_date DESC, ar.request_id DESC
       `;
     } else if (role === 'Reporting Manager') {
       query = `
@@ -91,9 +98,9 @@ router.get('/pending', authMiddleware, async (req, res) => {
             SELECT 1
             FROM admin_asset_requests aar
             WHERE aar.source_request_id = ar.request_id
-              AND aar.status = 'Approved'
+              AND aar.status IN ('Approved', 'Rejected', 'Cancelled')
           )
-        ORDER BY ar.request_date DESC
+        ORDER BY ar.request_date DESC, ar.request_id DESC
       `;
     } else {
       return res.status(403).json({ error: 'Unauthorized role' });
@@ -117,8 +124,9 @@ router.get('/history', authMiddleware, async (req, res) => {
          JOIN employees e ON ar.employee_id = e.employee_id
          JOIN asset_categories ac ON ar.category_id = ac.category_id
          WHERE e.manager_id = $1
+           AND ar.employee_id <> $1
            AND ar.status IN ('Approved_By_Manager', 'Approved_By_RM', 'Rejected')
-         ORDER BY ar.request_date DESC`,
+         ORDER BY ar.request_date DESC, ar.request_id DESC`,
         [employee_id]
       );
 
@@ -127,7 +135,7 @@ router.get('/history', authMiddleware, async (req, res) => {
          FROM asset_requests ar
          JOIN asset_categories ac ON ar.category_id = ac.category_id
          WHERE ar.employee_id = $1
-         ORDER BY ar.request_date DESC`,
+         ORDER BY ar.request_date DESC, ar.request_id DESC`,
         [employee_id]
       );
 
@@ -145,7 +153,7 @@ router.get('/history', authMiddleware, async (req, res) => {
          JOIN asset_categories ac ON ar.category_id = ac.category_id
          WHERE e.reporting_manager_id = $1
            AND ar.status IN ('Approved_By_RM', 'Rejected')
-         ORDER BY ar.request_date DESC`,
+         ORDER BY ar.request_date DESC, ar.request_id DESC`,
         [employee_id]
       );
       return res.json(result.rows);
@@ -175,6 +183,15 @@ router.put('/:id/status', authMiddleware, async (req, res) => {
       newStatus = 'Rejected';
     }
 
+    const customNote =
+      manager_comment && String(manager_comment).trim()
+        ? String(manager_comment).trim()
+        : '';
+    const effectiveComment =
+      newStatus === 'Rejected' && role === 'Reporting Manager'
+        ? customNote || 'Rejected by Reporting Manager'
+        : customNote || null;
+
     await client.query('BEGIN');
 
     const updateQuery = `
@@ -189,7 +206,7 @@ router.put('/:id/status', authMiddleware, async (req, res) => {
     const result = await client.query(updateQuery, [
       newStatus,
       role,
-      manager_comment || null,
+      effectiveComment,
       request_id,
     ]);
 
@@ -199,6 +216,30 @@ router.put('/:id/status', authMiddleware, async (req, res) => {
     }
 
     const reqData = result.rows[0];
+
+    if (newStatus === 'Rejected' && role === 'Reporting Manager') {
+      const cancelComment =
+        customNote && !customNote.toLowerCase().startsWith('rejected by reporting manager')
+          ? `Source request rejected by Reporting Manager (${customNote}) — asset no longer needed.`
+          : 'Source request rejected by Reporting Manager — asset no longer needed.';
+
+      await client.query(
+        `UPDATE admin_asset_requests
+         SET status = 'Cancelled',
+             admin_comment = $1,
+             is_read = FALSE
+         WHERE status = 'Pending'
+           AND (
+             source_request_id = $2
+             OR (
+               source_request_id IS NULL
+               AND target_employee_id = $3
+               AND category_id = $4
+             )
+           )`,
+        [cancelComment, reqData.request_id, reqData.employee_id, reqData.category_id]
+      );
+    }
 
     if (newStatus === 'Approved_By_RM' && asset_id) {
       const assetCheck = await client.query(
@@ -281,7 +322,8 @@ router.get('/sidebar-counts', authMiddleware, async (req, res) => {
         `SELECT COUNT(*)
          FROM asset_requests ar
          JOIN employees e ON ar.employee_id = e.employee_id
-         WHERE (e.manager_id = $1 OR ar.employee_id = $1)
+         WHERE e.manager_id = $1
+           AND ar.employee_id <> $1
            AND ar.status = 'Pending'`,
         [employee_id]
       );
@@ -304,7 +346,7 @@ router.get('/sidebar-counts', authMiddleware, async (req, res) => {
              SELECT 1
              FROM admin_asset_requests aar
              WHERE aar.source_request_id = ar.request_id
-               AND aar.status = 'Approved'
+               AND aar.status IN ('Approved', 'Rejected', 'Cancelled')
            )`,
         [employee_id]
       );
@@ -332,7 +374,7 @@ router.get('/my-requests', authMiddleware, async (req, res) => {
        FROM asset_requests ar
        JOIN asset_categories ac ON ar.category_id = ac.category_id
        WHERE ar.employee_id = $1
-       ORDER BY ar.request_date DESC`,
+       ORDER BY ar.request_date DESC, ar.request_id DESC`,
       [employee_id]
     );
     res.json(result.rows);

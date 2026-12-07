@@ -55,10 +55,18 @@ const ManagerAssignPage = () => {
   const handleRequest = async (e) => {
     e.preventDefault();
     try {
-      await createRequest(formData).unwrap();
+      await createRequest({
+        ...formData,
+        is_self_request: isMyself,
+      }).unwrap();
+
       setFormData({ category_id: '', reason: '' });
       setIsCategoryLocked(false);
-      alert('Request sent to Reporting Manager successfully!');
+      alert(
+        isMyself
+          ? 'Request auto-approved by Manager and sent to Reporting Manager!'
+          : 'Request sent to Reporting Manager successfully!'
+      );
       navigate('/manager/requests');
     } catch (err) {
       alert(err?.data?.error || 'Failed to send request');
