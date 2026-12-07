@@ -13,20 +13,7 @@ Built with Node.js, Express, and PostgreSQL, fully dockerized for seamless deplo
 
 </div>
 🚀 Technologies Used
-⚡ Node.js (Runtime Environment)
-
-🛣️ Express.js (Backend Framework)
-
-🐘 PostgreSQL (Relational Database)
-
-🔐 JWT (JSON Web Tokens) (Authentication & Authorization)
-
-🔑 Bcrypt.js (Password Hashing)
-
-🐳 Docker & Docker Compose (Containerization)
-
-📖 Swagger UI (API Documentation)
-
+<div align="center"><p> <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white"/> <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white"/> <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white"/> <img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white"/> <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/> <img src="https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black"/> <img src="https://img.shields.io/badge/Bcrypt.js-003B57?style=for-the-badge&logo=auth0&logoColor=white"/> </p></div>
 👥 User Roles & Permissions
 The system operates on a strict 4-tier role hierarchy. Each role has specific privileges:
 
@@ -121,7 +108,7 @@ asset_categories, vendors, locations, departments	Supporting lookup tables.
 To run this backend locally, you need Docker installed on your machine.
 
 1️⃣ Clone the Repository
-
+bash
 git clone https://github.com/maira333-mmm/asset-management-backend.git
 cd asset-management-backend
 2️⃣ Environment Variables
@@ -136,7 +123,7 @@ DB_PORT=5432
 DB_NAME=asset_management_db
 JWT_SECRET=your_super_secret_jwt_key
 3️⃣ Run with Docker Compose
-
+bash
 docker-compose up --build
 (This command will automatically create the PostgreSQL database, run the init.sql script to populate dummy data, and start the Node.js server).
 
@@ -146,7 +133,7 @@ API Base URL: http://localhost:5000/api
 Swagger Documentation: http://localhost:5000/api-docs (If Swagger is configured)
 
 📁 Folder Structure
-
+text
 asset-management-backend/
 ├── config/             # Database connection setup
 ├── controllers/        # Business logic for APIs
@@ -163,7 +150,13 @@ asset-management-backend/
 🌟 Developed by Maira Alam
 Backend Developer Intern
 
-https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white
-https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white
+<a href="https://github.com/maira333-mmm"> <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/> </a> <a href="https://www.linkedin.com/in/maira-a-48699630b/"> <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/> </a>
+
+
+
+⭐ If you like this project, don't forget to star this repository!
+
+
+❤️ Made with passion by Maira Alam
 
 </div>
