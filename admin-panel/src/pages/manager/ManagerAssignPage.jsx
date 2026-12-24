@@ -2,6 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useCreateRequestMutation } from '../../features/requests/requestsApi';
 import { useGetCategoriesQuery } from '../../features/categories/categoriesApi';
+import { Button, Card, Input, PageHeader, Select, IconSend } from '../../components/ui';
+import { notify } from '../../components/ui/notify';
+
+const buildCategoryTree = (categories) => {
+  const list = categories || [];
+  const parents = list.filter((c) => !c.parent_id);
+  return parents.map((p) => ({
+    ...p,
+    children: list.filter((c) => String(c.parent_id) === String(p.category_id)),
+  }));
+};
 
 const ManagerAssignPage = () => {
   const location = useLocation();
@@ -41,9 +52,7 @@ const ManagerAssignPage = () => {
       setManagerComment(managerComment || '');
       setFallbackCategoryName(categoryName || '');
       setIsMyself(false);
-      setIsCategoryLocked(
-        Boolean(strictCategory || isRedirected) && Boolean(resolvedCategoryId)
-      );
+      setIsCategoryLocked(Boolean(strictCategory || isRedirected) && Boolean(resolvedCategoryId));
     } else {
       setIsMyself(true);
       setEmployeeName('Myself (Manager)');
@@ -62,14 +71,12 @@ const ManagerAssignPage = () => {
 
       setFormData({ category_id: '', reason: '' });
       setIsCategoryLocked(false);
-      alert(
-        isMyself
-          ? 'Request auto-approved by Manager and sent to Reporting Manager!'
-          : 'Request sent to Reporting Manager successfully!'
+      notify.success(
+        isMyself ? 'Request sent to Asset Admin!' : 'Request sent to Asset Admin successfully!'
       );
       navigate('/manager/requests');
     } catch (err) {
-      alert(err?.data?.error || 'Failed to send request');
+      notify.error(err?.data?.error || 'Failed to send request');
     }
   };
 
@@ -78,88 +85,66 @@ const ManagerAssignPage = () => {
   );
 
   return (
-    <div className="p-6">
-      <div className="bg-white p-6 rounded-xl shadow-md max-w-2xl mb-8 border border-gray-100">
-        <h1 className="text-2xl font-bold mb-6 text-gray-800">
-          {isMyself
-            ? 'Request Asset for Myself (From RM)'
-            : 'Request Asset from Reporting Manager'}
-        </h1>
+    <div>
+      <PageHeader
+        eyebrow="Manager"
+        title={isMyself ? 'Request an asset for yourself' : 'Request an asset from Asset Admin'}
+        description={
+          isMyself
+            ? 'Your own requests go to the Asset Admin for approval.'
+            : "Send this employee's approved request on to the Asset Admin."
+        }
+      />
 
+      <Card className="max-w-2xl">
         {!isMyself && employeeName && (
-          <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-            <p className="text-sm text-blue-700">
-              <strong>Employee:</strong> {employeeName}
-            </p>
-            <p className="text-sm text-blue-700">
-              <strong>Employee&apos;s Reason:</strong> {employeeReason || 'N/A'}
-            </p>
-            <p className="text-sm text-blue-700">
-              <strong>Your Comment (Manager):</strong> {managerComment || 'N/A'}
-            </p>
-            <p className="text-xs text-blue-500 mt-1">
-              This request is for the above employee.
-            </p>
-          </div>
+          <dl className="mb-6 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-2 rounded-lg bg-info/8 p-4 text-sm">
+            <dt className="text-muted">Employee</dt>
+            <dd className="font-semibold">{employeeName}</dd>
+            <dt className="text-muted">Employee&apos;s reason</dt>
+            <dd>{employeeReason || 'N/A'}</dd>
+            <dt className="text-muted">Your comment</dt>
+            <dd>{managerComment || 'N/A'}</dd>
+          </dl>
         )}
 
-        <form onSubmit={handleRequest} className="flex flex-col gap-4">
-          <div>
-            <label className="block text-sm font-semibold mb-2">
-              Select Asset Category
-            </label>
-            <select
-              required
-              disabled={isCategoryLocked}
-              value={formData.category_id}
-              onChange={(e) =>
-                setFormData({ ...formData, category_id: e.target.value })
-              }
-              className={`w-full p-2 border rounded-lg ${
-                isCategoryLocked ? 'bg-gray-100 text-gray-700 cursor-not-allowed' : ''
-              }`}
-            >
-              <option value="">-- Choose Category --</option>
-              {!hasMatchingCategory && formData.category_id && (
-                <option value={formData.category_id}>
-                  {fallbackCategoryName || `Category #${formData.category_id}`}
-                </option>
-              )}
-              {categories?.map((cat) => (
-                <option key={cat.category_id} value={String(cat.category_id)}>
-                  {cat.category_name}
-                </option>
-              ))}
-            </select>
-            {isCategoryLocked && (
-              <p className="text-xs text-gray-500 mt-1">
-                Category is locked to match the employee&apos;s approved request.
-              </p>
-            )}
-          </div>
-          <div>
-            <label className="block text-sm font-semibold mb-2">Reason</label>
-            <input
-              type="text"
-              required
-              placeholder="Why do you need this?"
-              value={formData.reason}
-              onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
-              className="w-full p-2 border rounded-lg"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={isRequesting}
-            className="text-white p-3 rounded-lg font-bold mt-2 transition-all hover:opacity-90"
-            style={{ backgroundColor: 'var(--primary-color)' }}
+        <form onSubmit={handleRequest}>
+          <Select
+            label="Asset category"
+            required
+            disabled={isCategoryLocked}
+            value={formData.category_id}
+            onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
+            hint={isCategoryLocked ? "Locked to match the employee's approved request." : undefined}
           >
-            {isRequesting
-              ? 'Sending Request...'
-              : 'Send Request to Reporting Manager'}
-          </button>
+            <option value="">Choose a category</option>
+            {!hasMatchingCategory && formData.category_id && (
+              <option value={formData.category_id}>
+                {fallbackCategoryName || `Category ${formData.category_id}`}
+              </option>
+            )}
+            {buildCategoryTree(categories).map((p) => (
+              <optgroup key={p.category_id} label={p.category_name}>
+                {p.children.map((c) => (
+                  <option key={c.category_id} value={String(c.category_id)}>
+                    {c.category_name}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </Select>
+          <Input
+            label="Reason"
+            required
+            placeholder="Why is this needed?"
+            value={formData.reason}
+            onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
+          />
+          <Button type="submit" size="lg" icon={IconSend} disabled={isRequesting} className="mt-3 w-full">
+            {isRequesting ? 'Sending request…' : 'Send request to Asset Admin'}
+          </Button>
         </form>
-      </div>
+      </Card>
     </div>
   );
 };

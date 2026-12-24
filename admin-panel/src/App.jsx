@@ -23,10 +23,15 @@ import ManagerReturnsPage from './pages/manager/ManagerReturnsPage';
 import EmployeeDashboard from './pages/employee/EmployeeDashboard';
 import EmployeeRequestsPage from './pages/employee/EmployeeRequestsPage';
 
-// Reporting Manager Pages
-import ReportingManagerDashboard from './pages/reporting-manager/ReportingManagerDashboard';
-import RMRequestsPage from './pages/reporting-manager/RMRequestsPage';
-import RMReturnsPage from './pages/reporting-manager/RMReturnsPage';
+// Asset Admin Pages
+import AssetAdminDashboard from './pages/asset-admin/AssetAdminDashboard';
+import AssetAdminRequestsPage from './pages/asset-admin/AssetAdminRequestsPage';
+import AssetAdminReturnsPage from './pages/asset-admin/AssetAdminReturnsPage';
+
+// Central roles
+import ProcurementDashboard from './pages/ProcurementDashboard';
+import FinanceDashboard from './pages/FinanceDashboard';
+import SeniorManagementDashboard from './pages/SeniorManagementDashboard';
 
 export default function App() {
   const { data: settings, isSuccess } = useGetSettingsQuery();
@@ -64,11 +69,11 @@ export default function App() {
         {/* LOGIN */}
         <Route path="/" element={<Login />} />
 
-        {/* ================= ADMIN ROUTES ================= */}
+        {/* ================= SUPER ADMIN ================= */}
         <Route
           path="/admin"
           element={
-            <ProtectedRoute allowedRoles={['Admin']}>
+            <ProtectedRoute allowedRoles={['Super Admin', 'Admin']}>
               <AdminLayout />
             </ProtectedRoute>
           }
@@ -84,7 +89,7 @@ export default function App() {
           <Route path="appearance" element={<AppearanceSettings />} />
         </Route>
 
-        {/* ================= MANAGER ROUTES ================= */}
+        {/* ================= MANAGER ================= */}
         <Route
           path="/manager"
           element={
@@ -100,22 +105,22 @@ export default function App() {
           <Route path="returns" element={<ManagerReturnsPage />} />
         </Route>
 
-        {/* ================= REPORTING MANAGER ROUTES ================= */}
+        {/* ================= ASSET ADMIN ================= */}
         <Route
-          path="/reporting-manager"
+          path="/asset-admin"
           element={
-            <ProtectedRoute allowedRoles={['Reporting Manager']}>
-              <ReportingManagerDashboard />
+            <ProtectedRoute allowedRoles={['Asset Admin', 'Reporting Manager']}>
+              <AssetAdminDashboard />
             </ProtectedRoute>
           }
         >
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={null} />
-          <Route path="requests" element={<RMRequestsPage />} />
-          <Route path="returns" element={<RMReturnsPage />} />
+          <Route path="requests" element={<AssetAdminRequestsPage />} />
+          <Route path="returns" element={<AssetAdminReturnsPage />} />
         </Route>
 
-        {/* ================= EMPLOYEE ROUTES ================= */}
+        {/* ================= EMPLOYEE ================= */}
         <Route
           path="/employee"
           element={
@@ -127,6 +132,45 @@ export default function App() {
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={null} />
           <Route path="my-requests" element={<EmployeeRequestsPage />} />
+        </Route>
+
+        {/* ================= PROCUREMENT ================= */}
+        <Route
+          path="/procurement"
+          element={
+            <ProtectedRoute allowedRoles={['Procurement']}>
+              <ProcurementDashboard />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={null} />
+        </Route>
+
+        {/* ================= FINANCE MANAGER ================= */}
+        <Route
+          path="/finance"
+          element={
+            <ProtectedRoute allowedRoles={['Finance Manager']}>
+              <FinanceDashboard />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={null} />
+        </Route>
+
+        {/* ================= SENIOR MANAGEMENT ================= */}
+        <Route
+          path="/senior-management"
+          element={
+            <ProtectedRoute allowedRoles={['Senior Management']}>
+              <SeniorManagementDashboard />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={null} />
         </Route>
 
         {/* CATCH-ALL */}

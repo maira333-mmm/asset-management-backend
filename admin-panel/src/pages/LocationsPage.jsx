@@ -1,70 +1,123 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useGetLocationsQuery, useCreateLocationMutation } from '../features/locations/locationsApi';
+import { useGetAssetsQuery } from '../features/assets/assetsApi';
+import {
+  Button,
+  Input,
+  Modal,
+  PageHeader,
+  Pagination,
+  Panel,
+  SearchInput,
+  Table,
+  usePagination,
+  IconPlus,
+} from '../components/ui';
+import { matches } from '../utils/format';
+import { notify } from '../components/ui/notify';
 
 const LocationsPage = () => {
   const { data: locations, isLoading } = useGetLocationsQuery();
+  const { data: assets = [] } = useGetAssetsQuery();
   const [createLocation, { isLoading: isCreating }] = useCreateLocationMutation();
   const [formData, setFormData] = useState({ building: '', floor: '', room: '' });
+  const [showAdd, setShowAdd] = useState(false);
+  const [search, setSearch] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       await createLocation(formData).unwrap();
       setFormData({ building: '', floor: '', room: '' });
-      alert('Location added successfully!');
+      setShowAdd(false);
+      notify.success('Location added successfully!');
     } catch (err) {
-      alert(err?.data?.message || 'Failed to add location');
+      notify.error(err?.data?.message || 'Failed to add location');
     }
   };
 
-  return (
-    <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold text-gray-800">Locations Management</h1>
-        <span className="text-white px-4 py-1.5 rounded-full text-sm font-bold" style={{ backgroundColor: 'var(--primary-color)' }}>
-          Total: {locations?.length || 0}
-        </span>
-      </div>
-      
-      <div className="bg-white p-6 rounded-xl shadow-md mb-8 border border-gray-100">
-        <h2 className="text-lg font-bold mb-4">Add New Location</h2>
-        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <input type="text" placeholder="Building Name *" required value={formData.building} onChange={(e) => setFormData({...formData, building: e.target.value})} className="p-2 border rounded-lg" />
-          <input type="text" placeholder="Floor" value={formData.floor} onChange={(e) => setFormData({...formData, floor: e.target.value})} className="p-2 border rounded-lg" />
-          <input type="text" placeholder="Room" value={formData.room} onChange={(e) => setFormData({...formData, room: e.target.value})} className="p-2 border rounded-lg" />
-          
-          <button 
-            type="submit" 
-            disabled={isCreating} 
-            className="md:col-span-3 text-white py-2 rounded-lg font-bold transition-all hover:opacity-90"
-            style={{ backgroundColor: 'var(--primary-color)' }}
-          >
-            {isCreating ? 'Saving...' : 'Add Location'}
-          </button>
-        </form>
-      </div>
+  const assetCount = (Array.isArray(assets) ? assets : []).reduce((acc, a) => {
+    acc[String(a.location_id)] = (acc[String(a.location_id)] || 0) + 1;
+    return acc;
+  }, {});
 
-      <div className="bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
-        <table className="w-full text-left border-collapse">
-          <thead className="bg-gray-50 border-b">
-            <tr>
-              <th className="p-4 font-semibold text-gray-600">Building</th>
-              <th className="p-4 font-semibold text-gray-600">Floor</th>
-              <th className="p-4 font-semibold text-gray-600">Room</th>
-            </tr>
-          </thead>
-          <tbody>
-            {isLoading ? <tr><td colSpan="3" className="p-4 text-center">Loading...</td></tr> : 
-             locations?.map(l => (
-              <tr key={l.location_id} className="border-b hover:bg-gray-50">
-                <td className="p-4 font-medium text-gray-800">{l.building}</td>
-                <td className="p-4 text-gray-600">{l.floor || '-'}</td>
-                <td className="p-4 text-gray-600">{l.room || '-'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+  const rows = useMemo(
+    () =>
+      (locations || [])
+        .filter((l) => matches(search, l.building, l.floor, l.room))
+        .sort((a, b) => String(a.building).localeCompare(String(b.building))),
+    [locations, search]
+  );
+  const paging = usePagination(rows);
+
+  const columns = [
+    { key: 'building', label: 'Building', className: 'font-semibold' },
+    { key: 'floor', label: 'Floor', render: (l) => l.floor || '—' },
+    { key: 'room', label: 'Room', render: (l) => l.room || '—' },
+    { key: 'assets', label: 'Assets', render: (l) => assetCount[String(l.location_id)] || 0, className: 'tabular-nums' },
+  ];
+
+  return (
+    <div>
+      <PageHeader
+        eyebrow="Master data"
+        title="Locations"
+        description="Buildings, floors and rooms where assets are kept."
+        actions={
+          <Button size="lg" icon={IconPlus} onClick={() => setShowAdd(true)}>
+            Add location
+          </Button>
+        }
+      />
+
+      <Panel
+        title="All locations"
+        subtitle={isLoading ? 'Loading…' : `${rows.length} location${rows.length === 1 ? '' : 's'}`}
+        toolbar={<SearchInput value={search} onChange={setSearch} placeholder="Search building, floor or room" />}
+      >
+        <Table
+          columns={columns}
+          data={isLoading ? [] : paging.pageRows}
+          rowKey={(l) => l.location_id}
+          emptyText={isLoading ? 'Loading…' : 'No locations found.'}
+        />
+        <Pagination {...paging} />
+      </Panel>
+
+      <Modal open={showAdd} onClose={() => setShowAdd(false)} title="Add location" description="Only the building is required.">
+        <form onSubmit={handleSubmit}>
+          <Input
+            label="Building"
+            name="building"
+            required
+            autoFocus
+            value={formData.building}
+            onChange={(e) => setFormData({ ...formData, building: e.target.value })}
+          />
+          <div className="grid gap-x-4 sm:grid-cols-2">
+            <Input
+              label="Floor"
+              name="floor"
+              value={formData.floor}
+              onChange={(e) => setFormData({ ...formData, floor: e.target.value })}
+            />
+            <Input
+              label="Room"
+              name="room"
+              value={formData.room}
+              onChange={(e) => setFormData({ ...formData, room: e.target.value })}
+            />
+          </div>
+          <div className="mt-5 flex justify-end gap-3">
+            <Button variant="secondary" onClick={() => setShowAdd(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" disabled={isCreating}>
+              {isCreating ? 'Saving…' : 'Add location'}
+            </Button>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 };

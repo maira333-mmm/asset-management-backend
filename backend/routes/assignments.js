@@ -4,16 +4,15 @@ const pool = require('../config/db');
 const authMiddleware = require('../middleware/authMiddleware');
 
 // ============================================================
-// 1. GET: Available assets (role-based, dept_id UUID use)
+// 1. GET: Available assets
 // ============================================================
 router.get('/available', authMiddleware, async (req, res) => {
   try {
     const { role, employee_id } = req.user;
-
     let query = '';
     let params = [];
 
-    if (role === 'Admin') {
+    if (role === 'Super Admin') {
       query = `
         SELECT a.asset_id, a.asset_tag, a.serial_number, a.category_id,
                a.status, a.dept_id, c.category_name
@@ -22,7 +21,7 @@ router.get('/available', authMiddleware, async (req, res) => {
         WHERE a.status = 'Available'
         ORDER BY a.asset_tag
       `;
-    } else if (role === 'Manager' || role === 'Reporting Manager') {
+    } else if (role === 'Manager' || role === 'Asset Admin') {
       const empRes = await pool.query(
         `SELECT department_id FROM employees WHERE employee_id = $1`,
         [employee_id]
@@ -72,9 +71,9 @@ router.get('/available', authMiddleware, async (req, res) => {
 // ============================================================
 router.get('/available-assets', authMiddleware, async (req, res) => {
   try {
-    const dept_id = req.user.department_id; 
+    const dept_id = req.user.department_id;
     const result = await pool.query(
-      `SELECT * FROM assets WHERE status = 'Available' AND dept_id = $1`, 
+      `SELECT * FROM assets WHERE status = 'Available' AND dept_id = $1`,
       [dept_id]
     );
     res.json(result.rows);
@@ -90,16 +89,16 @@ router.get('/my-team', authMiddleware, async (req, res) => {
   try {
     const { employee_id, role } = req.user;
     let query = '';
-    
+
     if (role === 'Manager') {
-      query = `SELECT employee_id, name, designation, department_id 
+      query = `SELECT employee_id, name, designation, department_id
                FROM employees WHERE manager_id = $1`;
-    } else if (role === 'Reporting Manager') {
-      query = `SELECT employee_id, name, designation, department_id 
-               FROM employees 
-               WHERE reporting_manager_id = $1 OR manager_id = $1`;
+    } else if (role === 'Asset Admin') {
+      query = `SELECT employee_id, name, designation, department_id
+               FROM employees
+               WHERE asset_admin_id = $1 OR manager_id = $1`;
     } else {
-      return res.status(403).json({ error: "Unauthorized" });
+      return res.status(403).json({ error: 'Unauthorized' });
     }
     const result = await pool.query(query, [employee_id]);
     res.json(result.rows);
@@ -122,13 +121,13 @@ router.post('/assign', authMiddleware, async (req, res) => {
       [asset_id]
     );
     if (assetCheck.rows.length === 0) {
-      return res.status(404).json({ error: "Asset not found" });
+      return res.status(404).json({ error: 'Asset not found' });
     }
     if (assetCheck.rows[0].status !== 'Available') {
-      return res.status(400).json({ error: "Asset is not available" });
+      return res.status(400).json({ error: 'Asset is not available' });
     }
 
-    if (role === 'Reporting Manager') {
+    if (role === 'Asset Admin') {
       const empRes = await pool.query(
         `SELECT department_id FROM employees WHERE employee_id = $1`,
         [assigned_by]
@@ -137,27 +136,27 @@ router.post('/assign', authMiddleware, async (req, res) => {
       const assetDept = assetCheck.rows[0].dept_id;
 
       if (rmDept && assetDept && assetDept !== rmDept) {
-        return res.status(403).json({ 
-          error: "You can only assign assets from your department." 
+        return res.status(403).json({
+          error: 'You can only assign assets from your department.',
         });
       }
     }
 
     await pool.query(
-      `INSERT INTO asset_assignments (asset_id, employee_id, assigned_by, assigned_on) 
+      `INSERT INTO asset_assignments (asset_id, employee_id, assigned_by, assigned_on)
        VALUES ($1, $2, $3, CURRENT_DATE)`,
       [asset_id, employee_id, assigned_by]
     );
     await pool.query(`UPDATE assets SET status = 'Assigned' WHERE asset_id = $1`, [asset_id]);
 
-    res.status(201).json({ message: "Asset assigned successfully" });
+    res.status(201).json({ message: 'Asset assigned successfully' });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
 // ============================================================
-// 5. GET: My Assets (Employee)
+// 5. GET: My Assets
 // ============================================================
 router.get('/my-assets', authMiddleware, async (req, res) => {
   try {
@@ -199,13 +198,13 @@ router.get('/my-assignments', authMiddleware, async (req, res) => {
 });
 
 // ============================================================
-// 7. GET: All department assignments (RM view)
+// 7. GET: All department assignments (Asset Admin view)
 // ============================================================
 router.get('/department-assignments', authMiddleware, async (req, res) => {
   try {
     const { employee_id, role } = req.user;
-    if (role !== 'Reporting Manager') {
-      return res.status(403).json({ error: "Only RM can view department assignments" });
+    if (role !== 'Asset Admin') {
+      return res.status(403).json({ error: 'Only Asset Admin can view department assignments' });
     }
 
     const empRes = await pool.query(
@@ -213,7 +212,7 @@ router.get('/department-assignments', authMiddleware, async (req, res) => {
       [employee_id]
     );
     const deptId = empRes.rows[0]?.department_id;
-    if (!deptId) return res.status(400).json({ error: "Department not set" });
+    if (!deptId) return res.status(400).json({ error: 'Department not set' });
 
     const result = await pool.query(
       `SELECT aa.*, e.name as employee_name, a.asset_tag, c.category_name

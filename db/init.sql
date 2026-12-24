@@ -2,14 +2,14 @@
 -- PostgreSQL database dump
 --
 
-\restrict Fp2pvLrwP3i3OxOq4UNoA6w6VDnhXiCqF3Joh8vIMjJrgTSLKtPUvlgbOGG1Es0
 
--- Dumped from database version 15.19
--- Dumped by pg_dump version 15.19
+-- Dumped from database version 18.6
+-- Dumped by pg_dump version 18.6
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
+
 SET client_encoding = 'UTF8';
 SET standard_conforming_strings = on;
 SELECT pg_catalog.set_config('search_path', '', false);
@@ -18,102 +18,6 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
-ALTER TABLE IF EXISTS ONLY public.warranties DROP CONSTRAINT IF EXISTS warranties_asset_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.user_roles DROP CONSTRAINT IF EXISTS user_roles_user_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.user_roles DROP CONSTRAINT IF EXISTS user_roles_role_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.subscriptions DROP CONSTRAINT IF EXISTS subscriptions_asset_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.status_history DROP CONSTRAINT IF EXISTS status_history_asset_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.role_permissions DROP CONSTRAINT IF EXISTS role_permissions_role_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.role_permissions DROP CONSTRAINT IF EXISTS role_permissions_permission_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.request_approvals DROP CONSTRAINT IF EXISTS request_approvals_request_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.request_approvals DROP CONSTRAINT IF EXISTS request_approvals_approved_by_fkey;
-ALTER TABLE IF EXISTS ONLY public.maintenance DROP CONSTRAINT IF EXISTS maintenance_asset_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.financial_records DROP CONSTRAINT IF EXISTS financial_records_asset_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.employees DROP CONSTRAINT IF EXISTS employees_user_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.employees DROP CONSTRAINT IF EXISTS employees_reporting_manager_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.employees DROP CONSTRAINT IF EXISTS employees_manager_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.employees DROP CONSTRAINT IF EXISTS employees_department_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.depreciation DROP CONSTRAINT IF EXISTS depreciation_asset_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.departments DROP CONSTRAINT IF EXISTS departments_location_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.audits DROP CONSTRAINT IF EXISTS audits_asset_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.assets DROP CONSTRAINT IF EXISTS assets_vendor_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.assets DROP CONSTRAINT IF EXISTS assets_location_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.assets DROP CONSTRAINT IF EXISTS assets_dept_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.assets DROP CONSTRAINT IF EXISTS assets_category_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.asset_transfers DROP CONSTRAINT IF EXISTS asset_transfers_assignment_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.asset_returns DROP CONSTRAINT IF EXISTS asset_returns_employee_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.asset_returns DROP CONSTRAINT IF EXISTS asset_returns_assignment_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.asset_returns DROP CONSTRAINT IF EXISTS asset_returns_asset_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.asset_requests DROP CONSTRAINT IF EXISTS asset_requests_employee_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.asset_requests DROP CONSTRAINT IF EXISTS asset_requests_category_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.asset_documents DROP CONSTRAINT IF EXISTS asset_documents_asset_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.asset_categories DROP CONSTRAINT IF EXISTS asset_categories_parent_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.asset_assignments DROP CONSTRAINT IF EXISTS asset_assignments_employee_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.asset_assignments DROP CONSTRAINT IF EXISTS asset_assignments_assigned_by_fkey;
-ALTER TABLE IF EXISTS ONLY public.asset_assignments DROP CONSTRAINT IF EXISTS asset_assignments_asset_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.admin_asset_requests DROP CONSTRAINT IF EXISTS admin_asset_requests_rm_employee_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.admin_asset_requests DROP CONSTRAINT IF EXISTS admin_asset_requests_category_id_fkey;
-ALTER TABLE IF EXISTS ONLY public.warranties DROP CONSTRAINT IF EXISTS warranties_pkey;
-ALTER TABLE IF EXISTS ONLY public.vendors DROP CONSTRAINT IF EXISTS vendors_pkey;
-ALTER TABLE IF EXISTS ONLY public.users DROP CONSTRAINT IF EXISTS users_pkey;
-ALTER TABLE IF EXISTS ONLY public.users DROP CONSTRAINT IF EXISTS users_email_key;
-ALTER TABLE IF EXISTS ONLY public.user_roles DROP CONSTRAINT IF EXISTS user_roles_pkey;
-ALTER TABLE IF EXISTS ONLY public.vendors DROP CONSTRAINT IF EXISTS unique_vendor_name;
-ALTER TABLE IF EXISTS ONLY public.departments DROP CONSTRAINT IF EXISTS unique_department_name;
-ALTER TABLE IF EXISTS ONLY public.asset_categories DROP CONSTRAINT IF EXISTS unique_category_name;
-ALTER TABLE IF EXISTS ONLY public.system_settings DROP CONSTRAINT IF EXISTS system_settings_pkey;
-ALTER TABLE IF EXISTS ONLY public.subscriptions DROP CONSTRAINT IF EXISTS subscriptions_pkey;
-ALTER TABLE IF EXISTS ONLY public.status_history DROP CONSTRAINT IF EXISTS status_history_pkey;
-ALTER TABLE IF EXISTS ONLY public.roles DROP CONSTRAINT IF EXISTS roles_pkey;
-ALTER TABLE IF EXISTS ONLY public.role_permissions DROP CONSTRAINT IF EXISTS role_permissions_pkey;
-ALTER TABLE IF EXISTS ONLY public.request_approvals DROP CONSTRAINT IF EXISTS request_approvals_pkey;
-ALTER TABLE IF EXISTS ONLY public.permissions DROP CONSTRAINT IF EXISTS permissions_pkey;
-ALTER TABLE IF EXISTS ONLY public.maintenance DROP CONSTRAINT IF EXISTS maintenance_pkey;
-ALTER TABLE IF EXISTS ONLY public.locations DROP CONSTRAINT IF EXISTS locations_pkey;
-ALTER TABLE IF EXISTS ONLY public.financial_records DROP CONSTRAINT IF EXISTS financial_records_pkey;
-ALTER TABLE IF EXISTS ONLY public.employees DROP CONSTRAINT IF EXISTS employees_pkey;
-ALTER TABLE IF EXISTS ONLY public.employees DROP CONSTRAINT IF EXISTS employees_cnic_key;
-ALTER TABLE IF EXISTS ONLY public.depreciation DROP CONSTRAINT IF EXISTS depreciation_pkey;
-ALTER TABLE IF EXISTS ONLY public.departments DROP CONSTRAINT IF EXISTS departments_pkey;
-ALTER TABLE IF EXISTS ONLY public.audits DROP CONSTRAINT IF EXISTS audits_pkey;
-ALTER TABLE IF EXISTS ONLY public.assets DROP CONSTRAINT IF EXISTS assets_pkey;
-ALTER TABLE IF EXISTS ONLY public.assets DROP CONSTRAINT IF EXISTS assets_asset_tag_key;
-ALTER TABLE IF EXISTS ONLY public.asset_transfers DROP CONSTRAINT IF EXISTS asset_transfers_pkey;
-ALTER TABLE IF EXISTS ONLY public.asset_returns DROP CONSTRAINT IF EXISTS asset_returns_pkey;
-ALTER TABLE IF EXISTS ONLY public.asset_requests DROP CONSTRAINT IF EXISTS asset_requests_pkey;
-ALTER TABLE IF EXISTS ONLY public.asset_documents DROP CONSTRAINT IF EXISTS asset_documents_pkey;
-ALTER TABLE IF EXISTS ONLY public.asset_categories DROP CONSTRAINT IF EXISTS asset_categories_pkey;
-ALTER TABLE IF EXISTS ONLY public.asset_assignments DROP CONSTRAINT IF EXISTS asset_assignments_pkey;
-ALTER TABLE IF EXISTS ONLY public.admin_asset_requests DROP CONSTRAINT IF EXISTS admin_asset_requests_pkey;
-ALTER TABLE IF EXISTS public.system_settings ALTER COLUMN id DROP DEFAULT;
-DROP TABLE IF EXISTS public.warranties;
-DROP TABLE IF EXISTS public.vendors;
-DROP TABLE IF EXISTS public.users;
-DROP TABLE IF EXISTS public.user_roles;
-DROP SEQUENCE IF EXISTS public.system_settings_id_seq;
-DROP TABLE IF EXISTS public.system_settings;
-DROP TABLE IF EXISTS public.subscriptions;
-DROP TABLE IF EXISTS public.status_history;
-DROP TABLE IF EXISTS public.roles;
-DROP TABLE IF EXISTS public.role_permissions;
-DROP TABLE IF EXISTS public.request_approvals;
-DROP TABLE IF EXISTS public.permissions;
-DROP TABLE IF EXISTS public.maintenance;
-DROP TABLE IF EXISTS public.locations;
-DROP TABLE IF EXISTS public.financial_records;
-DROP TABLE IF EXISTS public.employees;
-DROP TABLE IF EXISTS public.depreciation;
-DROP TABLE IF EXISTS public.departments;
-DROP TABLE IF EXISTS public.audits;
-DROP TABLE IF EXISTS public.assets;
-DROP TABLE IF EXISTS public.asset_transfers;
-DROP TABLE IF EXISTS public.asset_returns;
-DROP TABLE IF EXISTS public.asset_requests;
-DROP TABLE IF EXISTS public.asset_documents;
-DROP TABLE IF EXISTS public.asset_categories;
-DROP TABLE IF EXISTS public.asset_assignments;
-DROP TABLE IF EXISTS public.admin_asset_requests;
-DROP EXTENSION IF EXISTS "uuid-ossp";
 --
 -- Name: uuid-ossp; Type: EXTENSION; Schema: -; Owner: -
 --
@@ -131,24 +35,6 @@ COMMENT ON EXTENSION "uuid-ossp" IS 'generate universally unique identifiers (UU
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
-
---
--- Name: admin_asset_requests; Type: TABLE; Schema: public; Owner: postgres
---
-
-CREATE TABLE public.admin_asset_requests (
-    request_id uuid DEFAULT public.uuid_generate_v4() NOT NULL,
-    rm_employee_id uuid,
-    category_id uuid,
-    reason text,
-    status character varying(50) DEFAULT 'Pending'::character varying,
-    request_date date DEFAULT CURRENT_DATE,
-    admin_comment text,
-    is_read boolean DEFAULT false
-);
-
-
-ALTER TABLE public.admin_asset_requests OWNER TO postgres;
 
 --
 -- Name: asset_assignments; Type: TABLE; Schema: public; Owner: postgres
@@ -173,7 +59,8 @@ ALTER TABLE public.asset_assignments OWNER TO postgres;
 CREATE TABLE public.asset_categories (
     category_id uuid DEFAULT public.uuid_generate_v4() NOT NULL,
     category_name character varying(100) NOT NULL,
-    parent_id uuid
+    parent_id uuid,
+    dept_id uuid
 );
 
 
@@ -206,7 +93,19 @@ CREATE TABLE public.asset_requests (
     reason text,
     manager_comment text,
     is_read boolean DEFAULT false,
-    rm_comment text
+    rm_comment text,
+    received_at timestamp without time zone,
+    in_use_at timestamp without time zone,
+    cost numeric(12,2),
+    quotes text,
+    vendor_id uuid,
+    estimated_amount numeric(12,2),
+    vendor_name text,
+    procurement_notes text,
+    finance_comment text,
+    rejected_by_role character varying(50),
+    rejection_reason text,
+    updated_at timestamp without time zone DEFAULT now()
 );
 
 
@@ -227,11 +126,11 @@ CREATE TABLE public.asset_returns (
     asset_id uuid,
     reason text,
     manager_action character varying(50),
-    fine_amount numeric(10,2) DEFAULT 0.00,
     is_read boolean DEFAULT false,
     fine_applied_by uuid,
-    rm_comment text,
-    fine_paid boolean DEFAULT false
+    fine_amount numeric(10,2) DEFAULT 0,
+    fine_paid boolean DEFAULT false,
+    rm_comment text
 );
 
 
@@ -327,7 +226,7 @@ CREATE TABLE public.employees (
     designation character varying(100),
     address text,
     emergency_contact character varying(50),
-    reporting_manager_id uuid
+    asset_admin_id uuid
 );
 
 
@@ -346,6 +245,24 @@ CREATE TABLE public.financial_records (
 
 
 ALTER TABLE public.financial_records OWNER TO postgres;
+
+--
+-- Name: fines; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.fines (
+    fine_id uuid DEFAULT gen_random_uuid() NOT NULL,
+    employee_id uuid NOT NULL,
+    issued_by uuid,
+    amount numeric(10,2) NOT NULL,
+    reason text,
+    is_read boolean DEFAULT false NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT fines_amount_check CHECK ((amount > (0)::numeric))
+);
+
+
+ALTER TABLE public.fines OWNER TO postgres;
 
 --
 -- Name: locations; Type: TABLE; Schema: public; Owner: postgres
@@ -465,7 +382,8 @@ CREATE TABLE public.system_settings (
     accent_color character varying(20) DEFAULT '#C9A15B'::character varying,
     bg_color character varying(20) DEFAULT '#F4F5F7'::character varying,
     logo_url text,
-    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    senior_approval_threshold numeric(12,2) DEFAULT 100000
 );
 
 
@@ -484,7 +402,7 @@ CREATE SEQUENCE public.system_settings_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.system_settings_id_seq OWNER TO postgres;
+ALTER SEQUENCE public.system_settings_id_seq OWNER TO postgres;
 
 --
 -- Name: system_settings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
@@ -556,24 +474,13 @@ ALTER TABLE ONLY public.system_settings ALTER COLUMN id SET DEFAULT nextval('pub
 
 
 --
--- Data for Name: admin_asset_requests; Type: TABLE DATA; Schema: public; Owner: postgres
---
-
-COPY public.admin_asset_requests (request_id, rm_employee_id, category_id, reason, status, request_date, admin_comment, is_read) FROM stdin;
-17e7e82d-a0c8-4ec1-8af2-db479bf42c10	29a2525d-c9fa-453b-985f-1cfbe41852f5	ee593654-5605-4e00-8439-3a63ba96e1cd	Needed for employee: Sana Malik — Furniture required to assign. (n/a)	Approved	2026-12-01	Approved by Admin	f
-0062d811-680e-4882-8193-458d106b2a1c	29a2525d-c9fa-453b-985f-1cfbe41852f5	0c192a7b-a9d2-4f24-98f4-2142f37dc69d	Asset needed for employee: Sana Malik (Electronics). Please assign from central inventory.	Approved	2026-12-01	Approved by Admin	f
-6eb71edf-a553-4a7e-8e3f-775fbb971720	29a2525d-c9fa-453b-985f-1cfbe41852f5	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	Asset needed for employee: Sana Malik (Chairs). Please assign from central inventory.	Approved	2026-12-01	Approved by Admin	f
-c8d487a6-d684-4bc7-a295-337e68795474	29a2525d-c9fa-453b-985f-1cfbe41852f5	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	Asset needed for employee: Sana Malik (Chairs). Please assign from central inventory.	Rejected	2026-12-01	Rejected by Admin	f
-7ac99654-2314-4a5a-9e21-a0362e6f4819	29a2525d-c9fa-453b-985f-1cfbe41852f5	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	Asset needed for employee: Sana Malik (Chairs). Please assign from central inventory.	Rejected	2026-12-01	Rejected by Admin	f
-ac164f5f-f1e9-4dcf-979e-e2a12b17c3c9	29a2525d-c9fa-453b-985f-1cfbe41852f5	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	Asset needed for employee: Sana Malik (Chairs). Please assign from central inventory.	Rejected	2026-12-01	Rejected by Admin	f
-\.
-
-
---
 -- Data for Name: asset_assignments; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
 COPY public.asset_assignments (assignment_id, assigned_on, returned_on, asset_id, employee_id, assigned_by) FROM stdin;
+40a2d1d7-f494-4743-8e7b-721c0d625994	2026-12-24	\N	24372ce9-c86c-4156-865d-c7388508c5f0	77777777-7777-7777-7777-777777777777	6fcdc7b7-0064-4bfd-afaa-6ee4b4305e0d
+b5eed96a-e688-47f3-826e-8588c2ebb6f8	2026-12-24	\N	4517bef7-6c72-47e2-800b-f8a133f4c8b7	4c9201fa-d729-4fce-953a-aecede829e3f	6fcdc7b7-0064-4bfd-afaa-6ee4b4305e0d
+84b451b7-080f-45a3-8c16-a7d8cba0da6b	2026-12-24	\N	753cbd23-6a44-4616-a016-29aaf6c7b341	77777777-7777-7777-7777-777777777777	6fcdc7b7-0064-4bfd-afaa-6ee4b4305e0d
 \.
 
 
@@ -581,13 +488,47 @@ COPY public.asset_assignments (assignment_id, assigned_on, returned_on, asset_id
 -- Data for Name: asset_categories; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.asset_categories (category_id, category_name, parent_id) FROM stdin;
-0c192a7b-a9d2-4f24-98f4-2142f37dc69d	Electronics	\N
-7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	Laptop	0c192a7b-a9d2-4f24-98f4-2142f37dc69d
-9dd034db-7a51-4be0-89ff-3c03631e5aa5	Monitors	0c192a7b-a9d2-4f24-98f4-2142f37dc69d
-ee593654-5605-4e00-8439-3a63ba96e1cd	Furniture	\N
-28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	Chairs	ee593654-5605-4e00-8439-3a63ba96e1cd
-4aea922b-7d09-4c70-9c37-e5aa26a0a052	Desks	ee593654-5605-4e00-8439-3a63ba96e1cd
+COPY public.asset_categories (category_id, category_name, parent_id, dept_id) FROM stdin;
+c902be3d-353b-45f6-aebd-8976384a4f98	Electronics	\N	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+7770cf6b-667a-4f44-8a10-462902af60b3	IT Equipment	\N	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+61ca727b-5832-46d3-9cd0-49d91bbfb707	Software & Licenses	\N	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+80b53cda-38f0-4a6b-bda7-2dcd19bec1a5	Laptop	c902be3d-353b-45f6-aebd-8976384a4f98	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+4f8d627d-bfda-4751-a4f4-8ea0d31939ad	Monitors	c902be3d-353b-45f6-aebd-8976384a4f98	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+c4280e6f-338a-461f-8f19-59750a33d7d9	Mouse	c902be3d-353b-45f6-aebd-8976384a4f98	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+1e33d9a7-9723-4ea0-b0f1-a546b6946076	Keyboard	c902be3d-353b-45f6-aebd-8976384a4f98	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+662885ee-77ae-48ba-ad33-8edc05601812	Charger	c902be3d-353b-45f6-aebd-8976384a4f98	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+26dc178d-6963-4995-9780-06e4e0904290	Projector	c902be3d-353b-45f6-aebd-8976384a4f98	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+90e2e186-dca9-43cc-babf-f08d5995b583	Printer	c902be3d-353b-45f6-aebd-8976384a4f98	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+bbd25e7f-0814-4dd8-83bf-ffb40131b9b2	Furniture	\N	821d3afb-4f9a-4a02-9653-c06931f1a17a
+d6f1a1df-e26f-4290-9dbe-df50fdfb5ca4	Stationery	\N	821d3afb-4f9a-4a02-9653-c06931f1a17a
+27dc0557-7b60-48d1-99db-4fa56d3d527e	Chairs	bbd25e7f-0814-4dd8-83bf-ffb40131b9b2	821d3afb-4f9a-4a02-9653-c06931f1a17a
+1bacb0ea-6003-466b-a220-229d9ec779f5	Desks	bbd25e7f-0814-4dd8-83bf-ffb40131b9b2	821d3afb-4f9a-4a02-9653-c06931f1a17a
+75cd4464-fc5d-448e-9f56-00d09d9e2d33	Table	bbd25e7f-0814-4dd8-83bf-ffb40131b9b2	821d3afb-4f9a-4a02-9653-c06931f1a17a
+199f1299-8d2c-4fba-8478-624bb4722c72	Cabinet	bbd25e7f-0814-4dd8-83bf-ffb40131b9b2	821d3afb-4f9a-4a02-9653-c06931f1a17a
+1864cab3-3b7b-48f3-8a1e-e31d77451856	Locker	bbd25e7f-0814-4dd8-83bf-ffb40131b9b2	821d3afb-4f9a-4a02-9653-c06931f1a17a
+9102cb74-3ef3-4cee-827a-978cb1ecddd6	Sofa	bbd25e7f-0814-4dd8-83bf-ffb40131b9b2	821d3afb-4f9a-4a02-9653-c06931f1a17a
+5c0c448a-fd90-4dfb-aa4d-f3882bc8013b	Vehicles	\N	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
+337676af-d5c1-45b0-bbdd-9c13583f0e68	Headphones	c902be3d-353b-45f6-aebd-8976384a4f98	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+2d7f7bf5-3c34-4c80-9872-d081157a5245	Webcam	c902be3d-353b-45f6-aebd-8976384a4f98	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+8a08ddfb-12d0-4543-b5a2-b5985e80541e	Docking Station	c902be3d-353b-45f6-aebd-8976384a4f98	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+429daed0-e367-4769-b957-748079f2c083	Router	7770cf6b-667a-4f44-8a10-462902af60b3	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+1adab26f-1200-4b8a-bcbe-280b027b3784	Switch	7770cf6b-667a-4f44-8a10-462902af60b3	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+cb3490a9-e5dc-4275-ba9a-90853837ac7d	Server	7770cf6b-667a-4f44-8a10-462902af60b3	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+51d06224-a8a3-400a-85bd-46712bcd7818	Firewall	7770cf6b-667a-4f44-8a10-462902af60b3	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+e4dd114f-9dab-41df-8589-da607919c63a	NAS	7770cf6b-667a-4f44-8a10-462902af60b3	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+c4e6dba2-ed43-43ab-95ca-b70e2242bd8d	Antivirus	61ca727b-5832-46d3-9cd0-49d91bbfb707	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+8d2f0549-3c98-418c-8ae3-b117237f79bb	Office Suite	61ca727b-5832-46d3-9cd0-49d91bbfb707	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+e648661c-7438-42de-9f6c-c924660d8246	Design Tool	61ca727b-5832-46d3-9cd0-49d91bbfb707	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+0e42fb75-a6ba-40fb-b70f-9c29aaec5ced	Cloud Subscription	61ca727b-5832-46d3-9cd0-49d91bbfb707	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+7fae7cc7-8178-49eb-8e0b-1ede4c8ff08f	Pen	d6f1a1df-e26f-4290-9dbe-df50fdfb5ca4	821d3afb-4f9a-4a02-9653-c06931f1a17a
+f4d6cd7f-2cec-4c09-9c8b-c145fa57ce97	Notebook	d6f1a1df-e26f-4290-9dbe-df50fdfb5ca4	821d3afb-4f9a-4a02-9653-c06931f1a17a
+af919fb8-ece4-469d-af69-6b7ddbfb850e	Paper Ream	d6f1a1df-e26f-4290-9dbe-df50fdfb5ca4	821d3afb-4f9a-4a02-9653-c06931f1a17a
+c8d929fe-4f24-4401-86ee-49f35f25b005	Stapler	d6f1a1df-e26f-4290-9dbe-df50fdfb5ca4	821d3afb-4f9a-4a02-9653-c06931f1a17a
+e619f86c-92fa-4a30-a4fc-c081eed6beaa	File Folder	d6f1a1df-e26f-4290-9dbe-df50fdfb5ca4	821d3afb-4f9a-4a02-9653-c06931f1a17a
+ef064446-9deb-426e-aad6-d08c1738de81	Car	5c0c448a-fd90-4dfb-aa4d-f3882bc8013b	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
+cc531c75-1ea0-4aab-86d1-11fa817371f8	Van	5c0c448a-fd90-4dfb-aa4d-f3882bc8013b	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
+971028f0-1230-4430-a05d-b2ba26c7683c	Motorbike	5c0c448a-fd90-4dfb-aa4d-f3882bc8013b	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
+764ce6fd-8f9f-46c5-a956-90aa4d825f1e	Truck	5c0c448a-fd90-4dfb-aa4d-f3882bc8013b	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
 \.
 
 
@@ -603,30 +544,11 @@ COPY public.asset_documents (doc_no, doc_type, file_url, asset_id) FROM stdin;
 -- Data for Name: asset_requests; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.asset_requests (request_id, request_date, status, employee_id, category_id, reason, manager_comment, is_read, rm_comment) FROM stdin;
-d325c42c-81d5-4440-baa4-3c26ce29d0fe	2026-12-01	Approved_By_Manager	10101010-1010-1010-1010-101010101010	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	new joinee	Approved by Manager. Forwarded to Reporting Manager.	f	\N
-33776ea7-300a-4f9f-8258-228c046b5a70	2026-12-01	Pending	99999999-9999-9999-9999-999999999999	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	n/a	\N	f	\N
-6af86900-8c71-412b-9599-254e244dafb5	2026-12-01	Pending	99999999-9999-9999-9999-999999999999	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	n/a	\N	f	\N
-d27f38aa-6d66-4f62-9eb2-3b35a3dbaa60	2026-12-01	Approved_By_Manager	10101010-1010-1010-1010-101010101010	4aea922b-7d09-4c70-9c37-e5aa26a0a052	n/a	Approved by Manager. Forwarded to Reporting Manager.	f	\N
-96c9e401-adfe-4edf-aaf3-67f45a4703cc	2026-12-01	Pending	99999999-9999-9999-9999-999999999999	4aea922b-7d09-4c70-9c37-e5aa26a0a052	n/a	\N	f	\N
-39c4f4ad-8f82-4aef-9ecc-0d1e2201bc66	2026-12-01	Rejected	10101010-1010-1010-1010-101010101010	4aea922b-7d09-4c70-9c37-e5aa26a0a052	n/a	not needed	t	\N
-9d07eb6f-c959-4cee-be43-66c33d403a65	2026-12-01	Rejected	10101010-1010-1010-1010-101010101010	ee593654-5605-4e00-8439-3a63ba96e1cd	n/a	n/a	t	\N
-f7ddacf0-05a3-4f98-a0f5-783271a190b1	2026-12-01	Approved_By_Manager	10101010-1010-1010-1010-101010101010	9dd034db-7a51-4be0-89ff-3c03631e5aa5	n.a	Approved by Manager. Forwarded to Reporting Manager.	f	\N
-a3a2a8cc-1a1b-482a-8bff-32a5a3f1c56d	2026-12-01	Pending	99999999-9999-9999-9999-999999999999	9dd034db-7a51-4be0-89ff-3c03631e5aa5	nno valid reason	\N	f	\N
-5537f9bb-ff02-42cf-bfb2-273a273f1260	2026-12-01	Pending	99999999-9999-9999-9999-999999999999	ee593654-5605-4e00-8439-3a63ba96e1cd	n/a	\N	f	\N
-7dce38ad-492a-44cc-945f-817bcc5ff383	2026-12-01	Approved_By_Manager	10101010-1010-1010-1010-101010101010	0c192a7b-a9d2-4f24-98f4-2142f37dc69d	n/a	Approved by Manager. Forwarded to Reporting Manager.	f	\N
-92a0f03b-56d3-4d8e-9688-afcc71ab88f3	2026-12-01	Pending	99999999-9999-9999-9999-999999999999	0c192a7b-a9d2-4f24-98f4-2142f37dc69d	no valid reason	\N	f	\N
-a0101ef9-3406-4b1a-a772-bfb97ac82a66	2026-12-01	Approved_By_Manager	10101010-1010-1010-1010-101010101010	ee593654-5605-4e00-8439-3a63ba96e1cd	n.a	Approved by Manager. Forwarded to Reporting Manager.	f	\N
-a48ef845-55e5-4e29-897e-4db8ef682f39	2026-12-01	Pending	44444444-4444-4444-4444-444444444444	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	n/a	\N	f	\N
-f90d8236-68c5-4fcd-8a2a-9f5c4a9a5898	2026-12-01	Pending	44444444-4444-4444-4444-444444444444	ee593654-5605-4e00-8439-3a63ba96e1cd	n/a	\N	f	\N
-5a054d6e-57c0-49bc-a132-79e79054da75	2026-12-01	Pending	44444444-4444-4444-4444-444444444444	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	na	\N	f	\N
-6452dc49-1fd8-41bd-8c72-843779ea42e9	2026-12-01	Approved_By_RM	10101010-1010-1010-1010-101010101010	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	new joinee	Approved by Manager. Forwarded to Reporting Manager.	f	Approved by Reporting Manager
-303201e5-11f4-4fe8-8422-20e4df17ea8f	2026-12-01	Approved_By_RM	55555555-5555-5555-5555-555555555555	ee593654-5605-4e00-8439-3a63ba96e1cd	n/a	Approved by Manager. Forwarded to Reporting Manager.	f	Approved by Reporting Manager
-ed6c7913-f98a-441e-a6bf-a23e610a8217	2026-12-01	Pending	44444444-4444-4444-4444-444444444444	0c192a7b-a9d2-4f24-98f4-2142f37dc69d	new joinee  ,look into it	\N	f	\N
-a4d5d682-e569-4ca2-ae02-f2c92fb7188f	2026-12-01	Rejected	55555555-5555-5555-5555-555555555555	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	n/a	Approved by Manager. Forwarded to Reporting Manager.	t	no valid reason is given
-6db0f4c1-d053-49c0-812b-808464119af3	2026-12-01	Rejected	55555555-5555-5555-5555-555555555555	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	new joinee	Approved by Manager. Forwarded to Reporting Manager.	t	\N
-d860a7cf-dc15-4086-a00b-7ba1378b0e36	2026-12-01	Rejected	55555555-5555-5555-5555-555555555555	0c192a7b-a9d2-4f24-98f4-2142f37dc69d	new joinee	Approved by Manager. Forwarded to Reporting Manager.	t	\N
-bcfc8982-71db-4814-ac34-76743ffb5c67	2026-12-01	Pending	55555555-5555-5555-5555-555555555555	4aea922b-7d09-4c70-9c37-e5aa26a0a052	NA	\N	f	\N
+COPY public.asset_requests (request_id, request_date, status, employee_id, category_id, reason, manager_comment, is_read, rm_comment, received_at, in_use_at, cost, quotes, vendor_id, estimated_amount, vendor_name, procurement_notes, finance_comment, rejected_by_role, rejection_reason, updated_at) FROM stdin;
+2d729739-4314-4d3d-95df-bd5b66e63a42	2026-12-24	Rejected	4c9201fa-d729-4fce-953a-aecede829e3f	c4e6dba2-ed43-43ab-95ca-b70e2242bd8d	needed	not required\n	t	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	2026-12-24 13:20:03.217632
+3e9a0216-7d4c-4c19-88f3-3e939f6a48c5	2026-12-24	In_Use	4c9201fa-d729-4fce-953a-aecede829e3f	337676af-d5c1-45b0-bbdd-9c13583f0e68	needed	Approved by Manager for Headphones (Request #3e9a0216-7d4c-4c19-88f3-3e939f6a48c5). Forwarded to Asset Admin.	f	Assigned by Asset Admin	2026-12-24 13:31:51.673628	2026-12-24 13:31:51.673628	5000.00	\N	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	\N	\N	\N	\N	\N	\N	2026-12-24 13:20:26.593506
+a0e10126-e941-4eb8-89ff-bbf0a962acf7	2026-12-24	Assigned	77777777-7777-7777-7777-777777777777	1864cab3-3b7b-48f3-8a1e-e31d77451856	needed	Auto-forwarded to Asset Admin (Request by Manager).	f	Assigned by Asset Admin	\N	\N	55000.00	\N	1002d7c3-fafc-41b0-a31d-8dbb98229f15	\N	\N	\N	\N	\N	\N	2026-12-24 13:20:54.600588
+04bfc698-f66f-487f-9701-da831b81b138	2026-12-24	Assigned	77777777-7777-7777-7777-777777777777	26dc178d-6963-4995-9780-06e4e0904290	needed	Auto-forwarded to Asset Admin (Request by Manager).	f	Assigned by Asset Admin	\N	\N	15000.00	\N	9051e828-8bb0-4276-8a9e-a19ae42e5e6e	\N	\N	\N	\N	\N	\N	2026-12-24 13:21:07.395919
 \.
 
 
@@ -634,9 +556,7 @@ bcfc8982-71db-4814-ac34-76743ffb5c67	2026-12-01	Pending	55555555-5555-5555-5555-
 -- Data for Name: asset_returns; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.asset_returns (return_id, return_date, condition, assignment_id, status, manager_comment, employee_id, asset_id, reason, manager_action, fine_amount, is_read, fine_applied_by, rm_comment, fine_paid) FROM stdin;
-1266e36d-194a-4b6f-ba72-ce4b2bc64728	2026-12-01	Damaged	\N	Approved_By_RM	look into this	10101010-1010-1010-1010-101010101010	897d966a-2e15-46b3-a818-3f737e22417e	na	Under Maintenance	6000.00	f	76952dc0-1f42-4f45-95fa-34e284c06d0b	Must pay this fine	f
-94c4b92a-ccdc-4be4-9789-3bcfab38e23c	2026-12-01	Needs Repair	\N	Completed	look inito his\n | Fine Paid	55555555-5555-5555-5555-555555555555	906a21c0-7834-4572-81af-03a92db3421b	n/a\n	Under Maintenance	6000.00	f	29a2525d-c9fa-453b-985f-1cfbe41852f5	Asset returned - Condition: Under Maintenance	t
+COPY public.asset_returns (return_id, return_date, condition, assignment_id, status, manager_comment, employee_id, asset_id, reason, manager_action, is_read, fine_applied_by, fine_amount, fine_paid, rm_comment) FROM stdin;
 \.
 
 
@@ -653,37 +573,45 @@ COPY public.asset_transfers (transfer_id, transfer_date, reason, assignment_id) 
 --
 
 COPY public.assets (asset_id, asset_tag, serial_number, status, purchase_date, category_id, vendor_id, location_id, dept_id) FROM stdin;
-e1c15fa4-2c2e-4e5b-991f-efc3326155e5	MON-DELL-101	SN-MON-101	Available	2023-10-20	9dd034db-7a51-4be0-89ff-3c03631e5aa5	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
-b8ba237b-a30d-45ba-ba14-8ddba09b12c6	PROJ-EPSON-101	SN-PRJ-101	Available	2023-10-10	0c192a7b-a9d2-4f24-98f4-2142f37dc69d	1002d7c3-fafc-41b0-a31d-8dbb98229f15	4ee4ea5b-2c5e-4341-9800-d9dc63dc8099	821d3afb-4f9a-4a02-9653-c06931f1a17a
-02fe7704-bcde-4cee-a9a0-278283e830c9	DELL-LAP-100	SN-DELL-100	Assigned	2023-11-20	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
-baa35eda-2792-4001-af30-be194e993f77	CHAIR-OFF-200	SN-CHAIR-200	Available	2023-11-21	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	32522431-8976-4268-827c-cc9620bb79c0	29f3fdcc-234e-4bc5-96b3-b606e9a31016	821d3afb-4f9a-4a02-9653-c06931f1a17a
-5fc68272-5fdf-470a-aea9-c684af1bb52e	CHAIR-STAFF-101	SN-CHR-102	Assigned	2023-08-15	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	32522431-8976-4268-827c-cc9620bb79c0	29f3fdcc-234e-4bc5-96b3-b606e9a31016	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
-5b641605-3d67-4db4-a954-24b4d6aed52b	MACBOOK-PRO-101	SN-MAC-101	Available	2023-11-01	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	9051e828-8bb0-4276-8a9e-a19ae42e5e6e	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
-aaaf5120-3fe5-41ac-893c-4606f3e6c236	DELL-LAP-102	SN-DELL-102	Available	2023-12-05	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
-77ad4d15-a6c0-433f-9c01-4503da996fe0	HP-LAP-101	SN-HP-101	Assigned	2023-11-15	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	d05734ab-0623-4dc3-9764-70ef592292a2	8fdf2208-eae9-4e3f-a22c-f5b31a674d30
-e8d76052-d716-46d2-8778-3def8fcd35e5	DESK-WOOD-101	SN-DSK-101	Assigned	2023-07-20	4aea922b-7d09-4c70-9c37-e5aa26a0a052	32522431-8976-4268-827c-cc9620bb79c0	8c2d878e-1ad9-4da2-9562-b61319c2306c	242605b2-f6cc-40b2-adee-a3ab43a1dfd2
-c96d71f5-d6ca-40a7-a1eb-55914e7d75f0	IT-DELL-001	SN-IT-111	Available	2023-05-15	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
-d40a7830-59bb-4db3-a922-08bb97de67cc	MON-HP-101	SN-MON-102	Available	2023-09-10	9dd034db-7a51-4be0-89ff-3c03631e5aa5	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	29f3fdcc-234e-4bc5-96b3-b606e9a31016	821d3afb-4f9a-4a02-9653-c06931f1a17a
-76d20491-57fe-4306-9718-f65eb26f7fd9	IT-DELL-002	SN-IT-112	Available	2023-06-10	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
-e82b997f-a391-4e62-836a-b3fcb5a980f4	IT-HP-003	SN-IT-113	Available	2022-11-20	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
-318ebcb7-d903-4e92-9c79-a3612b568e14	IT-MON-004	SN-IT-114	Available	2023-01-05	9dd034db-7a51-4be0-89ff-3c03631e5aa5	5b306a1a-e685-48ac-ad04-bb37c6e7439b	4ee4ea5b-2c5e-4341-9800-d9dc63dc8099	9558de8d-9fe3-4ae0-94dc-4f67230d9313
-9213296d-dd8e-443e-8a85-b580e144b708	IT-MAC-005	SN-IT-115	Available	2024-02-10	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	9051e828-8bb0-4276-8a9e-a19ae42e5e6e	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
-3b86a43c-4dca-4655-b871-21d1ea94a769	HR-CHAIR-001	SN-HR-221	Available	2022-08-15	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	32522431-8976-4268-827c-cc9620bb79c0	558a80e7-439b-4af1-941b-40623e8a4b0f	821d3afb-4f9a-4a02-9653-c06931f1a17a
-eabc731e-59e4-4fb6-8b8c-aafdfdd22f33	HR-CHAIR-002	SN-HR-222	Available	2022-08-15	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	32522431-8976-4268-827c-cc9620bb79c0	558a80e7-439b-4af1-941b-40623e8a4b0f	821d3afb-4f9a-4a02-9653-c06931f1a17a
-b3e4c906-48d3-429d-901f-ac4280610fb7	HR-DESK-003	SN-HR-223	Available	2021-12-10	4aea922b-7d09-4c70-9c37-e5aa26a0a052	32522431-8976-4268-827c-cc9620bb79c0	d05734ab-0623-4dc3-9764-70ef592292a2	821d3afb-4f9a-4a02-9653-c06931f1a17a
-664042d2-b1fe-487d-a867-c90528a2f04c	HR-DESK-004	SN-HR-224	Available	2021-12-10	4aea922b-7d09-4c70-9c37-e5aa26a0a052	32522431-8976-4268-827c-cc9620bb79c0	d05734ab-0623-4dc3-9764-70ef592292a2	821d3afb-4f9a-4a02-9653-c06931f1a17a
-03ac62f9-0677-4429-a9bb-a71304f3027a	FIN-LAP-002	SN-FIN-332	Available	2023-10-15	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	d05734ab-0623-4dc3-9764-70ef592292a2	8fdf2208-eae9-4e3f-a22c-f5b31a674d30
-e02e26cf-30ae-4e82-a44c-9bbde7769a94	FIN-MON-003	SN-FIN-333	Available	2022-04-20	9dd034db-7a51-4be0-89ff-3c03631e5aa5	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	d05734ab-0623-4dc3-9764-70ef592292a2	8fdf2208-eae9-4e3f-a22c-f5b31a674d30
-4e452da4-b110-432a-8689-59c2950c27c6	OPS-DESK-002	SN-OPS-552	Available	2021-06-15	4aea922b-7d09-4c70-9c37-e5aa26a0a052	32522431-8976-4268-827c-cc9620bb79c0	8c2d878e-1ad9-4da2-9562-b61319c2306c	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
-f6467f9c-c8df-4199-bf72-4678e054b532	PRO-LAP-001	SN-PRO-661	Available	2022-01-20	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	8c2d878e-1ad9-4da2-9562-b61319c2306c	242605b2-f6cc-40b2-adee-a3ab43a1dfd2
-e998b69f-afc1-4821-a052-38ae98744319	PRO-MON-002	SN-PRO-662	Available	2024-01-10	9dd034db-7a51-4be0-89ff-3c03631e5aa5	5b306a1a-e685-48ac-ad04-bb37c6e7439b	8c2d878e-1ad9-4da2-9562-b61319c2306c	242605b2-f6cc-40b2-adee-a3ab43a1dfd2
-b1d7a724-62ec-4c23-a6b4-47a58d047a90	DELL-LAP-101	SN-DELL-101	Assigned	2023-12-01	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
-d765015b-01a1-4e9c-a823-154551c61129	SALES-LAP-001	SN-SLS-441	Assigned	2023-07-11	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	9051e828-8bb0-4276-8a9e-a19ae42e5e6e	29f3fdcc-234e-4bc5-96b3-b606e9a31016	6ce87f70-9b52-4396-970b-d9b8df0dff4a
-6f10aab7-9cc9-4849-8aba-1457fed33057	OPS-LAP-001	SN-OPS-551	Available	2023-11-11	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	8c2d878e-1ad9-4da2-9562-b61319c2306c	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
-d35c2484-aa5f-4d33-aa33-aafc02c807af	SALES-LAP-002	SN-SLS-442	Available	2022-10-05	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	5b306a1a-e685-48ac-ad04-bb37c6e7439b	29f3fdcc-234e-4bc5-96b3-b606e9a31016	6ce87f70-9b52-4396-970b-d9b8df0dff4a
-d05514f8-fff0-455a-a49a-e14f7287f276	SALES-CHAIR-003	SN-SLS-443	Available	2019-03-15	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	32522431-8976-4268-827c-cc9620bb79c0	29f3fdcc-234e-4bc5-96b3-b606e9a31016	6ce87f70-9b52-4396-970b-d9b8df0dff4a
-897d966a-2e15-46b3-a818-3f737e22417e	CHAIR-EXEC-101	SN-CHR-101	Under Maintenance	2023-08-01	28197bec-2c7a-4da9-b2dd-0b25b4a0a48a	32522431-8976-4268-827c-cc9620bb79c0	4ee4ea5b-2c5e-4341-9800-d9dc63dc8099	6ce87f70-9b52-4396-970b-d9b8df0dff4a
-906a21c0-7834-4572-81af-03a92db3421b	FIN-LAP-001	SN-FIN-331	Under Maintenance	2023-09-01	7f3c260d-2cfb-4784-a8d4-0f0ceea6a232	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	d05734ab-0623-4dc3-9764-70ef592292a2	8fdf2208-eae9-4e3f-a22c-f5b31a674d30
+718f905c-2fcf-4152-97b2-15e63aa22415	GEN-PRO-001	SN-LAP-7X2A1B	Available	2026-12-24	80b53cda-38f0-4a6b-bda7-2dcd19bec1a5	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+0227fc0a-39b0-4b47-b824-7a22e058d5e0	GEN-PRO-002	SN-LAP-9Y3C2D	Available	2026-12-24	80b53cda-38f0-4a6b-bda7-2dcd19bec1a5	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+ebbbe4eb-17d6-4dd7-98c4-60236c165da6	GEN-PRO-003	SN-LAP-4Z8E3F	Available	2026-12-24	80b53cda-38f0-4a6b-bda7-2dcd19bec1a5	9051e828-8bb0-4276-8a9e-a19ae42e5e6e	4ee4ea5b-2c5e-4341-9800-d9dc63dc8099	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+9342f8aa-417b-421d-9e67-b5ebe3569960	GEN-PRO-004	SN-MON-2B7G4H	Available	2026-12-24	4f8d627d-bfda-4751-a4f4-8ea0d31939ad	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+6525893c-5717-4d64-8289-a4fe4aab22f3	GEN-PRO-005	SN-MON-6C9H5J	Available	2026-12-24	4f8d627d-bfda-4751-a4f4-8ea0d31939ad	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	29f3fdcc-234e-4bc5-96b3-b606e9a31016	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+171021bb-8f86-4b12-b3d9-c20f2c2498c8	GEN-PRO-007	SN-MOU-8E5L7M	Available	2026-12-24	c4280e6f-338a-461f-8f19-59750a33d7d9	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+aacf7927-5af8-46aa-b4fb-b1c30f5cc9c6	GEN-PRO-008	SN-WEB-3F6M8N	Available	2026-12-24	2d7f7bf5-3c34-4c80-9872-d081157a5245	1002d7c3-fafc-41b0-a31d-8dbb98229f15	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+42060b42-0274-4085-b537-4542bd4d3c9e	GEN-PRO-009	SN-LAP-5G7N9P	Available	2026-12-24	80b53cda-38f0-4a6b-bda7-2dcd19bec1a5	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	558a80e7-439b-4af1-941b-40623e8a4b0f	821d3afb-4f9a-4a02-9653-c06931f1a17a
+e1d8c370-fa39-473b-a3aa-20f009454243	GEN-PRO-010	SN-LAP-2H8P1Q	Available	2026-12-24	80b53cda-38f0-4a6b-bda7-2dcd19bec1a5	5b306a1a-e685-48ac-ad04-bb37c6e7439b	29f3fdcc-234e-4bc5-96b3-b606e9a31016	821d3afb-4f9a-4a02-9653-c06931f1a17a
+c7a19948-4355-493b-a6d6-4a6899170f74	GEN-PRO-011	SN-CHR-9J1Q2R	Available	2026-12-24	27dc0557-7b60-48d1-99db-4fa56d3d527e	32522431-8976-4268-827c-cc9620bb79c0	558a80e7-439b-4af1-941b-40623e8a4b0f	821d3afb-4f9a-4a02-9653-c06931f1a17a
+a9dc8aad-173c-47f9-bb10-31de228c25b6	GEN-PRO-012	SN-CHR-4K2R3S	Available	2026-12-24	27dc0557-7b60-48d1-99db-4fa56d3d527e	32522431-8976-4268-827c-cc9620bb79c0	4ee4ea5b-2c5e-4341-9800-d9dc63dc8099	821d3afb-4f9a-4a02-9653-c06931f1a17a
+04b1c5d3-e6a4-40d6-ad8e-97eadc1f1ea2	GEN-PRO-013	SN-DSK-7L3S4T	Available	2026-12-24	1bacb0ea-6003-466b-a220-229d9ec779f5	32522431-8976-4268-827c-cc9620bb79c0	558a80e7-439b-4af1-941b-40623e8a4b0f	821d3afb-4f9a-4a02-9653-c06931f1a17a
+2f0078f6-9e7f-4683-9578-a26dc71bee1b	GEN-PRO-014	SN-PRN-1M4T5U	Available	2026-12-24	90e2e186-dca9-43cc-babf-f08d5995b583	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	558a80e7-439b-4af1-941b-40623e8a4b0f	821d3afb-4f9a-4a02-9653-c06931f1a17a
+915ca727-f25e-43df-9db1-38b7977fb9ab	GEN-PRO-015	SN-LAP-8N5U6V	Available	2026-12-24	80b53cda-38f0-4a6b-bda7-2dcd19bec1a5	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	8fdf2208-eae9-4e3f-a22c-f5b31a674d30
+ef9f15ef-d064-454d-afdc-cab3d58f91c0	GEN-PRO-016	SN-LAP-3P6V7W	Available	2026-12-24	80b53cda-38f0-4a6b-bda7-2dcd19bec1a5	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	29f3fdcc-234e-4bc5-96b3-b606e9a31016	8fdf2208-eae9-4e3f-a22c-f5b31a674d30
+b64add8c-ab44-4a42-8c64-f61208a8206d	GEN-PRO-017	SN-MON-6Q7W8X	Available	2026-12-24	4f8d627d-bfda-4751-a4f4-8ea0d31939ad	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	8fdf2208-eae9-4e3f-a22c-f5b31a674d30
+c0c3b08f-fe19-4e8f-8e7c-f29fbffc2512	GEN-PRO-018	SN-PRN-2R8X9Y	Available	2026-12-24	90e2e186-dca9-43cc-babf-f08d5995b583	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	558a80e7-439b-4af1-941b-40623e8a4b0f	8fdf2208-eae9-4e3f-a22c-f5b31a674d30
+e19a4a25-1780-4b41-b1d1-47d05f736155	GEN-PRO-019	SN-CAB-5S9Y1Z	Available	2026-12-24	199f1299-8d2c-4fba-8478-624bb4722c72	32522431-8976-4268-827c-cc9620bb79c0	558a80e7-439b-4af1-941b-40623e8a4b0f	8fdf2208-eae9-4e3f-a22c-f5b31a674d30
+e2cbb9fb-a78a-4069-818d-f80018dd9dac	GEN-PRO-020	SN-LAP-1T1Z2A	Available	2026-12-24	80b53cda-38f0-4a6b-bda7-2dcd19bec1a5	9051e828-8bb0-4276-8a9e-a19ae42e5e6e	29f3fdcc-234e-4bc5-96b3-b606e9a31016	6ce87f70-9b52-4396-970b-d9b8df0dff4a
+fcc93601-377b-41f8-baa4-c40320e6bd70	GEN-PRO-021	SN-LAP-9U2A3B	Available	2026-12-24	80b53cda-38f0-4a6b-bda7-2dcd19bec1a5	5b306a1a-e685-48ac-ad04-bb37c6e7439b	29f3fdcc-234e-4bc5-96b3-b606e9a31016	6ce87f70-9b52-4396-970b-d9b8df0dff4a
+14abfa8f-9f5f-43a4-b227-279a14ecd274	GEN-PRO-022	SN-MON-4V3B4C	Available	2026-12-24	4f8d627d-bfda-4751-a4f4-8ea0d31939ad	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	29f3fdcc-234e-4bc5-96b3-b606e9a31016	6ce87f70-9b52-4396-970b-d9b8df0dff4a
+a2bebe87-591f-40d5-9cf0-9796cf390321	GEN-PRO-023	SN-DSK-8W4C5D	Available	2026-12-24	1bacb0ea-6003-466b-a220-229d9ec779f5	32522431-8976-4268-827c-cc9620bb79c0	29f3fdcc-234e-4bc5-96b3-b606e9a31016	6ce87f70-9b52-4396-970b-d9b8df0dff4a
+b4d589fc-f7ea-4ca3-9d4a-7802163566d2	GEN-PRO-024	SN-CHR-2X5D6E	Available	2026-12-24	27dc0557-7b60-48d1-99db-4fa56d3d527e	32522431-8976-4268-827c-cc9620bb79c0	29f3fdcc-234e-4bc5-96b3-b606e9a31016	6ce87f70-9b52-4396-970b-d9b8df0dff4a
+51cd0bec-e8d8-4215-965e-fc3cea567f83	GEN-PRO-025	SN-HPH-6Y6E7F	Available	2026-12-24	337676af-d5c1-45b0-bbdd-9c13583f0e68	1002d7c3-fafc-41b0-a31d-8dbb98229f15	29f3fdcc-234e-4bc5-96b3-b606e9a31016	6ce87f70-9b52-4396-970b-d9b8df0dff4a
+33fe6163-b4bc-4149-9eea-9957499a7942	GEN-PRO-026	SN-LAP-3Z7F8G	Available	2026-12-24	80b53cda-38f0-4a6b-bda7-2dcd19bec1a5	5b306a1a-e685-48ac-ad04-bb37c6e7439b	4ee4ea5b-2c5e-4341-9800-d9dc63dc8099	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
+480bf03e-3d62-4a45-98a0-24738c8a4aea	GEN-PRO-027	SN-LAP-7A8G9H	Available	2026-12-24	80b53cda-38f0-4a6b-bda7-2dcd19bec1a5	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	8c2d878e-1ad9-4da2-9562-b61319c2306c	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
+4acfb61e-dc35-4e29-a1ec-893174a82b2a	GEN-PRO-028	SN-DSK-1B9H1J	Available	2026-12-24	1bacb0ea-6003-466b-a220-229d9ec779f5	32522431-8976-4268-827c-cc9620bb79c0	4ee4ea5b-2c5e-4341-9800-d9dc63dc8099	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
+1bae21a3-98d2-4aec-8b5a-3b3b1a585882	GEN-PRO-029	SN-LCK-5C1J2K	Available	2026-12-24	1864cab3-3b7b-48f3-8a1e-e31d77451856	32522431-8976-4268-827c-cc9620bb79c0	8c2d878e-1ad9-4da2-9562-b61319c2306c	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
+a3fc3777-250b-45db-82f5-6adbcd3d9f5a	GEN-PRO-030	SN-CHR-9D2K3L	Available	2026-12-24	27dc0557-7b60-48d1-99db-4fa56d3d527e	32522431-8976-4268-827c-cc9620bb79c0	4ee4ea5b-2c5e-4341-9800-d9dc63dc8099	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a
+38bdbfe2-80cc-4ac3-9c22-afb93e65eb7b	GEN-PRO-031	SN-LAP-4E3L4M	Available	2026-12-24	80b53cda-38f0-4a6b-bda7-2dcd19bec1a5	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	242605b2-f6cc-40b2-adee-a3ab43a1dfd2
+0a992d78-bad8-494d-a89b-a41e39af79b2	GEN-PRO-032	SN-LAP-8F4M5N	Available	2026-12-24	80b53cda-38f0-4a6b-bda7-2dcd19bec1a5	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	29f3fdcc-234e-4bc5-96b3-b606e9a31016	242605b2-f6cc-40b2-adee-a3ab43a1dfd2
+bb09fe4a-02d2-404f-8304-d0fc82105ed7	GEN-PRO-033	SN-MON-2G5N6P	Available	2026-12-24	4f8d627d-bfda-4751-a4f4-8ea0d31939ad	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	242605b2-f6cc-40b2-adee-a3ab43a1dfd2
+2597d467-8677-479d-b05e-aa1adfbaaaa0	GEN-PRO-034	SN-DSK-6H6P7Q	Available	2026-12-24	1bacb0ea-6003-466b-a220-229d9ec779f5	32522431-8976-4268-827c-cc9620bb79c0	558a80e7-439b-4af1-941b-40623e8a4b0f	242605b2-f6cc-40b2-adee-a3ab43a1dfd2
+ec8c0a13-7a8e-47c8-b3f4-379a6e46473f	GEN-PRO-035	SN-TBL-1J7Q8R	Available	2026-12-24	75cd4464-fc5d-448e-9f56-00d09d9e2d33	32522431-8976-4268-827c-cc9620bb79c0	29f3fdcc-234e-4bc5-96b3-b606e9a31016	242605b2-f6cc-40b2-adee-a3ab43a1dfd2
+008634dc-8c17-4066-83b2-babb96d2dacc	GEN-PRO-036	SN-PRN-5K8R9S	Available	2026-12-24	90e2e186-dca9-43cc-babf-f08d5995b583	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	558a80e7-439b-4af1-941b-40623e8a4b0f	242605b2-f6cc-40b2-adee-a3ab43a1dfd2
+231b84b6-8c1b-4d3c-8550-0179b2036022	GEN-PRO-006	SN-KEY-1D3K6L	Available	2026-12-24	1e33d9a7-9723-4ea0-b0f1-a546b6946076	5b306a1a-e685-48ac-ad04-bb37c6e7439b	558a80e7-439b-4af1-941b-40623e8a4b0f	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+24372ce9-c86c-4156-865d-c7388508c5f0	9558-LOC-9871	SN-LOC-47O40Q	Assigned	2026-12-24	1864cab3-3b7b-48f3-8a1e-e31d77451856	1002d7c3-fafc-41b0-a31d-8dbb98229f15	8c2d878e-1ad9-4da2-9562-b61319c2306c	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+753cbd23-6a44-4616-a016-29aaf6c7b341	9558-PRO-4939	SN-PRO-7PE84A	Assigned	2026-12-24	26dc178d-6963-4995-9780-06e4e0904290	9051e828-8bb0-4276-8a9e-a19ae42e5e6e	8c2d878e-1ad9-4da2-9562-b61319c2306c	9558de8d-9fe3-4ae0-94dc-4f67230d9313
+4517bef7-6c72-47e2-800b-f8a133f4c8b7	9558-HEA-0969	SN-HEA-3P4L8Q	In Use	2026-12-24	337676af-d5c1-45b0-bbdd-9c13583f0e68	12e4d76e-1fbe-40d9-aad5-4c2d0b3a6101	8c2d878e-1ad9-4da2-9562-b61319c2306c	9558de8d-9fe3-4ae0-94dc-4f67230d9313
 \.
 
 
@@ -721,31 +649,34 @@ COPY public.depreciation (depreciation_id, rate, value, asset_id) FROM stdin;
 -- Data for Name: employees; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.employees (employee_id, name, contact, department_id, user_id, manager_id, cnic, joining_date, designation, address, emergency_contact, reporting_manager_id) FROM stdin;
-6fcdc7b7-0064-4bfd-afaa-6ee4b4305e0d	IT Head (RM)	\N	9558de8d-9fe3-4ae0-94dc-4f67230d9313	af74249f-ebb2-4450-86ff-2dd13dfc6547	\N	\N	\N	IT Director	\N	\N	\N
-3bd57d34-28c8-425c-bf83-aa2eb1e160f6	HR Head (RM)	\N	821d3afb-4f9a-4a02-9653-c06931f1a17a	9caf7742-ab94-4c1d-845c-8911f8d6f2f5	\N	\N	\N	HR Director	\N	\N	\N
-29a2525d-c9fa-453b-985f-1cfbe41852f5	Finance Head (RM)	\N	8fdf2208-eae9-4e3f-a22c-f5b31a674d30	5646641b-3b02-4128-a17e-32f92d0adaa3	\N	\N	\N	Finance Director	\N	\N	\N
-76952dc0-1f42-4f45-95fa-34e284c06d0b	Sales Head (RM)	\N	6ce87f70-9b52-4396-970b-d9b8df0dff4a	2f65b255-4451-4ebc-b48e-0c2d03b5d2b4	\N	\N	\N	Sales Director	\N	\N	\N
-f64ed2da-f946-45a7-ac15-e248cf799aa9	Operations Head (RM)	\N	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a	8d3a6449-8387-4981-b594-4b66b525401f	\N	\N	\N	Operations Director	\N	\N	\N
-de31ab48-0b1f-475e-b156-5fafe11c563b	Procurement Head (RM)	\N	242605b2-f6cc-40b2-adee-a3ab43a1dfd2	1a7c36fc-3b2c-4e18-be94-9ce09fad7de9	\N	\N	\N	Procurement Director	\N	\N	\N
-4c9201fa-d729-4fce-953a-aecede829e3f	 Hira Noor	 03003334442 	9558de8d-9fe3-4ae0-94dc-4f67230d9313	c9188188-e359-4cd4-a57c-bbdc8981073a	77777777-7777-7777-7777-777777777777	42101-3333333-2	2026-12-21	System Analyst	\N	\N	6fcdc7b7-0064-4bfd-afaa-6ee4b4305e0d
-77777777-7777-7777-7777-777777777777	Faisal Khan	03003334441	9558de8d-9fe3-4ae0-94dc-4f67230d9313	77777777-0000-0000-0000-000000000001	\N	42101-3333333-1	2023-04-10	Network Admin			6fcdc7b7-0064-4bfd-afaa-6ee4b4305e0d
-40404040-4040-4040-4040-404040404040	Adeel 	03005556661	821d3afb-4f9a-4a02-9653-c06931f1a17a	40404040-0000-0000-0000-000000000001	30303030-3030-3030-3030-303030303030	42101-5551555-0	2022-12-01	Operations Executive			3bd57d34-28c8-425c-bf83-aa2eb1e160f6
-33333333-3333-3333-3333-333333333333	Omar Farooq	03001112223	821d3afb-4f9a-4a02-9653-c06931f1a17a	33333333-0000-0000-0000-000000000001	11111111-1111-1111-1111-111111111111	42101-1111111-3	2023-08-20	Recruiter	\N	\N	3bd57d34-28c8-425c-bf83-aa2eb1e160f6
-22222222-2222-2222-2222-222222222222	Zainab Fatima	03001112222	821d3afb-4f9a-4a02-9653-c06931f1a17a	22222222-0000-0000-0000-000000000001	11111111-1111-1111-1111-111111111111	42101-1111111-2	2023-03-15	HR Executive	\N	\N	3bd57d34-28c8-425c-bf83-aa2eb1e160f6
+COPY public.employees (employee_id, name, contact, department_id, user_id, manager_id, cnic, joining_date, designation, address, emergency_contact, asset_admin_id) FROM stdin;
 11111111-1111-1111-1111-111111111111	Ayesha Khan	03001112221	821d3afb-4f9a-4a02-9653-c06931f1a17a	11111111-0000-0000-0000-000000000001	\N	42101-1111111-1	2022-01-10	HR Manager	\N	\N	3bd57d34-28c8-425c-bf83-aa2eb1e160f6
-55555555-5555-5555-5555-555555555555	Sana Malik	03002223332	8fdf2208-eae9-4e3f-a22c-f5b31a674d30	55555555-0000-0000-0000-000000000001	44444444-4444-4444-4444-444444444444	42101-2222222-2	2023-02-14	Accountant	\N	\N	29a2525d-c9fa-453b-985f-1cfbe41852f5
 44444444-4444-4444-4444-444444444444	Bilal Ahmed	03002223331	8fdf2208-eae9-4e3f-a22c-f5b31a674d30	44444444-0000-0000-0000-000000000001	\N	42101-2222222-1	2021-11-05	Finance Manager	\N	\N	29a2525d-c9fa-453b-985f-1cfbe41852f5
-66666666-6666-6666-6666-666666666666	Hamza Ali	03002223333	8fdf2208-eae9-4e3f-a22c-f5b31a674d30	66666666-0000-0000-0000-000000000001	44444444-4444-4444-4444-444444444444	42101-2222222-3	2023-09-01	Financial Analyst	\N	\N	29a2525d-c9fa-453b-985f-1cfbe41852f5
-20202020-2020-2020-2020-202020202020	Maryam Javed	03004445553	6ce87f70-9b52-4396-970b-d9b8df0dff4a	20202020-0000-0000-0000-000000000001	99999999-9999-9999-9999-999999999999	42101-4444444-3	2023-10-01	Marketing Officer	\N	\N	76952dc0-1f42-4f45-95fa-34e284c06d0b
-10101010-1010-1010-1010-101010101010	Usman Tariq	03004445552	6ce87f70-9b52-4396-970b-d9b8df0dff4a	10101010-0000-0000-0000-000000000001	99999999-9999-9999-9999-999999999999	42101-4444444-2	2023-05-12	Sales Executive	\N	\N	76952dc0-1f42-4f45-95fa-34e284c06d0b
 99999999-9999-9999-9999-999999999999	Sara Ali	03004445551	6ce87f70-9b52-4396-970b-d9b8df0dff4a	99999999-0000-0000-0000-000000000001	\N	42101-4444444-1	2022-07-01	Sales Manager	\N	\N	76952dc0-1f42-4f45-95fa-34e284c06d0b
-c37b566a-6d84-4a83-9936-0bb669551422	mysa	03001234567	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a	8f1e3ae4-b4f3-4b3e-b0a5-b97ce84cf84b	\N	42101-14444567-8	2026-11-09	HR Executive	Street 1	v	f64ed2da-f946-45a7-ac15-e248cf799aa9
-50505050-5050-5050-5050-505050505050	Nida Yasir	03005556663	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a	50505050-0000-0000-0000-000000000001	30303030-3030-3030-3030-303030303030	42101-5555555-3	2023-11-20	Logistics Officer	\N	\N	f64ed2da-f946-45a7-ac15-e248cf799aa9
 30303030-3030-3030-3030-303030303030	Imran Khan	03005556661	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a	30303030-0000-0000-0000-000000000001	\N	42101-5555555-1	2021-09-15	Operations Manager	\N	\N	f64ed2da-f946-45a7-ac15-e248cf799aa9
-80808080-8080-8080-8080-808080808080	Sadia Imam	03006667773	242605b2-f6cc-40b2-adee-a3ab43a1dfd2	80808080-0000-0000-0000-000000000001	60606060-6060-6060-6060-606060606060	42101-6666666-3	2023-06-25	Vendor Coordinator	\N	\N	de31ab48-0b1f-475e-b156-5fafe11c563b
-70707070-7070-7070-7070-707070707070	Kashif Ali	03006667772	242605b2-f6cc-40b2-adee-a3ab43a1dfd2	70707070-0000-0000-0000-000000000001	60606060-6060-6060-6060-606060606060	42101-6666666-2	2023-01-10	Purchasing Officer	\N	\N	de31ab48-0b1f-475e-b156-5fafe11c563b
 60606060-6060-6060-6060-606060606060	Tariq Mehmood	03006667771	242605b2-f6cc-40b2-adee-a3ab43a1dfd2	60606060-0000-0000-0000-000000000001	\N	42101-6666666-1	2022-02-20	Procurement Manager	\N	\N	de31ab48-0b1f-475e-b156-5fafe11c563b
+77777777-7777-7777-7777-777777777777	Faisal Khan	03003334441	9558de8d-9fe3-4ae0-94dc-4f67230d9313	77777777-0000-0000-0000-000000000001	\N	42101-3333333-1	2023-04-10	Network Admin			6fcdc7b7-0064-4bfd-afaa-6ee4b4305e0d
+22222222-2222-2222-2222-222222222222	Zainab Fatima	03001112222	821d3afb-4f9a-4a02-9653-c06931f1a17a	22222222-0000-0000-0000-000000000001	11111111-1111-1111-1111-111111111111	42101-1111111-2	2023-03-15	HR Executive	\N	\N	3bd57d34-28c8-425c-bf83-aa2eb1e160f6
+33333333-3333-3333-3333-333333333333	Omar Farooq	03001112223	821d3afb-4f9a-4a02-9653-c06931f1a17a	33333333-0000-0000-0000-000000000001	11111111-1111-1111-1111-111111111111	42101-1111111-3	2023-08-20	Recruiter	\N	\N	3bd57d34-28c8-425c-bf83-aa2eb1e160f6
+55555555-5555-5555-5555-555555555555	Sana Malik	03002223332	8fdf2208-eae9-4e3f-a22c-f5b31a674d30	55555555-0000-0000-0000-000000000001	44444444-4444-4444-4444-444444444444	42101-2222222-2	2023-02-14	Accountant	\N	\N	29a2525d-c9fa-453b-985f-1cfbe41852f5
+66666666-6666-6666-6666-666666666666	Hamza Ali	03002223333	8fdf2208-eae9-4e3f-a22c-f5b31a674d30	66666666-0000-0000-0000-000000000001	44444444-4444-4444-4444-444444444444	42101-2222222-3	2023-09-01	Financial Analyst	\N	\N	29a2525d-c9fa-453b-985f-1cfbe41852f5
+40404040-4040-4040-4040-404040404040	Adeel 	03005556661	821d3afb-4f9a-4a02-9653-c06931f1a17a	40404040-0000-0000-0000-000000000001	11111111-1111-1111-1111-111111111111	42101-5551555-0	2022-12-01	Operations Executive			3bd57d34-28c8-425c-bf83-aa2eb1e160f6
+de31ab48-0b1f-475e-b156-5fafe11c563b	Procurement Head	03005444441	242605b2-f6cc-40b2-adee-a3ab43a1dfd2	1a7c36fc-3b2c-4e18-be94-9ce09fad7de9	\N	42101-5551555-9	2026-12-24	Procurement Director		03115002225	\N
+456c1188-6101-4b5f-b8f8-b3491f9d96f8	Procurement Officer	03002222222	242605b2-f6cc-40b2-adee-a3ab43a1dfd2	ff65c805-0879-4e06-92e9-dff3bce02a40	\N	42101-2222222-9	2026-12-24	Procurement Officer	\N	\N	\N
+58610ca6-f4c1-4b20-a025-a3ed68e680fd	Finance Manager	03003333333	8fdf2208-eae9-4e3f-a22c-f5b31a674d30	c095e1cc-cb3a-4228-a183-a895b7bfc5f8	\N	42101-3333333-9	2026-12-24	Finance Manager	\N	\N	\N
+10101010-1010-1010-1010-101010101010	Usman Tariq	03004445552	6ce87f70-9b52-4396-970b-d9b8df0dff4a	10101010-0000-0000-0000-000000000001	99999999-9999-9999-9999-999999999999	42101-4444444-2	2023-05-12	Sales Executive	\N	\N	76952dc0-1f42-4f45-95fa-34e284c06d0b
+20202020-2020-2020-2020-202020202020	Maryam Javed	03004445553	6ce87f70-9b52-4396-970b-d9b8df0dff4a	20202020-0000-0000-0000-000000000001	99999999-9999-9999-9999-999999999999	42101-4444444-3	2023-10-01	Marketing Officer	\N	\N	76952dc0-1f42-4f45-95fa-34e284c06d0b
+50505050-5050-5050-5050-505050505050	Nida Yasir	03005556663	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a	50505050-0000-0000-0000-000000000001	30303030-3030-3030-3030-303030303030	42101-5555555-3	2023-11-20	Logistics Officer	\N	\N	f64ed2da-f946-45a7-ac15-e248cf799aa9
+70707070-7070-7070-7070-707070707070	Kashif Ali	03006667772	242605b2-f6cc-40b2-adee-a3ab43a1dfd2	70707070-0000-0000-0000-000000000001	60606060-6060-6060-6060-606060606060	42101-6666666-2	2023-01-10	Purchasing Officer	\N	\N	de31ab48-0b1f-475e-b156-5fafe11c563b
+80808080-8080-8080-8080-808080808080	Sadia Imam	03006667773	242605b2-f6cc-40b2-adee-a3ab43a1dfd2	80808080-0000-0000-0000-000000000001	60606060-6060-6060-6060-606060606060	42101-6666666-3	2023-06-25	Vendor Coordinator	\N	\N	de31ab48-0b1f-475e-b156-5fafe11c563b
+4c9201fa-d729-4fce-953a-aecede829e3f	 Hira Noor	 03003334442 	9558de8d-9fe3-4ae0-94dc-4f67230d9313	c9188188-e359-4cd4-a57c-bbdc8981073a	77777777-7777-7777-7777-777777777777	42101-3333333-2	2026-12-21	System Analyst	\N	\N	6fcdc7b7-0064-4bfd-afaa-6ee4b4305e0d
+c37b566a-6d84-4a83-9936-0bb669551422	mysa	03001234567	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a	8f1e3ae4-b4f3-4b3e-b0a5-b97ce84cf84b	30303030-3030-3030-3030-303030303030	42101-14444567-8	2026-11-09	HR Executive	Street 1	v	f64ed2da-f946-45a7-ac15-e248cf799aa9
+3bd57d34-28c8-425c-bf83-aa2eb1e160f6	HR Head	\N	821d3afb-4f9a-4a02-9653-c06931f1a17a	9caf7742-ab94-4c1d-845c-8911f8d6f2f5	\N	\N	\N	HR Director	\N	\N	\N
+29a2525d-c9fa-453b-985f-1cfbe41852f5	Finance Head	\N	8fdf2208-eae9-4e3f-a22c-f5b31a674d30	5646641b-3b02-4128-a17e-32f92d0adaa3	\N	\N	\N	Finance Director	\N	\N	\N
+6fcdc7b7-0064-4bfd-afaa-6ee4b4305e0d	IT Head	\N	9558de8d-9fe3-4ae0-94dc-4f67230d9313	af74249f-ebb2-4450-86ff-2dd13dfc6547	\N	\N	\N	IT Director	\N	\N	\N
+f64ed2da-f946-45a7-ac15-e248cf799aa9	Operations Head	03145566777	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a	8d3a6449-8387-4981-b594-4b66b525401f	\N	42101-5551555-1	2026-12-24	Operations Director		03110002223	\N
+f2b01a9d-0e59-473f-8842-2f4cca51e36d	Senior Manager	03004444444	7bd190aa-4285-48b7-9fd2-2ac8d62a9f4a	9908fd05-a061-431e-b89e-53ef06e6fc32	\N	42101-4444444-9	2026-12-23	Senior Manager		03110002223	f64ed2da-f946-45a7-ac15-e248cf799aa9
+76952dc0-1f42-4f45-95fa-34e284c06d0b	Sales Head	03004444441	6ce87f70-9b52-4396-970b-d9b8df0dff4a	2f65b255-4451-4ebc-b48e-0c2d03b5d2b4	\N	37401-2222233-8	2026-12-24	Sales Director		03110002225	\N
 \.
 
 
@@ -754,6 +685,14 @@ c37b566a-6d84-4a83-9936-0bb669551422	mysa	03001234567	7bd190aa-4285-48b7-9fd2-2a
 --
 
 COPY public.financial_records (financial_id, amount, transaction_type, asset_id) FROM stdin;
+\.
+
+
+--
+-- Data for Name: fines; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.fines (fine_id, employee_id, issued_by, amount, reason, is_read, created_at) FROM stdin;
 \.
 
 
@@ -823,10 +762,13 @@ be2bb751-0b5e-4572-8df4-9438b880d473	04f707c4-d209-415a-84b9-e5cf8b398a2e
 --
 
 COPY public.roles (role_id, role_name) FROM stdin;
-2a22e2b7-5293-493d-9f44-901f64c35ae4	Admin
 fbd0f03e-e55d-47d6-a08e-d9979db04da9	Manager
 be2bb751-0b5e-4572-8df4-9438b880d473	Employee
-5c131f3f-ce08-4c8c-8fd5-58f503d2777c	Reporting Manager
+2a22e2b7-5293-493d-9f44-901f64c35ae4	Super Admin
+5c131f3f-ce08-4c8c-8fd5-58f503d2777c	Asset Admin
+84bc93d4-4c11-4d05-b24e-53342b41351d	Procurement
+5646b4fc-0322-439e-b85e-6e33e0ea8ef8	Finance Manager
+c8b51129-bfe4-4a3a-bfb1-06e3cb1ff707	Senior Management
 \.
 
 
@@ -850,8 +792,10 @@ COPY public.subscriptions (subscription_id, license_key, expiry_date, asset_id) 
 -- Data for Name: system_settings; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.system_settings (id, primary_color, accent_color, bg_color, logo_url, updated_at) FROM stdin;
-1	#1E3A2A	#D9A05B	#F4F5F7	data:image/jpeg;base64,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	2026-11-27 14:48:56.547633
+COPY public.system_settings (id, primary_color, accent_color, bg_color, logo_url, updated_at, senior_approval_threshold) FROM stdin;
+1	#1E3A2A	#D9A05B	#F4F5F7	data:image/jpeg;base64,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	2026-11-27 14:48:56.547633	50000.00
+2	#1F3049	#C9A15B	#F4F5F7	\N	2026-12-24 07:56:20.177979	50000.00
+3	#1F3049	#C9A15B	#F4F5F7	\N	2026-12-24 07:57:53.953211	50000.00
 \.
 
 
@@ -860,7 +804,6 @@ COPY public.system_settings (id, primary_color, accent_color, bg_color, logo_url
 --
 
 COPY public.user_roles (user_id, role_id) FROM stdin;
-40c6c9df-1371-4042-b939-82cb6188317b	2a22e2b7-5293-493d-9f44-901f64c35ae4
 a403d84c-1b62-44af-bd67-af1686fe105c	fbd0f03e-e55d-47d6-a08e-d9979db04da9
 652a9760-2371-4044-bdd0-60f5afff0fcd	fbd0f03e-e55d-47d6-a08e-d9979db04da9
 1862aae3-1923-46e2-90ac-20e87099c7d4	fbd0f03e-e55d-47d6-a08e-d9979db04da9
@@ -882,14 +825,18 @@ dbe2d143-21e5-4e3a-9541-b9d787f4d296	be2bb751-0b5e-4572-8df4-9438b880d473
 70707070-0000-0000-0000-000000000001	be2bb751-0b5e-4572-8df4-9438b880d473
 80808080-0000-0000-0000-000000000001	be2bb751-0b5e-4572-8df4-9438b880d473
 77777777-0000-0000-0000-000000000001	fbd0f03e-e55d-47d6-a08e-d9979db04da9
-8f1e3ae4-b4f3-4b3e-b0a5-b97ce84cf84b	fbd0f03e-e55d-47d6-a08e-d9979db04da9
 c9188188-e359-4cd4-a57c-bbdc8981073a	be2bb751-0b5e-4572-8df4-9438b880d473
-40404040-0000-0000-0000-000000000001	2a22e2b7-5293-493d-9f44-901f64c35ae4
-af74249f-ebb2-4450-86ff-2dd13dfc6547	5c131f3f-ce08-4c8c-8fd5-58f503d2777c
 9caf7742-ab94-4c1d-845c-8911f8d6f2f5	5c131f3f-ce08-4c8c-8fd5-58f503d2777c
 5646641b-3b02-4128-a17e-32f92d0adaa3	5c131f3f-ce08-4c8c-8fd5-58f503d2777c
-2f65b255-4451-4ebc-b48e-0c2d03b5d2b4	5c131f3f-ce08-4c8c-8fd5-58f503d2777c
+af74249f-ebb2-4450-86ff-2dd13dfc6547	5c131f3f-ce08-4c8c-8fd5-58f503d2777c
+40c6c9df-1371-4042-b939-82cb6188317b	2a22e2b7-5293-493d-9f44-901f64c35ae4
+ff65c805-0879-4e06-92e9-dff3bce02a40	84bc93d4-4c11-4d05-b24e-53342b41351d
+c095e1cc-cb3a-4228-a183-a895b7bfc5f8	5646b4fc-0322-439e-b85e-6e33e0ea8ef8
+40404040-0000-0000-0000-000000000001	be2bb751-0b5e-4572-8df4-9438b880d473
+8f1e3ae4-b4f3-4b3e-b0a5-b97ce84cf84b	be2bb751-0b5e-4572-8df4-9438b880d473
 8d3a6449-8387-4981-b594-4b66b525401f	5c131f3f-ce08-4c8c-8fd5-58f503d2777c
+9908fd05-a061-431e-b89e-53ef06e6fc32	c8b51129-bfe4-4a3a-bfb1-06e3cb1ff707
+2f65b255-4451-4ebc-b48e-0c2d03b5d2b4	5c131f3f-ce08-4c8c-8fd5-58f503d2777c
 1a7c36fc-3b2c-4e18-be94-9ce09fad7de9	5c131f3f-ce08-4c8c-8fd5-58f503d2777c
 \.
 
@@ -899,13 +846,6 @@ af74249f-ebb2-4450-86ff-2dd13dfc6547	5c131f3f-ce08-4c8c-8fd5-58f503d2777c
 --
 
 COPY public.users (user_id, email, password_hash, status, created_at) FROM stdin;
-40c6c9df-1371-4042-b939-82cb6188317b	maira@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	\N	2026-11-16 11:44:01.052581
-d470cfb6-9d07-4b33-8f34-9cef556dc6ef	aly@test.com	$2a$10$Xw4x4sbl14y6L19/IPtffe8jTY6oKNcc1r9Iug0IM9d98c8nNocYG	\N	2026-11-16 11:47:37.048242
-a403d84c-1b62-44af-bd67-af1686fe105c	ali@techavenue.com	$2a$10$XeGPXmWst3tUbgJ78YnRoeDtEtxvxKYMuy0sdv.yASEq1olMccwn6	\N	2026-11-22 22:44:25.056505
-652a9760-2371-4044-bdd0-60f5afff0fcd	alikhan@techavenue.com	$2a$10$nJCreo1V.Obgrx9kCzl/6u8kFwGcH98w3Pfz0FTzu2MESQQb9cqeW	\N	2026-11-22 22:48:15.109637
-1862aae3-1923-46e2-90ac-20e87099c7d4	ali.khan.manager@techavenue.com	$2a$10$bDHvEdHXfytRH7UdzdPzmO.o9N8WSa9/41aWPW2Jmg/TDvJEzIqxi	\N	2026-11-22 22:50:24.513746
-96ced9d1-dd3d-41c3-a67d-266ed3296ab0	usman.hr@techavenue.com	$2a$10$bsPRQERDR2pO0RPddYzEpuD80UaOST4pPtEHyRHTTzJg66yTf.f/i	\N	2026-11-22 23:18:36.952011
-86e02bda-ba99-4d9d-b520-ebe295b84534	kamran.manager@techavenue.com	$2a$10$Ez6dvkT1ssu/x4AXr/SIN.Nu3tm9i2dd5EsD5LlxrEOpdDOYuumEi	\N	2026-11-22 23:21:46.892239
 dbe2d143-21e5-4e3a-9541-b9d787f4d296	test.employee@techavenue.com	$2a$10$y2U2oRheZ/j9qkCKq7P/l.u15.1owiELHMDYyzIfqq23O7acGKLuq	Suspended	2026-11-23 17:25:59.569139
 11111111-0000-0000-0000-000000000001	ayesha.hr@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-25 02:06:12.473684
 22222222-0000-0000-0000-000000000001	zainab.hr@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-25 02:06:12.473684
@@ -913,7 +853,6 @@ dbe2d143-21e5-4e3a-9541-b9d787f4d296	test.employee@techavenue.com	$2a$10$y2U2oRh
 55555555-0000-0000-0000-000000000001	sana.finance@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-25 02:07:23.54523
 66666666-0000-0000-0000-000000000001	hamza.finance@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-25 02:07:23.54523
 77777777-0000-0000-0000-000000000001	faisal.it@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-25 02:07:37.808478
-99999999-0000-0000-0000-000000000001	sara.sales@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-25 02:07:51.143824
 10101010-0000-0000-0000-000000000001	usman.sales@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-25 02:07:51.143824
 20202020-0000-0000-0000-000000000001	maryam.sales@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-25 02:07:51.143824
 30303030-0000-0000-0000-000000000001	imran.ops@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-25 02:08:02.644231
@@ -922,15 +861,26 @@ dbe2d143-21e5-4e3a-9541-b9d787f4d296	test.employee@techavenue.com	$2a$10$y2U2oRh
 80808080-0000-0000-0000-000000000001	sadia.proc@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-25 02:08:13.06194
 40404040-0000-0000-0000-000000000001	adeel.ops@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-25 02:08:02.644231
 8f1e3ae4-b4f3-4b3e-b0a5-b97ce84cf84b	mysa@techavenue.com	$2a$10$GorhwzFmhmGh3naHRejKYOJp/86hRk9Huc7toTBz1E0CW.l3HMV8C	Active	2026-11-25 03:27:23.454657
-60606060-0000-0000-0000-000000000001	tariq.proc@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Suspended	2026-11-25 02:08:13.06194
 c9188188-e359-4cd4-a57c-bbdc8981073a	hira.it@techavenue.com	$2a$10$uRA4OPmvGDrbfYnnfmb//enGvsj0H2rctVu4MaoXFc5d.97fNkSs2	Active	2026-11-26 00:53:42.48801
 33333333-0000-0000-0000-000000000001	omar.hr@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Suspended	2026-11-25 02:06:12.473684
-af74249f-ebb2-4450-86ff-2dd13dfc6547	it.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-12-01 04:24:32.889916
-9caf7742-ab94-4c1d-845c-8911f8d6f2f5	hr.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-12-01 04:24:32.889916
-5646641b-3b02-4128-a17e-32f92d0adaa3	finance.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-12-01 04:24:32.889916
-2f65b255-4451-4ebc-b48e-0c2d03b5d2b4	sales.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-12-01 04:24:32.889916
-8d3a6449-8387-4981-b594-4b66b525401f	ops.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-12-01 04:24:32.889916
-1a7c36fc-3b2c-4e18-be94-9ce09fad7de9	procurement.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-12-01 04:24:32.889916
+9caf7742-ab94-4c1d-845c-8911f8d6f2f5	hr.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-30 22:50:52.417828
+af74249f-ebb2-4450-86ff-2dd13dfc6547	it.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-30 22:50:52.417828
+5646641b-3b02-4128-a17e-32f92d0adaa3	finance.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-30 22:50:52.417828
+2f65b255-4451-4ebc-b48e-0c2d03b5d2b4	sales.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-30 22:50:52.417828
+8d3a6449-8387-4981-b594-4b66b525401f	ops.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-30 22:50:52.417828
+1a7c36fc-3b2c-4e18-be94-9ce09fad7de9	procurement.head@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-30 22:50:52.417828
+99999999-0000-0000-0000-000000000001	sara.sales@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-25 02:07:51.143824
+60606060-0000-0000-0000-000000000001	tariq.proc@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-25 02:08:13.06194
+40c6c9df-1371-4042-b939-82cb6188317b	maira@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-11-16 11:44:01.052581
+d470cfb6-9d07-4b33-8f34-9cef556dc6ef	aly@test.com	$2a$10$Xw4x4sbl14y6L19/IPtffe8jTY6oKNcc1r9Iug0IM9d98c8nNocYG	Active	2026-11-16 11:47:37.048242
+a403d84c-1b62-44af-bd67-af1686fe105c	ali@techavenue.com	$2a$10$XeGPXmWst3tUbgJ78YnRoeDtEtxvxKYMuy0sdv.yASEq1olMccwn6	Active	2026-11-22 22:44:25.056505
+652a9760-2371-4044-bdd0-60f5afff0fcd	alikhan@techavenue.com	$2a$10$nJCreo1V.Obgrx9kCzl/6u8kFwGcH98w3Pfz0FTzu2MESQQb9cqeW	Active	2026-11-22 22:48:15.109637
+1862aae3-1923-46e2-90ac-20e87099c7d4	ali.khan.manager@techavenue.com	$2a$10$bDHvEdHXfytRH7UdzdPzmO.o9N8WSa9/41aWPW2Jmg/TDvJEzIqxi	Active	2026-11-22 22:50:24.513746
+96ced9d1-dd3d-41c3-a67d-266ed3296ab0	usman.hr@techavenue.com	$2a$10$bsPRQERDR2pO0RPddYzEpuD80UaOST4pPtEHyRHTTzJg66yTf.f/i	Active	2026-11-22 23:18:36.952011
+86e02bda-ba99-4d9d-b520-ebe295b84534	kamran.manager@techavenue.com	$2a$10$Ez6dvkT1ssu/x4AXr/SIN.Nu3tm9i2dd5EsD5LlxrEOpdDOYuumEi	Active	2026-11-22 23:21:46.892239
+ff65c805-0879-4e06-92e9-dff3bce02a40	procurement@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-12-24 04:33:07.702829
+c095e1cc-cb3a-4228-a183-a895b7bfc5f8	finance@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-12-24 04:33:07.702829
+9908fd05-a061-431e-b89e-53ef06e6fc32	senior@techavenue.com	$2a$10$ZO9k0x4RVnncc7uw9ZA23ONjsL/ItURz09zkU2KmmGYxhSKladpxe	Active	2026-12-24 04:33:07.702829
 \.
 
 
@@ -959,15 +909,7 @@ COPY public.warranties (warranty_id, start_date, end_date, asset_id) FROM stdin;
 -- Name: system_settings_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.system_settings_id_seq', 1, true);
-
-
---
--- Name: admin_asset_requests admin_asset_requests_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.admin_asset_requests
-    ADD CONSTRAINT admin_asset_requests_pkey PRIMARY KEY (request_id);
+SELECT pg_catalog.setval('public.system_settings_id_seq', 3, true);
 
 
 --
@@ -1080,6 +1022,14 @@ ALTER TABLE ONLY public.employees
 
 ALTER TABLE ONLY public.financial_records
     ADD CONSTRAINT financial_records_pkey PRIMARY KEY (financial_id);
+
+
+--
+-- Name: fines fines_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.fines
+    ADD CONSTRAINT fines_pkey PRIMARY KEY (fine_id);
 
 
 --
@@ -1219,19 +1169,24 @@ ALTER TABLE ONLY public.warranties
 
 
 --
--- Name: admin_asset_requests admin_asset_requests_category_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: departments_department_name_unique; Type: INDEX; Schema: public; Owner: postgres
 --
 
-ALTER TABLE ONLY public.admin_asset_requests
-    ADD CONSTRAINT admin_asset_requests_category_id_fkey FOREIGN KEY (category_id) REFERENCES public.asset_categories(category_id);
+CREATE UNIQUE INDEX departments_department_name_unique ON public.departments USING btree (department_name);
 
 
 --
--- Name: admin_asset_requests admin_asset_requests_rm_employee_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+-- Name: idx_asset_categories_dept_id; Type: INDEX; Schema: public; Owner: postgres
 --
 
-ALTER TABLE ONLY public.admin_asset_requests
-    ADD CONSTRAINT admin_asset_requests_rm_employee_id_fkey FOREIGN KEY (rm_employee_id) REFERENCES public.employees(employee_id);
+CREATE INDEX idx_asset_categories_dept_id ON public.asset_categories USING btree (dept_id);
+
+
+--
+-- Name: roles_role_name_unique; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE UNIQUE INDEX roles_role_name_unique ON public.roles USING btree (role_name);
 
 
 --
@@ -1256,6 +1211,14 @@ ALTER TABLE ONLY public.asset_assignments
 
 ALTER TABLE ONLY public.asset_assignments
     ADD CONSTRAINT asset_assignments_employee_id_fkey FOREIGN KEY (employee_id) REFERENCES public.employees(employee_id);
+
+
+--
+-- Name: asset_categories asset_categories_dept_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.asset_categories
+    ADD CONSTRAINT asset_categories_dept_id_fkey FOREIGN KEY (dept_id) REFERENCES public.departments(department_id) ON DELETE SET NULL;
 
 
 --
@@ -1288,6 +1251,14 @@ ALTER TABLE ONLY public.asset_requests
 
 ALTER TABLE ONLY public.asset_requests
     ADD CONSTRAINT asset_requests_employee_id_fkey FOREIGN KEY (employee_id) REFERENCES public.employees(employee_id);
+
+
+--
+-- Name: asset_requests asset_requests_vendor_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.asset_requests
+    ADD CONSTRAINT asset_requests_vendor_id_fkey FOREIGN KEY (vendor_id) REFERENCES public.vendors(vendor_id);
 
 
 --
@@ -1395,14 +1366,6 @@ ALTER TABLE ONLY public.employees
 
 
 --
--- Name: employees employees_reporting_manager_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.employees
-    ADD CONSTRAINT employees_reporting_manager_id_fkey FOREIGN KEY (reporting_manager_id) REFERENCES public.employees(employee_id);
-
-
---
 -- Name: employees employees_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -1416,6 +1379,22 @@ ALTER TABLE ONLY public.employees
 
 ALTER TABLE ONLY public.financial_records
     ADD CONSTRAINT financial_records_asset_id_fkey FOREIGN KEY (asset_id) REFERENCES public.assets(asset_id) ON DELETE CASCADE;
+
+
+--
+-- Name: fines fines_employee_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.fines
+    ADD CONSTRAINT fines_employee_id_fkey FOREIGN KEY (employee_id) REFERENCES public.employees(employee_id) ON DELETE CASCADE;
+
+
+--
+-- Name: fines fines_issued_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.fines
+    ADD CONSTRAINT fines_issued_by_fkey FOREIGN KEY (issued_by) REFERENCES public.employees(employee_id) ON DELETE SET NULL;
 
 
 --
@@ -1501,6 +1480,4 @@ ALTER TABLE ONLY public.warranties
 --
 -- PostgreSQL database dump complete
 --
-
-\unrestrict Fp2pvLrwP3i3OxOq4UNoA6w6VDnhXiCqF3Joh8vIMjJrgTSLKtPUvlgbOGG1Es0
 

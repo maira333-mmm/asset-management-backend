@@ -15,43 +15,17 @@ const checkRole = require('../middleware/roleMiddleware');
  * @swagger
  * /api/vendors:
  *   post:
- *     summary: Create a new vendor (Admin Only)
+ *     summary: Create a new vendor (Super Admin only)
  *     tags: [Vendors]
  *     security:
  *       - bearerAuth: []
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             required:
- *               - vendor_name
- *             properties:
- *               vendor_name:
- *                 type: string
- *                 example: Tech Solutions Ltd
- *               email:
- *                 type: string
- *                 example: contact@techsolutions.com
- *               phone:
- *                 type: string
- *                 example: "03001234567"
- *     responses:
- *       201:
- *         description: Vendor created successfully
- *       400:
- *         description: Validation error or duplicate vendor
  *   get:
  *     summary: Get all vendors
  *     tags: [Vendors]
  *     security:
  *       - bearerAuth: []
- *     responses:
- *       200:
- *         description: List of vendors
  */
-router.post('/', authMiddleware, checkRole('Admin'), vendorController.createVendor);
+router.post('/', authMiddleware, checkRole('Super Admin'), vendorController.createVendor);
 router.get('/', authMiddleware, vendorController.getAllVendors);
 
 module.exports = router;

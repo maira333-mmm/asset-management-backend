@@ -3,9 +3,9 @@ const router = express.Router();
 const pool = require('../config/db');
 const authMiddleware = require('../middleware/authMiddleware');
 
-// ============================================================
-// 1. POST: Employee creates return request
-// ============================================================
+/**
+ * POST /api/returns
+ */
 router.post('/', authMiddleware, async (req, res) => {
   try {
     const { asset_id, condition, reason } = req.body;
@@ -22,53 +22,48 @@ router.post('/', authMiddleware, async (req, res) => {
   }
 });
 
-// ============================================================
-// 2. GET: Pending returns (role-based)
-// ============================================================
+/**
+ * GET /api/returns/pending
+ * Asset Admin sees only own department; Super Admin sees all.
+ */
 router.get('/pending', authMiddleware, async (req, res) => {
   try {
-    const { employee_id, role } = req.user;
-    let query = '';
-
-    if (role === 'Manager') {
-      query = `
-        SELECT ar.*, e.name as employee_name, a.asset_tag, c.category_name
-        FROM asset_returns ar
-        JOIN employees e ON ar.employee_id = e.employee_id
-        JOIN assets a ON ar.asset_id = a.asset_id
-        JOIN asset_categories c ON a.category_id = c.category_id
-        WHERE e.manager_id = $1 AND ar.status = 'Pending'
-        ORDER BY ar.return_date DESC
-      `;
-    } else if (role === 'Reporting Manager') {
-      query = `
-        SELECT ar.*, e.name as employee_name, a.asset_tag, c.category_name
-        FROM asset_returns ar
-        JOIN employees e ON ar.employee_id = e.employee_id
-        JOIN assets a ON ar.asset_id = a.asset_id
-        JOIN asset_categories c ON a.category_id = c.category_id
-        WHERE e.reporting_manager_id = $1 AND ar.status = 'Approved_By_Manager'
-        ORDER BY ar.return_date DESC
-      `;
-    } else {
-      return res.status(403).json({ error: 'Unauthorized' });
+    const { role, employee_id } = req.user;
+    if (role !== 'Asset Admin' && role !== 'Super Admin') {
+      return res.status(403).json({ error: 'Only Asset Admin can view pending returns.' });
     }
 
-    const result = await pool.query(query, [employee_id]);
+    let query = `
+      SELECT ar.*, e.name as employee_name, a.asset_tag, c.category_name
+      FROM asset_returns ar
+      JOIN employees e ON ar.employee_id = e.employee_id
+      JOIN assets a ON ar.asset_id = a.asset_id
+      JOIN asset_categories c ON a.category_id = c.category_id
+      WHERE ar.status = 'Pending'
+    `;
+    const params = [];
+
+    if (role === 'Asset Admin') {
+      query += ` AND e.department_id = (SELECT department_id FROM employees WHERE employee_id = $1)`;
+      params.push(employee_id);
+    }
+
+    query += ` ORDER BY ar.return_date DESC`;
+
+    const result = await pool.query(query, params);
     res.json(result.rows);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-// ============================================================
-// 2b. GET: Team returns & fines (Manager & Reporting Manager)
-// ============================================================
+/**
+ * GET /api/returns/team
+ */
 router.get('/team', authMiddleware, async (req, res) => {
   try {
     const { employee_id, role } = req.user;
     let query = '';
-
     if (role === 'Manager') {
       query = `
         SELECT ar.*, e.name as employee_name, a.asset_tag, c.category_name
@@ -77,22 +72,19 @@ router.get('/team', authMiddleware, async (req, res) => {
         JOIN assets a ON ar.asset_id = a.asset_id
         JOIN asset_categories c ON a.category_id = c.category_id
         WHERE e.manager_id = $1
-        ORDER BY ar.return_date DESC
-      `;
-    } else if (role === 'Reporting Manager') {
+        ORDER BY ar.return_date DESC`;
+    } else if (role === 'Asset Admin') {
       query = `
         SELECT ar.*, e.name as employee_name, a.asset_tag, c.category_name
         FROM asset_returns ar
         JOIN employees e ON ar.employee_id = e.employee_id
         JOIN assets a ON ar.asset_id = a.asset_id
         JOIN asset_categories c ON a.category_id = c.category_id
-        WHERE e.reporting_manager_id = $1
-        ORDER BY ar.return_date DESC
-      `;
+        WHERE e.asset_admin_id = $1 OR e.department_id = (SELECT department_id FROM employees WHERE employee_id = $1)
+        ORDER BY ar.return_date DESC`;
     } else {
       return res.status(403).json({ error: 'Unauthorized' });
     }
-
     const result = await pool.query(query, [employee_id]);
     res.json(result.rows);
   } catch (err) {
@@ -100,84 +92,85 @@ router.get('/team', authMiddleware, async (req, res) => {
   }
 });
 
-// ============================================================
-// 3. PUT: Status update (Manager & RM)
-// ============================================================
+/**
+ * PUT /api/returns/:id/status
+ */
 router.put('/:id/status', authMiddleware, async (req, res) => {
+  const client = await pool.connect();
   try {
     const { status, manager_comment, manager_action, fine_amount } = req.body;
     const return_id = req.params.id;
-    const role = req.user.role;
-    const actor_id = req.user.employee_id;
+    const { role, employee_id: actor_id } = req.user;
+
+    if (role !== 'Asset Admin' && role !== 'Super Admin') {
+      client.release();
+      return res.status(403).json({ error: 'Only Asset Admin can process returns.' });
+    }
+
+    await client.query('BEGIN');
+
+    const retRes = await client.query(
+      `SELECT * FROM asset_returns WHERE return_id = $1 FOR UPDATE`,
+      [return_id]
+    );
+    if (retRes.rows.length === 0) {
+      await client.query('ROLLBACK');
+      return res.status(404).json({ error: 'Return not found' });
+    }
+    const ret = retRes.rows[0];
 
     let newStatus = status;
+    if (status === 'Approved') newStatus = 'Completed';
 
-    if (role === 'Manager' && status === 'Approved') {
-      newStatus = 'Approved_By_Manager';
-    } else if (role === 'Reporting Manager' && status === 'Approved') {
-      newStatus = 'Approved_By_RM';
-    }
+    let newAssetStatus = 'Available';
+    const action = String(manager_action || '').trim().toLowerCase();
+    if (action === 'repair' || action === 'under maintenance') newAssetStatus = 'Repair';
+    else if (action === 'retired') newAssetStatus = 'Retired';
 
-    let updateQuery, queryParams;
+    await client.query(
+      `UPDATE asset_returns
+       SET status = $1, rm_comment = $2, manager_action = $3, fine_amount = $4, is_read = FALSE
+       WHERE return_id = $5`,
+      [newStatus, manager_comment || null, manager_action || null, fine_amount || 0, return_id]
+    );
 
-    if (role === 'Reporting Manager') {
-      updateQuery = `
-        UPDATE asset_returns
-        SET status = $1, rm_comment = $2, manager_action = $3, fine_amount = $4, is_read = FALSE
-        WHERE return_id = $5
-      `;
-      queryParams = [newStatus, manager_comment || null, manager_action || null, fine_amount || 0, return_id];
-    } else {
-      updateQuery = `
-        UPDATE asset_returns
-        SET status = $1, manager_comment = $2, manager_action = $3, fine_amount = $4, is_read = FALSE
-        WHERE return_id = $5
-      `;
-      queryParams = [newStatus, manager_comment || null, manager_action || null, fine_amount || 0, return_id];
-    }
+    await client.query(`UPDATE assets SET status = $1 WHERE asset_id = $2`, [newAssetStatus, ret.asset_id]);
+    await client.query(
+      `DELETE FROM asset_assignments WHERE asset_id = $1 AND employee_id = $2 AND returned_on IS NULL`,
+      [ret.asset_id, ret.employee_id]
+    );
 
-    await pool.query(updateQuery, queryParams);
-
-    if (newStatus === 'Approved_By_RM') {
-      const returnData = await pool.query(
-        `SELECT asset_id, employee_id FROM asset_returns WHERE return_id = $1`,
+    if (Number(fine_amount) > 0) {
+      await client.query(
+        `UPDATE asset_returns SET fine_applied_by = $1 WHERE return_id = $2`,
+        [actor_id, return_id]
+      );
+      await client.query(
+        `UPDATE asset_returns SET status = 'Approved_By_RM' WHERE return_id = $1`,
         [return_id]
       );
-      const { asset_id, employee_id } = returnData.rows[0];
-
-      let newAssetStatus = 'Available';
-      if (manager_action === 'Under Maintenance') newAssetStatus = 'Under Maintenance';
-      if (manager_action === 'Retired') newAssetStatus = 'Retired';
-
-      await pool.query(`UPDATE assets SET status = $1 WHERE asset_id = $2`, [newAssetStatus, asset_id]);
-      await pool.query(
-        `DELETE FROM asset_assignments WHERE asset_id = $1 AND employee_id = $2`,
-        [asset_id, employee_id]
-      );
-
-      if (fine_amount > 0) {
-        await pool.query(
-          `UPDATE asset_returns SET fine_applied_by = $1 WHERE return_id = $2`,
-          [actor_id, return_id]
-        );
-      }
     }
 
-    res.json({ message: `Return updated to ${newStatus}` });
+    await client.query('COMMIT');
+    res.json({ message: `Return processed (${newStatus})` });
   } catch (err) {
+    await client.query('ROLLBACK');
     res.status(500).json({ error: err.message });
+  } finally {
+    client.release();
   }
 });
 
-// ============================================================
-// 4. PUT: Pay fine
-// ============================================================
+/**
+ * PUT /api/returns/:id/pay-fine
+ */
 router.put('/:id/pay-fine', authMiddleware, async (req, res) => {
   try {
     const return_id = req.params.id;
     await pool.query(
-      `UPDATE asset_returns SET fine_paid = TRUE, status = 'Completed',
-       manager_comment = COALESCE(manager_comment, '') || ' | Fine Paid'
+      `UPDATE asset_returns
+       SET fine_paid = TRUE, status = 'Completed',
+           manager_comment = COALESCE(manager_comment, '') || ' | Fine Paid'
        WHERE return_id = $1`,
       [return_id]
     );
@@ -187,9 +180,9 @@ router.put('/:id/pay-fine', authMiddleware, async (req, res) => {
   }
 });
 
-// ============================================================
-// 5. GET: My returns (Employee)
-// ============================================================
+/**
+ * GET /api/returns/my-returns
+ */
 router.get('/my-returns', authMiddleware, async (req, res) => {
   try {
     const employee_id = req.user.employee_id;
@@ -208,9 +201,9 @@ router.get('/my-returns', authMiddleware, async (req, res) => {
   }
 });
 
-// ============================================================
-// 6. PUT: Mark returns as read
-// ============================================================
+/**
+ * PUT /api/returns/mark-as-read
+ */
 router.put('/mark-as-read', authMiddleware, async (req, res) => {
   try {
     const employee_id = req.user.employee_id;

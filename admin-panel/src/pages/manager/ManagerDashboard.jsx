@@ -1,5 +1,20 @@
 import React from 'react';
-import { Link, Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { Outlet, useNavigate, useLocation } from 'react-router-dom';
+import AppShell from '../../components/layout/AppShell';
+import { managerNav } from '../../components/layout/navConfigs';
+import {
+  PageHeader,
+  Panel,
+  StatCard,
+  StatusPill,
+  Table,
+  IconAssets,
+  IconEmployees,
+  IconFine,
+  IconRequests,
+  IconReturns,
+  IconWarning,
+} from '../../components/ui';
 import { useGetEmployeesQuery } from '../../features/employees/employeesApi';
 import { useGetDepartmentsQuery } from '../../features/departments/departmentsApi';
 import { useGetMyAssignmentsQuery } from '../../features/assignments/assignmentsApi';
@@ -45,7 +60,10 @@ const ManagerDashboard = () => {
     navigate('/');
   };
 
-  const myTeam = employees || [];
+  // Only employees who report directly to this manager (not the whole department)
+  const myTeam = (employees || []).filter(
+    (emp) => currentEmployeeId && String(emp.manager_id) === String(currentEmployeeId)
+  );
   const totalAssigned = myAssignments?.length || 0;
   const isMainDashboard =
     location.pathname === '/manager/dashboard' || location.pathname === '/manager';
@@ -112,231 +130,154 @@ const ManagerDashboard = () => {
 
   const fineAndApprovalLogs = [...standaloneFineLogs, ...approvalLogs];
 
-  return (
-    <div
-      className="flex min-h-screen transition-colors duration-300"
-      style={{ backgroundColor: 'var(--bg-color)' }}
-    >
-      <div
-        className="w-64 text-white p-4 flex flex-col shadow-lg shrink-0"
-        style={{ backgroundColor: 'var(--primary-color)' }}
-      >
-        <div className="mb-8 flex justify-center items-center h-16 border-b border-white/20 pb-4">
-          <div
-            className="h-full max-h-12 w-full bg-contain bg-center bg-no-repeat"
-            style={{ backgroundImage: 'var(--logo-url)' }}
-          />
+  // Long request ids (UUIDs) are shortened for display: "#e87d325d-15d5-…" -> "#e87d325d"
+  const shortIds = (text) => String(text ?? '').replace(/#([0-9a-f]{8})-[0-9a-f-]{27}/gi, '#$1');
+
+  const assetsHeld = (Array.isArray(myAssignments) ? myAssignments : []).reduce((acc, a) => {
+    acc[String(a.employee_id)] = (acc[String(a.employee_id)] || 0) + 1;
+    return acc;
+  }, {});
+
+  const teamColumns = [
+    {
+      key: 'name',
+      label: 'Employee',
+      render: (emp) => (
+        <div className="flex items-center gap-3">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand/10 text-xs font-semibold text-brand">
+            {String(emp.name || '?')
+              .trim()
+              .split(' ')
+              .filter(Boolean)
+              .slice(0, 2)
+              .map((p) => p[0].toUpperCase())
+              .join('')}
+          </span>
+          <div>
+            <p className="font-semibold">{String(emp.name || '').trim()}</p>
+            {emp.email && <p className="text-xs text-muted">{emp.email}</p>}
+          </div>
         </div>
+      ),
+    },
+    {
+      key: 'department',
+      label: 'Department',
+      render: (emp) =>
+        departments?.find((d) => d.department_id === emp.department_id)?.department_name || 'N/A',
+    },
+    { key: 'designation', label: 'Designation', render: (emp) => emp.designation || '—' },
+    {
+      key: 'assets',
+      label: 'Assets held',
+      className: 'tabular-nums',
+      render: (emp) => assetsHeld[String(emp.employee_id)] || 0,
+    },
+    { key: 'status', label: 'Status', render: (emp) => <StatusPill status={emp.status || 'Active'} /> },
+  ];
 
-        <nav className="flex flex-col gap-2 flex-1">
-          <Link
-            to="/manager/dashboard"
-            className={`p-3 rounded-lg text-sm font-medium transition-all flex justify-between items-center ${
-              isMainDashboard ? 'font-bold' : ''
-            }`}
-            style={{
-              backgroundColor: isMainDashboard ? 'var(--accent-color)' : 'transparent',
-              color: isMainDashboard ? 'var(--primary-color)' : '#ffffff',
-            }}
-          >
-            My Team
-          </Link>
+  const recordColumns = [
+    {
+      key: 'title',
+      label: 'Record',
+      render: (log) => (
+        <div className="flex flex-col gap-1.5">
+          <span className="font-medium">{shortIds(log.title)}</span>
+          {log.scope && (
+            <StatusPill tone={log.isSelfFine ? 'danger' : log.isAdminApproved ? 'success' : 'neutral'} className="self-start">
+              {log.scope}
+            </StatusPill>
+          )}
+        </div>
+      ),
+    },
+    { key: 'details', label: 'Details', className: 'text-sm text-muted', render: (log) => shortIds(log.details) },
+  ];
 
-          <Link
-            to="/manager/assign-asset"
-            className={`p-3 rounded-lg text-sm font-medium transition-all flex justify-between items-center ${
-              location.pathname === '/manager/assign-asset' ? 'font-bold' : ''
-            }`}
-            style={{
-              backgroundColor:
-                location.pathname === '/manager/assign-asset' ? 'var(--accent-color)' : 'transparent',
-              color:
-                location.pathname === '/manager/assign-asset'
-                  ? 'var(--primary-color)'
-                  : '#ffffff',
-            }}
-          >
-            Request from RM
-          </Link>
+  return (
+    <AppShell nav={managerNav(counts || {})}>
+      {isMainDashboard ? (
+        <div>
+          <PageHeader
+            eyebrow="Manager"
+            title="My team"
+            description="The people who report to you, the assets they hold, and the latest fines and approvals."
+          />
 
-          <Link
-            to="/manager/requests"
-            className={`p-3 rounded-lg text-sm font-medium transition-all flex justify-between items-center ${
-              location.pathname === '/manager/requests' ? 'font-bold' : ''
-            }`}
-            style={{
-              backgroundColor:
-                location.pathname === '/manager/requests' ? 'var(--accent-color)' : 'transparent',
-              color:
-                location.pathname === '/manager/requests' ? 'var(--primary-color)' : '#ffffff',
-            }}
-          >
-            <span>Team Requests</span>
-            {counts?.requests > 0 && (
-              <span className="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
-                {counts.requests}
-              </span>
-            )}
-          </Link>
-
-          <Link
-            to="/manager/returns"
-            className={`p-3 rounded-lg text-sm font-medium transition-all flex justify-between items-center ${
-              location.pathname === '/manager/returns' ? 'font-bold' : ''
-            }`}
-            style={{
-              backgroundColor:
-                location.pathname === '/manager/returns' ? 'var(--accent-color)' : 'transparent',
-              color:
-                location.pathname === '/manager/returns' ? 'var(--primary-color)' : '#ffffff',
-            }}
-          >
-            <span>Return Requests</span>
-            {counts?.returns > 0 && (
-              <span className="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
-                {counts.returns}
-              </span>
-            )}
-          </Link>
-        </nav>
-
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="mt-auto px-4 py-2 rounded-lg font-bold hover:opacity-90 transition-opacity"
-          style={{ backgroundColor: 'var(--accent-color)', color: 'var(--primary-color)' }}
-        >
-          Logout
-        </button>
-      </div>
-
-      <div className="flex-1 p-6 min-w-0">
-        {isMainDashboard ? (
-          <>
-            <h1 className="text-2xl font-bold text-gray-800 mb-6">Manager Dashboard</h1>
-
-            {selfFinesCount > 0 && (
-              <div className="bg-red-50 border border-red-200 text-red-900 p-4 rounded-xl mb-6">
-                <p className="font-bold">
-                  You were fined ({selfFinesCount}{' '}
-                  {selfFinesCount === 1 ? 'record' : 'records'})
+          {selfFinesCount > 0 && (
+            <div className="mb-6 flex items-start gap-3 rounded-[14px] border border-danger/25 bg-danger/8 p-4 text-danger">
+              <IconWarning size={22} className="mt-0.5" />
+              <div>
+                <p className="font-semibold">
+                  You were fined ({selfFinesCount} {selfFinesCount === 1 ? 'record' : 'records'})
                 </p>
-                <p className="text-sm text-red-700 mt-1">
-                  There is a fine record under your name. View the details in Fine &amp; Approval
-                  Records below.
+                <p className="mt-0.5 text-sm">
+                  There is a fine record under your name. See the details in Fine &amp; approval records below.
                 </p>
               </div>
-            )}
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
-                <div>
-                  <p className="text-gray-500 font-medium mb-1">Total Team Members</p>
-                  <h3
-                    className="text-3xl font-bold"
-                    style={{ color: 'var(--primary-color)' }}
-                  >
-                    {isTeamLoading ? '...' : myTeam.length}
-                  </h3>
-                </div>
-              </div>
-              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
-                <div>
-                  <p className="text-gray-500 font-medium mb-1">Assets Assigned to Team</p>
-                  <h3
-                    className="text-3xl font-bold"
-                    style={{ color: 'var(--primary-color)' }}
-                  >
-                    {isAssignmentsLoading ? '...' : totalAssigned}
-                  </h3>
-                </div>
-              </div>
             </div>
+          )}
 
-            <div className="bg-white p-6 rounded-xl shadow-md mb-8 border border-gray-100 overflow-x-auto">
-              <h2 className="text-lg font-bold text-gray-700 mb-4">My Team</h2>
-              <table className="w-full text-left border-collapse">
-                <thead className="bg-gray-50 border-b">
-                  <tr>
-                    <th className="p-4 font-semibold text-gray-600">Employee Name</th>
-                    <th className="p-4 font-semibold text-gray-600">Department</th>
-                    <th className="p-4 font-semibold text-gray-600">Designation</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {myTeam.map((emp) => (
-                    <tr
-                      key={emp.employee_id}
-                      className="border-b hover:bg-gray-50 transition-colors"
-                    >
-                      <td className="p-4 font-medium text-gray-800">{emp.name}</td>
-                      <td className="p-4 text-gray-600">
-                        {departments?.find((d) => d.department_id === emp.department_id)
-                          ?.department_name || 'N/A'}
-                      </td>
-                      <td className="p-4 text-gray-600">{emp.designation || '-'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <StatCard label="Team members" value={isTeamLoading ? '…' : myTeam.length} icon={IconEmployees} tone="brand" />
+            <StatCard
+              label="Assets assigned to team"
+              value={isAssignmentsLoading ? '…' : totalAssigned}
+              icon={IconAssets}
+              tone="info"
+            />
+            <StatCard
+              label="Team requests waiting"
+              value={counts?.requests ?? 0}
+              icon={IconRequests}
+              tone="warning"
+              onClick={() => navigate('/manager/requests')}
+            />
+            <StatCard
+              label="Returns waiting"
+              value={counts?.returns ?? 0}
+              icon={IconReturns}
+              tone="gold"
+              onClick={() => navigate('/manager/returns')}
+            />
+          </div>
 
-            <div className="bg-white rounded-xl shadow-md mb-8 border border-gray-100 overflow-hidden">
-              <div className="px-6 py-4 bg-gray-50 border-b">
-                <h2 className="text-lg font-bold text-gray-700">
-                  Fine &amp; Approval Records (You &amp; Team)
-                </h2>
-              </div>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead className="bg-white border-b">
-                    <tr>
-                      <th className="p-4 font-semibold text-gray-600">Record</th>
-                      <th className="p-4 font-semibold text-gray-600">Details</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {fineAndApprovalLogs.length === 0 ? (
-                      <tr>
-                        <td colSpan="2" className="p-6 text-center text-gray-500">
-                          No fine or approval records yet.
-                        </td>
-                      </tr>
-                    ) : (
-                      fineAndApprovalLogs.map((log, index) => (
-                        <tr key={log.id ?? index} className="border-b hover:bg-gray-50">
-                          <td className="p-4 font-medium text-gray-800">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span>{log.title}</span>
-                              {log.scope && (
-                                <span
-                                  className={`px-2 py-0.5 text-xs font-semibold rounded-full ${
-                                    log.isSelfFine
-                                      ? 'bg-red-100 text-red-800'
-                                      : log.isAdminApproved
-                                      ? 'bg-green-100 text-green-800'
-                                      : 'bg-slate-100 text-slate-700'
-                                  }`}
-                                >
-                                  {log.scope}
-                                </span>
-                              )}
-                            </div>
-                          </td>
-                          <td className="p-4 text-sm text-gray-600">{log.details}</td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </>
-        ) : (
-          <Outlet />
-        )}
-      </div>
-    </div>
+          <Panel
+            className="mb-6"
+            title="Team members"
+            subtitle={isTeamLoading ? 'Loading…' : `${myTeam.length} ${myTeam.length === 1 ? 'person reports' : 'people report'} to you`}
+          >
+            <Table
+              columns={teamColumns}
+              data={myTeam}
+              rowKey={(emp) => emp.employee_id}
+              emptyText={isTeamLoading ? 'Loading…' : 'Nobody reports to you yet.'}
+            />
+          </Panel>
+
+          <Panel
+            title="Fine & approval records"
+            subtitle="Fines and approved requests for you and your team."
+            toolbar={
+              selfFinesCount > 0 && (
+                <StatusPill tone="danger" className="gap-1">
+                  <IconFine size={14} /> {selfFinesCount} fine{selfFinesCount === 1 ? '' : 's'} on you
+                </StatusPill>
+              )
+            }
+          >
+            <Table
+              columns={recordColumns}
+              data={fineAndApprovalLogs}
+              rowKey={(log, index) => log.id ?? index}
+              emptyText="No fine or approval records yet."
+            />
+          </Panel>
+        </div>
+      ) : (
+        <Outlet />
+      )}
+    </AppShell>
   );
 };
 

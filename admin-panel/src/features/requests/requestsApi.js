@@ -30,6 +30,13 @@ export const requestsApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Requests', 'Assets', 'Assignments'],
     }),
+    confirmReceipt: builder.mutation({
+      query: ({ id }) => ({
+        url: `/requests/${id}/confirm-receipt`,
+        method: 'PUT',
+      }),
+      invalidatesTags: ['Requests', 'Assets', 'Assignments'],
+    }),
     getSidebarCounts: builder.query({
       query: () => '/requests/sidebar-counts',
       providesTags: ['Requests', 'Returns'],
@@ -49,6 +56,10 @@ export const {
   useGetManagerRequestHistoryQuery,
   useGetTeamReturnsQuery,
   useUpdateRequestStatusMutation,
+  useConfirmReceiptMutation,
   useGetSidebarCountsQuery,
   useMarkRequestsAsReadMutation,
 } = requestsApi;
+
+// Alias so existing imports like `useGetHistoryQuery` work
+export const useGetHistoryQuery = useGetManagerRequestHistoryQuery;

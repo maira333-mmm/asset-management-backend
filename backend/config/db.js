@@ -1,13 +1,17 @@
 const path = require('path');
 const { Pool } = require('pg');
-require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
+
+require('dotenv').config({
+  path: path.resolve(__dirname, '../.env'),
+  override: true,
+});
 
 const pool = new Pool({
-  user: process.env.DB_USER,
-  password: String(process.env.DB_PASSWORD ?? ''),
-  host: process.env.DB_HOST,
+  user: process.env.DB_USER || 'postgres',
+  password: process.env.DB_PASSWORD,
+  host: process.env.DB_HOST || 'localhost',
   port: Number(process.env.DB_PORT) || 5432,
-  database: process.env.DB_NAME,
+  database: process.env.DB_NAME || 'asset_management_db',
 });
 
 module.exports = pool;

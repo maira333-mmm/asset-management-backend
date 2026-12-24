@@ -20,7 +20,7 @@ services:
     container_name: asset_backend
     restart: always
     ports:
-      - "5000:5000"
+      - "5432:5000" # keep your existing "5000:5000"
     depends_on:
       - db
     environment:

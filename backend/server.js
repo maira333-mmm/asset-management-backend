@@ -11,7 +11,6 @@ const categoryRoutes = require('./routes/categories');
 const locationRoutes = require('./routes/locations');
 const employeeRoutes = require('./routes/employees');
 const settingsRoutes = require('./routes/settings');
-const adminRequestsRouter = require('./routes/adminRequests');
 const fineRoutes = require('./routes/fines');
 
 const app = express();
@@ -41,8 +40,10 @@ app.use('/api/assignments', require('./routes/assignments'));
 app.use('/api/requests', require('./routes/requests'));
 app.use('/api/settings', settingsRoutes);
 app.use('/api/returns', require('./routes/returns'));
-app.use('/api/admin-requests', adminRequestsRouter);
 app.use('/api/fines', fineRoutes);
+
+// NOTE: /api/admin-requests hata diya gaya hai — ab escalation Procurement pipeline
+// (requests.js ke statuses: Pending_Procurement → Pending_Finance → ... ) se hoti hai.
 
 // --- Test Route for Database Connection ---
 app.get('/', async (req, res) => {

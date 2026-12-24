@@ -1,122 +1,92 @@
-import { NavLink, useNavigate } from 'react-router-dom';
-import { useGetSettingsQuery } from '../../features/settings/settingsApi';
-import { useGetSidebarCountsQuery } from '../../features/requests/requestsApi';
-import { useGetHistoryQuery } from '../../features/history/historyApi';
+import { NavLink } from 'react-router-dom';
+import Brand from '../brand/Brand';
+import { IconLogout } from '../ui/icons';
+import { getSession } from '../../utils/session';
 
-const Sidebar = () => {
-  const navigate = useNavigate();
-  const role = localStorage.getItem('role');
-  const canFetchHistory = role === 'Manager' || role === 'Reporting Manager';
-
-  const { data: settings } = useGetSettingsQuery();
-  const { data: counts } = useGetSidebarCountsQuery(undefined, { pollingInterval: 3000 });
-  const { data: historyData } = useGetHistoryQuery(undefined, {
-    pollingInterval: 3000,
-    skip: !canFetchHistory,
-  });
-
-  const savedLogo = settings?.logo_url;
-  const historyLogs = Array.isArray(historyData)
-    ? historyData
-    : [
-        ...(Array.isArray(historyData?.teamRequests) ? historyData.teamRequests : []),
-        ...(Array.isArray(historyData?.myRequests) ? historyData.myRequests : []),
-      ];
-
-  const unreadHistoryCount = historyLogs.filter((item) => item.is_glowing).length;
-
-  const handleLogout = () => {
-    localStorage.clear();
-    navigate('/');
-  };
-
-  const getMenuItems = () => {
-    if (role === 'Reporting Manager' || role === 'Manager') {
-      const prefix = role === 'Reporting Manager' ? 'reporting-manager' : 'manager';
-      return [
-        {
-          name: 'Dashboard',
-          path: `/${prefix}/dashboard`,
-          badge: unreadHistoryCount,
-        },
-        {
-          name: 'Requests',
-          path: `/${prefix}/requests`,
-          badge: counts?.requests,
-        },
-        {
-          name: 'Returns & Fines',
-          path: `/${prefix}/returns`,
-          badge: counts?.returns,
-        },
-      ];
-    }
-    return [
-      { name: 'Dashboard', path: '/admin/dashboard' },
-      { name: 'Assets', path: '/admin/assets' },
-      { name: 'Employees', path: '/admin/employees' },
-      { name: 'Departments', path: '/admin/departments' },
-      { name: 'Vendors', path: '/admin/vendors' },
-      { name: 'Categories', path: '/admin/categories' },
-      { name: 'Locations', path: '/admin/locations' },
-      { name: 'Appearance', path: '/admin/appearance' },
-    ];
-  };
-
-  const menuItems = getMenuItems();
-
+/**
+ * Dark navigation panel (same for every role; each role passes its own menu).
+ *   sections: [{ title, items: [{ to, label, icon, badge?, end? }] }]
+ *   footerItems: items pinned above the user block (e.g. Appearance)
+ */
+function NavItem({ to, label, icon: Icon, badge, end, onNavigate }) {
   return (
-    <div
-      className="w-64 text-white min-h-screen p-4 flex flex-col shadow-lg transition-colors duration-300"
-      style={{ backgroundColor: 'var(--primary-color)' }}
+    <NavLink
+      to={to}
+      end={end}
+      onClick={onNavigate}
+      className={({ isActive }) =>
+        `group mb-0.5 flex items-center gap-3 rounded-lg px-3 py-2.5 text-[14.5px] transition-colors ${
+          isActive
+            ? 'bg-sidebar-ink/10 font-semibold text-sidebar-ink'
+            : 'font-medium text-sidebar-ink/80 hover:bg-sidebar-ink/7 hover:text-sidebar-ink'
+        }`
+      }
     >
-      <div className="mb-8 flex justify-center items-center h-16 border-b border-white/20 pb-4">
-        {savedLogo ? (
-          <img src={savedLogo} alt="Brand Logo" className="h-full object-contain" />
-        ) : (
-          <div
-            className="h-full max-h-12 w-full bg-contain bg-center bg-no-repeat"
-            style={{ backgroundImage: 'var(--logo-url)' }}
-          />
-        )}
+      {({ isActive }) => (
+        <>
+          {Icon && <Icon size={19} />}
+          <span className="flex-1 truncate">{label}</span>
+          {badge > 0 && (
+            <span className="min-w-5 rounded-full bg-gold px-1.5 text-center text-[11px] font-bold leading-5 text-gold-ink">
+              {badge}
+            </span>
+          )}
+          {isActive && !(badge > 0) && <span className="h-1.5 w-1.5 rounded-full bg-gold" />}
+        </>
+      )}
+    </NavLink>
+  );
+}
+
+function UserBlock({ onLogout }) {
+  const user = getSession();
+  return (
+    <div className="mt-2 flex items-center gap-2.5 border-t border-sidebar-ink/15 px-1 pt-3">
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold text-sm font-semibold text-gold-ink">
+        {user.initials}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-semibold">{user.name}</p>
+        <p className="truncate text-xs text-sidebar-ink/65">{user.email || user.role}</p>
       </div>
-
-      <nav className="flex flex-col gap-2 flex-1">
-        {menuItems.map((item) => (
-          <NavLink
-            key={item.name}
-            to={item.path}
-            className={({ isActive }) =>
-              `px-4 py-2.5 rounded-lg text-sm font-medium transition-all flex justify-between items-center ${
-                isActive ? 'font-bold' : ''
-              }`
-            }
-            style={({ isActive }) => ({
-              backgroundColor: isActive ? 'var(--accent-color)' : 'transparent',
-              color: isActive ? 'var(--primary-color)' : '#ffffff',
-            })}
-          >
-            <span>{item.name}</span>
-
-            {item.badge > 0 && (
-              <span className="bg-red-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full shadow-[0_0_10px_rgba(255,0,0,0.85)] animate-pulse">
-                {item.badge}
-              </span>
-            )}
-          </NavLink>
-        ))}
-      </nav>
-
       <button
         type="button"
-        onClick={handleLogout}
-        className="mt-4 px-4 py-2 rounded-lg font-bold transition-all hover:opacity-90"
-        style={{ backgroundColor: 'var(--accent-color)', color: 'var(--primary-color)' }}
+        onClick={onLogout}
+        title="Sign out"
+        aria-label="Sign out"
+        className="rounded-lg p-1.5 text-sidebar-ink/75 hover:bg-sidebar-ink/10 hover:text-sidebar-ink"
       >
-        Logout
+        <IconLogout size={19} />
       </button>
     </div>
   );
-};
+}
 
-export default Sidebar;
+export default function Sidebar({ sections = [], footerItems = [], onLogout, onNavigate, className = '' }) {
+  return (
+    <aside
+      className={`flex h-screen w-[248px] shrink-0 flex-col overflow-y-auto bg-sidebar px-2.5 py-5 text-sidebar-ink ${className}`}
+    >
+      <Brand className="px-1.5" />
+
+      {sections.map((section) => (
+        <div key={section.title || 'menu'}>
+          {section.title && (
+            <p className="mt-6 mb-1.5 px-3 text-[11.5px] font-bold uppercase tracking-[0.08em] text-sidebar-ink/55">
+              {section.title}
+            </p>
+          )}
+          {section.items.map((item) => (
+            <NavItem key={item.to} {...item} onNavigate={onNavigate} />
+          ))}
+        </div>
+      ))}
+
+      <div className="flex-1" />
+      {footerItems.map((item) => (
+        <NavItem key={item.to} {...item} onNavigate={onNavigate} />
+      ))}
+      <UserBlock onLogout={onLogout} />
+    </aside>
+  );
+}
