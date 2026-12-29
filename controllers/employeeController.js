@@ -6,49 +6,66 @@ const bcrypt = require('bcryptjs');
 exports.createEmployee = async (req, res) => {
   try {
     const {
-      name, contact, cnic, joining_date, designation, address, emergency_contact,
-      email, password, department_id, role_name, manager_id, asset_admin_id
+      name,
+      contact,
+      cnic,
+      joining_date,
+      designation,
+      address,
+      emergency_contact,
+      email,
+      password,
+      department_id,
+      role_name,
+      manager_id,
+      asset_admin_id,
     } = req.body;
 
     if (!name || !email || !password || !department_id || !cnic) {
-      return res.status(400).json({ message: "Name, email, password, department, and CNIC are required" });
+      return res.status(400).json({
+        message: 'Name, email, password, department, and CNIC are required',
+      });
     }
 
-    const userExists = await pool.query('SELECT * FROM users WHERE email = $1', [email]);
+    const userExists = await pool.query('SELECT 1 FROM users WHERE email = $1', [email]);
     if (userExists.rows.length > 0) {
-      return res.status(400).json({ message: "User with this email already exists" });
+      return res.status(400).json({ message: 'User with this email already exists' });
     }
 
-    const cnicExists = await pool.query('SELECT * FROM employees WHERE cnic = $1', [cnic]);
+    const cnicExists = await pool.query('SELECT 1 FROM employees WHERE cnic = $1', [cnic]);
     if (cnicExists.rows.length > 0) {
-      return res.status(400).json({ message: "Employee with this CNIC already exists" });
+      return res.status(400).json({ message: 'Employee with this CNIC already exists' });
     }
 
     const effectiveRole = role_name || 'Employee';
 
-    // Logic 1: Agar manager_id nahi diya aur role Employee hai, toh department ka Manager auto-assign karein
     let finalManagerId = manager_id;
     if (!finalManagerId && effectiveRole === 'Employee') {
-      const managerQuery = await pool.query(`
+      const managerQuery = await pool.query(
+        `
         SELECT e.employee_id FROM employees e
         JOIN user_roles ur ON e.user_id = ur.user_id
         JOIN roles r ON ur.role_id = r.role_id
         WHERE e.department_id = $1 AND r.role_name = 'Manager'
         LIMIT 1
-      `, [department_id]);
+        `,
+        [department_id]
+      );
       if (managerQuery.rows.length > 0) finalManagerId = managerQuery.rows[0].employee_id;
     }
 
-    // Logic 2: Agar asset_admin_id nahi diya, toh department ka Asset Admin auto-assign karein
     let finalAssetAdminId = asset_admin_id;
     if (!finalAssetAdminId && effectiveRole !== 'Asset Admin' && effectiveRole !== 'Super Admin') {
-      const aaQuery = await pool.query(`
+      const aaQuery = await pool.query(
+        `
         SELECT e.employee_id FROM employees e
         JOIN user_roles ur ON e.user_id = ur.user_id
         JOIN roles r ON ur.role_id = r.role_id
         WHERE e.department_id = $1 AND r.role_name = 'Asset Admin'
         LIMIT 1
-      `, [department_id]);
+        `,
+        [department_id]
+      );
       if (aaQuery.rows.length > 0) finalAssetAdminId = aaQuery.rows[0].employee_id;
     }
 
@@ -83,15 +100,15 @@ exports.createEmployee = async (req, res) => {
         department_id,
         user_id,
         finalManagerId || null,
-        finalAssetAdminId || null
+        finalAssetAdminId || null,
       ]
     );
 
-    res.status(201).json({ message: "Employee created successfully", data: newEmployee.rows[0] });
+    res.status(201).json({ message: 'Employee created successfully', data: newEmployee.rows[0] });
   } catch (err) {
-    console.error("Error creating employee:", err.message);
-    if (err.code === '23505') return res.status(400).json({ error: "Email or CNIC already exists" });
-    res.status(500).json({ error: "Server Error", details: err.message });
+    console.error('Error creating employee:', err.message);
+    if (err.code === '23505') return res.status(400).json({ error: 'Email or CNIC already exists' });
+    res.status(500).json({ error: 'Server Error', details: err.message });
   }
 };
 
@@ -99,8 +116,8 @@ exports.createEmployee = async (req, res) => {
 // @route   GET /api/employees
 exports.getAllEmployees = async (req, res) => {
   try {
-    const userRole = req.user.role;
-    const managerDeptId = req.user.department_id;
+    const userRole = String(req.userRole || req.user?.role || '').trim();
+    const managerDeptId = req.user?.department_id;
 
     let query = `
       SELECT e.employee_id, e.name, e.contact, e.department_id, e.user_id,
@@ -119,9 +136,8 @@ exports.getAllEmployees = async (req, res) => {
       LEFT JOIN employees aa ON e.asset_admin_id = aa.employee_id
     `;
 
-    let values = [];
+    const values = [];
 
-    // Manager aur Asset Admin sirf apne department ke employees dekhein
     if ((userRole === 'Manager' || userRole === 'Asset Admin') && managerDeptId) {
       query += ` WHERE e.department_id = $1`;
       values.push(managerDeptId);
@@ -132,8 +148,8 @@ exports.getAllEmployees = async (req, res) => {
     const allEmployees = await pool.query(query, values);
     res.status(200).json(allEmployees.rows);
   } catch (err) {
-    console.error("Error in getAllEmployees:", err.message);
-    res.status(500).json({ error: "Server Error", details: err.message });
+    console.error('Error in getAllEmployees:', err.message);
+    res.status(500).json({ error: 'Server Error', details: err.message });
   }
 };
 
@@ -143,20 +159,31 @@ exports.updateEmployee = async (req, res) => {
   try {
     const { id } = req.params;
     const {
-      name, contact, cnic, joining_date, designation, address,
-      emergency_contact, department_id, role_name, manager_id, asset_admin_id
+      name,
+      contact,
+      cnic,
+      joining_date,
+      designation,
+      address,
+      emergency_contact,
+      department_id,
+      role_name,
+      manager_id,
+      asset_admin_id,
     } = req.body;
 
-    // Agar asset_admin_id blank bheja gaya hai aur role Asset Admin/Super Admin nahi hai, toh department ke Asset Admin se auto-fill karein
     let finalAssetAdminId = asset_admin_id;
     if (!finalAssetAdminId && department_id && role_name !== 'Asset Admin' && role_name !== 'Super Admin') {
-      const aaQuery = await pool.query(`
+      const aaQuery = await pool.query(
+        `
         SELECT e.employee_id FROM employees e
         JOIN user_roles ur ON e.user_id = ur.user_id
         JOIN roles r ON ur.role_id = r.role_id
         WHERE e.department_id = $1 AND r.role_name = 'Asset Admin' AND e.employee_id <> $2
         LIMIT 1
-      `, [department_id, id]);
+        `,
+        [department_id, id]
+      );
       if (aaQuery.rows.length > 0) finalAssetAdminId = aaQuery.rows[0].employee_id;
     }
 
@@ -175,12 +202,12 @@ exports.updateEmployee = async (req, res) => {
         department_id,
         manager_id || null,
         finalAssetAdminId || null,
-        id
+        id,
       ]
     );
 
     if (updatedEmployee.rows.length === 0) {
-      return res.status(404).json({ error: "Employee not found" });
+      return res.status(404).json({ error: 'Employee not found' });
     }
 
     if (role_name) {
@@ -188,14 +215,17 @@ exports.updateEmployee = async (req, res) => {
       const roleResult = await pool.query('SELECT role_id FROM roles WHERE role_name = $1', [role_name]);
       if (roleResult.rows.length > 0) {
         await pool.query('DELETE FROM user_roles WHERE user_id = $1', [empUserId]);
-        await pool.query('INSERT INTO user_roles (user_id, role_id) VALUES ($1, $2)', [empUserId, roleResult.rows[0].role_id]);
+        await pool.query(
+          'INSERT INTO user_roles (user_id, role_id) VALUES ($1, $2)',
+          [empUserId, roleResult.rows[0].role_id]
+        );
       }
     }
 
-    res.status(200).json({ message: "Employee updated successfully", data: updatedEmployee.rows[0] });
+    res.status(200).json({ message: 'Employee updated successfully', data: updatedEmployee.rows[0] });
   } catch (err) {
-    console.error("Error updating employee:", err.message);
-    res.status(500).json({ error: "Server Error", details: err.message });
+    console.error('Error updating employee:', err.message);
+    res.status(500).json({ error: 'Server Error', details: err.message });
   }
 };
 
@@ -205,14 +235,21 @@ exports.updateEmployeeStatus = async (req, res) => {
   try {
     const { id } = req.params;
     const { status } = req.body;
+
+    if (!status) {
+      return res.status(400).json({ error: 'Status is required' });
+    }
+
     const emp = await pool.query('SELECT user_id FROM employees WHERE employee_id = $1', [id]);
-    if (emp.rows.length === 0) return res.status(404).json({ error: "Employee not found" });
+    if (emp.rows.length === 0) {
+      return res.status(404).json({ error: 'Employee not found' });
+    }
 
     await pool.query('UPDATE users SET status = $1 WHERE user_id = $2', [status, emp.rows[0].user_id]);
     res.status(200).json({ message: `Employee ${status} successfully` });
   } catch (err) {
-    console.error("Error updating status:", err.message);
-    res.status(500).json({ error: "Server Error", details: err.message });
+    console.error('Error updating status:', err.message);
+    res.status(500).json({ error: 'Server Error', details: err.message });
   }
 };
 
@@ -222,15 +259,18 @@ exports.deleteEmployee = async (req, res) => {
   try {
     const { id } = req.params;
     const emp = await pool.query('SELECT user_id FROM employees WHERE employee_id = $1', [id]);
-    if (emp.rows.length === 0) return res.status(404).json({ error: "Employee not found" });
+    if (emp.rows.length === 0) {
+      return res.status(404).json({ error: 'Employee not found' });
+    }
 
+    const userId = emp.rows[0].user_id;
+    await pool.query('DELETE FROM user_roles WHERE user_id = $1', [userId]);
     await pool.query('DELETE FROM employees WHERE employee_id = $1', [id]);
-    await pool.query('DELETE FROM user_roles WHERE user_id = $1', [emp.rows[0].user_id]);
-    await pool.query('DELETE FROM users WHERE user_id = $1', [emp.rows[0].user_id]);
+    await pool.query('DELETE FROM users WHERE user_id = $1', [userId]);
 
-    res.status(200).json({ message: "Employee deleted" });
+    res.status(200).json({ message: 'Employee deleted' });
   } catch (err) {
-    console.error("Error deleting employee:", err.message);
-    res.status(500).json({ error: "Server Error", details: err.message });
+    console.error('Error deleting employee:', err.message);
+    res.status(500).json({ error: 'Server Error', details: err.message });
   }
 };
